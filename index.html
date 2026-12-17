@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070d1a" />
+    <meta name="description" content="PlazaChat: salas públicas de chat en español, estilo mIRC moderno. Entra con solo un nombre, crea tu comunidad y modérala tú." />
+    <link rel="icon" href="data:," />
+    <title>PlazaChat — Salas públicas de chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#070d1a; --bg2:#0a1322; --panel:#0d1830; --panel2:#111f3a; --panel3:#16294a;
+        --line:#1e2f4d; --line2:#2a4066;
+        --text:#e9eff9; --muted:#94a7c4; --muted2:#6d82a3;
+        --green:#a3e635; --green-ink:#16240a; --green-d:#65a30d;
+        --pink:#f472b6; --amber:#fbbf24; --red:#fb7185; --cyan:#38bdf8; --violet:#a78bfa;
+        --tab-h:52px;
+        --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0; background:var(--bg); color:var(--text);
+        font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:2.25rem; }
+      button{font:inherit; cursor:pointer}
+      input,textarea,select{font:inherit}
+      .mono{font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+      .hidden{display:none !important}
+
+      /* ---------- Entrada ---------- */
+      #entry{min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 18px calc(28px + var(--bottom-pad)); background:
+        radial-gradient(700px 380px at 85% -80px, rgba(163,230,53,.10), transparent 60%),
+        radial-gradient(600px 340px at -10% 110%, rgba(244,114,182,.08), transparent 60%), var(--bg);}
+      .entry-card{width:100%; max-width:430px}
+      .logo{font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:clamp(2.3rem,9vw,3.1rem); letter-spacing:-.02em; line-height:1}
+      .logo .chat{color:var(--green)}
+      .beta{display:inline-block; vertical-align:super; font-size:.72rem; font-weight:700; color:var(--pink); letter-spacing:.14em; margin-left:.4rem}
+      .tagline{color:var(--muted); font-size:1.02rem; line-height:1.55; margin:14px 0 22px}
+      .tagline strong{color:var(--text)}
+      .field{margin-bottom:14px}
+      .field label{display:block; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.12em; color:var(--muted); margin-bottom:7px; text-transform:uppercase}
+      .field input,.field select,.field textarea{
+        width:100%; background:var(--panel); border:1px solid var(--line2); color:var(--text);
+        border-radius:12px; padding:12px 14px; font-size:1rem; outline:none;
+      }
+      .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green-d)}
+      .field .hint{font-size:.8rem; color:var(--muted2); margin-top:6px; line-height:1.45}
+      .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+      .check{
+        display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:1px solid var(--line2);
+        border-radius:12px; padding:14px; margin-bottom:14px; cursor:pointer; font-size:.95rem; line-height:1.5; min-height:44px;
+      }
+      .check input{width:22px; height:22px; margin-top:2px; accent-color:var(--green-d); flex:none}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        border-radius:12px; border:1px solid var(--line2); background:var(--panel2); color:var(--text);
+        padding:12px 18px; font-weight:600; font-size:1rem; min-height:48px; text-decoration:none;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn-green{background:var(--green); border-color:var(--green); color:var(--green-ink); font-family:"IBM Plex Mono",monospace; font-weight:700; width:100%; font-size:1.05rem}
+      .btn-green:disabled{opacity:.45; cursor:not-allowed}
+      .btn-ghost{background:transparent}
+      .btn-small{min-height:38px; padding:8px 13px; font-size:.88rem; border-radius:10px}
+      .btn-pink{background:var(--pink); border-color:var(--pink); color:#2b0a1c}
+      .entry-fine{color:var(--muted2); font-size:.82rem; line-height:1.55; text-align:center; margin-top:16px}
+      .google-wrap{margin-top:18px; border-top:1px solid var(--line); padding-top:16px; text-align:center}
+      .google-wrap p{color:var(--muted); font-size:.86rem; line-height:1.5; margin:0 0 10px}
+      .err{background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.45); color:#fecdd3; border-radius:12px; padding:12px 14px; font-size:.92rem; line-height:1.5; margin-bottom:14px}
+
+      /* ---------- App shell ---------- */
+      #app{display:flex; flex-direction:column; height:100dvh}
+      header.topbar{
+        flex:none; display:flex; align-items:center; gap:10px; padding:10px 14px;
+        background:var(--bg2); border-bottom:1px solid var(--line);
+      }
+      .topbar .logo-sm{font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:1.15rem}
+      .topbar .logo-sm .chat{color:var(--green)}
+      .me-chip{
+        margin-left:auto; display:flex; align-items:center; gap:8px; background:var(--panel);
+        border:1px solid var(--line2); border-radius:999px; padding:5px 12px 5px 6px; font-size:.86rem; max-width:52vw;
+      }
+      .me-chip .nm{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600}
+      .me-chip .num{color:var(--muted); font-family:"IBM Plex Mono",monospace; font-size:.78rem}
+      .avatar{width:28px; height:28px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem; color:#0a0f1c}
+      .icon-btn{
+        width:40px; height:40px; flex:none; border-radius:10px; border:1px solid var(--line2);
+        background:var(--panel); color:var(--text); display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem;
+      }
+      main#views{flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+      .view{padding:16px 14px 22px; max-width:860px; margin:0 auto; width:100%}
+
+      /* ---------- Lobby ---------- */
+      .lobby-head h1{font-size:1.45rem; margin:2px 0 6px; line-height:1.2}
+      .lobby-head p{color:var(--muted); margin:0 0 14px; line-height:1.55; font-size:.95rem}
+      .sec-title{font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin:22px 0 10px; display:flex; align-items:center; gap:8px}
+      .sec-title::after{content:""; flex:1; height:1px; background:var(--line)}
+      .searchbar{display:flex; gap:10px}
+      .searchbar input{flex:1; background:var(--panel); border:1px solid var(--line2); border-radius:12px; color:var(--text); padding:11px 14px; font-size:1rem; outline:none; min-height:48px}
+      .searchbar input:focus{border-color:var(--green-d)}
+      .room-list{display:flex; flex-direction:column; gap:10px}
+      .room-card{
+        display:flex; gap:12px; align-items:center; text-align:left; width:100%;
+        background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 14px; color:var(--text);
+      }
+      .room-card:active{border-color:var(--green-d)}
+      .room-tile{width:46px; height:46px; border-radius:12px; flex:none; display:flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:1.15rem; color:#0a0f1c}
+      .room-meta{flex:1; min-width:0}
+      .room-name{font-weight:700; font-size:1.02rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .room-sub{color:var(--muted); font-size:.84rem; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .room-side{flex:none; text-align:right}
+      .presence-n{font-family:"IBM Plex Mono",monospace; font-weight:700; color:var(--green); font-size:.95rem}
+      .presence-t{color:var(--muted2); font-size:.72rem}
+      .badge{display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.08em; padding:2px 7px; border-radius:999px; vertical-align:2px}
+      .badge-oficial{background:rgba(163,230,53,.16); color:var(--green); border:1px solid rgba(163,230,53,.4)}
+      .badge-adult{background:rgba(244,114,182,.15); color:var(--pink); border:1px solid rgba(244,114,182,.4)}
+      .badge-invitado{background:rgba(251,191,36,.14); color:var(--amber); border:1px solid rgba(251,191,36,.4)}
+      .badge-mod{background:rgba(56,189,248,.14); color:var(--cyan); border:1px solid rgba(56,189,248,.4)}
+      .empty-note{color:var(--muted); background:var(--panel); border:1px dashed var(--line2); border-radius:14px; padding:16px; line-height:1.55; font-size:.94rem}
+      .conn-note{background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.4); color:#fde68a; border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.5; margin-bottom:14px}
+      .create-cta{
+        width:100%; margin-top:14px; background:linear-gradient(135deg, rgba(163,230,53,.16), rgba(163,230,53,.05));
+        border:1px solid rgba(163,230,53,.45); color:var(--text); border-radius:14px; padding:16px; text-align:left;
+      }
+      .create-cta .t{font-weight:800; font-size:1.05rem}
+      .create-cta .s{color:var(--muted); font-size:.88rem; margin-top:3px; line-height:1.5}
+      .req-card{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid rgba(244,114,182,.4); border-radius:14px; padding:12px 14px; margin-bottom:10px}
+      .req-card .who{flex:1; min-width:0}
+      .plans-teaser{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; line-height:1.6; color:var(--muted); font-size:.93rem}
+      .plans-teaser strong{color:var(--text)}
+      .plans-teaser .price{color:var(--green); font-weight:800}
+
+      /* ---------- Sala / chat ---------- */
+      .room-head{flex:none; background:var(--bg2); border-bottom:1px solid var(--line); padding:10px 14px; display:flex; align-items:center; gap:10px}
+      .room-head .rn{font-weight:800; font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .room-head .rs{color:var(--muted); font-size:.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .ttl-chip{flex:none; font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--amber); border:1px solid rgba(251,191,36,.4); background:rgba(251,191,36,.08); padding:4px 8px; border-radius:999px}
+      .chat-wrap{display:flex; flex-direction:column; height:100%}
+      .msgs{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:3px; overscroll-behavior:contain}
+      .msg{padding:5px 8px; border-radius:8px; line-height:1.5; font-size:.97rem; word-break:break-word; cursor:pointer}
+      .msg:hover,.msg:active{background:var(--panel)}
+      .msg .nick{font-weight:700}
+      .msg .num{color:var(--muted2); font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:400}
+      .msg .time{color:var(--muted2); font-size:.72rem; font-family:"IBM Plex Mono",monospace; margin-right:6px}
+      .msg .left{color:var(--muted2); font-size:.72rem; font-family:"IBM Plex Mono",monospace; margin-left:8px}
+      .msg.system{color:var(--muted); font-style:italic; cursor:default; font-size:.9rem}
+      .msg.sticker-msg{background:transparent; cursor:pointer}
+      .msg .sticker{font-size:2.6rem; line-height:1.2; display:inline-block}
+      .composer{flex:none; border-top:1px solid var(--line); background:var(--bg2); padding:10px 10px calc(10px + 0px)}
+      .composer-row{display:flex; gap:8px; align-items:flex-end}
+      .composer textarea{
+        flex:1; resize:none; max-height:110px; background:var(--panel); border:1px solid var(--line2);
+        border-radius:12px; color:var(--text); padding:11px 13px; font-size:1rem; outline:none; min-height:46px;
+      }
+      .composer textarea:focus{border-color:var(--green-d)}
+      .send-btn{width:46px; height:46px; flex:none; border-radius:12px; border:none; background:var(--green); color:var(--green-ink); font-size:1.2rem; font-weight:800}
+      .tool-btn{width:42px; height:46px; flex:none; border-radius:12px; border:1px solid var(--line2); background:var(--panel); font-size:1.15rem}
+      .muted-note{flex:none; background:rgba(251,113,133,.1); border-top:1px solid rgba(251,113,133,.4); color:#fecdd3; padding:12px 14px; font-size:.9rem; line-height:1.5}
+      .emoji-panel{flex:none; border-top:1px solid var(--line); background:var(--bg2); padding:10px; max-height:218px; overflow-y:auto}
+      .emoji-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:6px}
+      .emoji-grid button{background:var(--panel); border:1px solid var(--line); border-radius:10px; font-size:1.35rem; min-height:46px}
+      .emoji-grid button.stk{font-size:1.9rem; min-height:56px}
+      .panel-tabs{display:flex; gap:8px; margin-bottom:10px}
+      .panel-tabs button{flex:1}
+
+      /* presentes */
+      .people-list{display:flex; flex-direction:column; gap:8px}
+      .person{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px; width:100%; text-align:left; color:var(--text)}
+      .person .who{flex:1; min-width:0}
+      .person .pn{font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .person .ps{color:var(--muted2); font-size:.76rem; font-family:"IBM Plex Mono",monospace}
+      .dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none}
+
+      /* ---------- Pestañas abajo (mIRC) ---------- */
+      nav#tabbar{
+        flex:none; display:flex; gap:6px; align-items:stretch; overflow-x:auto; scrollbar-width:none;
+        background:#05090f; border-top:1px solid var(--line); padding:7px 8px calc(7px + var(--bottom-pad));
+      }
+      nav#tabbar::-webkit-scrollbar{display:none}
+      .tab{
+        flex:none; display:flex; align-items:center; gap:7px; max-width:190px;
+        background:var(--panel); border:1px solid var(--line2); color:var(--muted);
+        border-radius:9px 9px 4px 4px; padding:8px 10px; font-size:.86rem; font-weight:600; min-height:40px;
+      }
+      .tab .tl{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .tab.active{background:var(--panel3); color:var(--text); border-color:var(--green-d); box-shadow:inset 0 2px 0 var(--green)}
+      .tab .x{color:var(--muted2); font-weight:700; padding:2px 4px; font-size:.95rem}
+      .tab .unread{background:var(--pink); color:#2b0a1c; font-size:.68rem; font-weight:800; min-width:19px; height:19px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px}
+      .tab.lobby-tab{font-family:"IBM Plex Mono",monospace}
+
+      /* ---------- Modales ---------- */
+      .overlay{position:fixed; inset:0; background:rgba(3,6,12,.72); z-index:60; display:flex; align-items:flex-end; justify-content:center}
+      .sheet{
+        background:var(--bg2); border:1px solid var(--line2); border-bottom:none; border-radius:18px 18px 0 0;
+        width:100%; max-width:560px; max-height:88dvh; overflow-y:auto; padding:20px 18px calc(20px + var(--bottom-pad));
+      }
+      @media(min-width:640px){ .overlay{align-items:center} .sheet{border-radius:18px; border-bottom:1px solid var(--line2)} }
+      .sheet h2{margin:0 0 6px; font-size:1.25rem}
+      .sheet .sub{color:var(--muted); font-size:.92rem; line-height:1.55; margin:0 0 16px}
+      .sheet .actions{display:flex; flex-direction:column; gap:9px; margin-top:14px}
+      .sheet .actions .btn{width:100%}
+      .rules-box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; font-size:.93rem; line-height:1.65; white-space:pre-wrap; max-height:240px; overflow-y:auto}
+      .kv{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.93rem}
+      .kv b{font-weight:600}
+      .kv span{color:var(--muted); text-align:right}
+      .plan-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px}
+      .plan-card h3{margin:0 0 4px; font-size:1.05rem}
+      .plan-card .p{color:var(--green); font-weight:800; font-size:1.15rem}
+      .plan-card p{color:var(--muted); font-size:.9rem; line-height:1.55; margin:6px 0 10px}
+
+      /* toast */
+      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--tab-h) + var(--bottom-pad) + 18px); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
+      .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
+      .toast.err-t{border-color:rgba(251,113,133,.55)}
+      .toast.ok-t{border-color:rgba(163,230,53,.55)}
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= ENTRADA ================= -->
+    <section id="entry">
+      <div class="entry-card">
+        <div class="logo">plaza<span class="chat">chat</span><span class="beta">BETA</span></div>
+        <p class="tagline">Salas públicas a la antigua, como el viejo mIRC pero moderno: <strong>entras con solo un nombre y ya estás platicando</strong>. Sin grupos privados ni links de invitación. Los mensajes de sala <strong>se borran a los 40 minutos</strong> y los chats 1 a 1 a las <strong>48 horas</strong>.</p>
+
+        <div id="entry-error" class="err hidden"></div>
+
+        <form id="entry-form" autocomplete="off">
+          <div class="field">
+            <label for="f-name">Tu nombre en la plaza</label>
+            <input id="f-name" type="text" maxlength="24" placeholder="Ej. Richyto777" autocomplete="off" />
+            <div class="hint">Se puede repetir: el sistema te distingue con tu número único, ej. <span class="mono">Richyto777 #4821</span>. Reportes y faltas van contra ese número, no contra el nombre.</div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-country">País (opcional)</label>
+              <input id="f-country" type="text" maxlength="30" placeholder="México" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="f-city">Ciudad (opcional)</label>
+              <input id="f-city" type="text" maxlength="30" placeholder="Guadalajara" autocomplete="off" />
+            </div>
+          </div>
+          <label class="check">
+            <input id="f-adult" type="checkbox" />
+            <span>Confirmo que tengo <strong>18 años o más</strong>. PlazaChat es solo para adultos.</span>
+          </label>
+          <button id="btn-enter" class="btn btn-green" type="submit" disabled>Entrar a la plaza →</button>
+        </form>
+
+        <div class="google-wrap">
+          <p><strong style="color:var(--text)">¿Quieres proteger tu nombre?</strong><br/>Entra con Google para conservar tu perfil en cualquier teléfono. Es opcional y nunca se pide para entrar a ninguna sala: como invitado platicas en todas, creas tu comunidad y la moderas; la cuenta solo protege tu perfil para conservarlo en cualquier teléfono.</p>
+          <button id="btn-google-entry" class="btn" type="button">Continuar con Google</button>
+        </div>
+
+        <p class="entry-fine">Al entrar aceptas las reglas de la comunidad: respeto, nada de spam ni estafas, y reportar lo que esté mal. Los reportes guardan evidencia aunque el chat se borre.</p>
+      </div>
+    </section>
+
+    <!-- ================= APP ================= -->
+    <section id="app" class="hidden">
+      <header class="topbar">
+        <div class="logo-sm">plaza<span class="chat">chat</span></div>
+        <div class="me-chip">
+          <span class="avatar" id="me-avatar">?</span>
+          <span class="nm" id="me-name">…</span>
+          <span class="num" id="me-num"></span>
+          <span class="badge badge-invitado hidden" id="me-guest">INVITADO</span>
+        </div>
+        <button class="icon-btn" id="btn-mis-salas" type="button" title="Mis salas y mi cuenta" aria-label="Mis salas y mi cuenta">☰</button>
+      </header>
+
+      <main id="views">
+        <!-- LOBBY -->
+        <div id="view-lobby" class="view">
+          <div class="lobby-head">
+            <h1>La plaza está abierta</h1>
+            <p>Salas públicas por tema, gente real en tiempo real. Entra a una sala o crea la tuya: <strong style="color:var(--text)">cada creador modera su propia sala</strong> con sus reglas y sus moderadores. PlazaChat solo interviene en reportes graves, strikes y bans de plataforma.</p>
+          </div>
+          <div id="conn-note" class="conn-note hidden"></div>
+
+          <div id="requests-box"></div>
+
+          <div class="sec-title">Las más usadas</div>
+          <div id="top-rooms" class="room-list"></div>
+
+          <div class="sec-title">Salas oficiales por tema</div>
+          <div class="searchbar">
+            <input id="q" type="search" placeholder="Buscar salas por tema, país o ciudad…" aria-label="Buscar salas" />
+          </div>
+          <div style="height:10px"></div>
+          <div id="official-rooms" class="room-list"></div>
+
+          <div class="sec-title">Comunidades de la gente</div>
+          <div id="community-rooms" class="room-list"></div>
+          <button class="create-cta" id="btn-create-room" type="button">
+            <div class="t">＋ Crea tu comunidad pública</div>
+            <div class="s">Tu sala, tus reglas, tus moderadores. Pensada para creadores: reúne aquí a tu gente de TikTok, YouTube o Facebook sin links de invitación ni servidores complicados. Al crearla aceptas moderarla tú.</div>
+          </button>
+
+          <div class="sec-title">Planes (muy pronto, sin cobros todavía)</div>
+          <div class="plans-teaser">
+            <strong>Premium — <span class="price">MXN 59/mes</span>:</strong> insignia, perfil destacado y más salas.<br/>
+            <strong>Comunidad destacada — <span class="price">MXN 299–999/mes</span>:</strong> tu sala arriba en su tema, insignia de creador y mejores herramientas de moderación.<br/>
+            <strong>Packs de stickers</strong> de pago único. Sin cargos por ahora: solo medimos interés.
+            <div style="margin-top:12px"><button class="btn btn-small" id="btn-plans" type="button">Ver planes y decir «me interesa»</button></div>
+          </div>
+
+          <div class="sec-title">¿Por qué PlazaChat y no Discord?</div>
+          <div class="plans-teaser">
+            Discord es privado, cerrado y complicado: necesitas invitación y nadie descubre tu servidor. PlazaChat es al revés: <strong>salas abiertas y descubribles</strong>, entras y ya hay gente, mensajes que se borran solos a los 40 minutos, todo en español para LATAM y en 2 toques ya estás platicando.
+          </div>
+          <div style="height:8px"></div>
+          <button class="btn btn-ghost btn-small" id="btn-share-app" type="button">Compartir PlazaChat</button>
+        </div>
+
+        <!-- SALA -->
+        <div id="view-room" class="hidden" style="height:100%">
+          <div class="chat-wrap">
+            <div class="room-head">
+              <div style="flex:1;min-width:0">
+                <div class="rn" id="room-title"># Sala</div>
+                <div class="rs" id="room-sub"></div>
+              </div>
+              <span class="ttl-chip" id="room-ttl" title="Los mensajes de esta sala se borran solos">se borra en 40 min</span>
+              <button class="icon-btn" id="btn-room-people" type="button" title="Presentes y moderación" aria-label="Presentes y moderación">👥</button>
+              <button class="icon-btn" id="btn-room-share" type="button" title="Compartir esta sala" aria-label="Compartir esta sala">↗</button>
+            </div>
+            <div class="msgs" id="room-msgs"></div>
+            <div id="room-muted" class="muted-note hidden"></div>
+            <div class="emoji-panel hidden" id="emoji-panel">
+              <div class="panel-tabs">
+                <button class="btn btn-small" id="tab-emojis" type="button">Emojis</button>
+                <button class="btn btn-small" id="tab-stickers" type="button">Stickers</button>
+                <button class="btn btn-small" id="tab-close-panel" type="button">Cerrar</button>
+              </div>
+              <div class="emoji-grid" id="emoji-grid"></div>
+            </div>
+            <div class="composer" id="room-composer">
+              <div class="composer-row">
+                <button class="tool-btn" id="btn-emoji" type="button" title="Emojis y stickers" aria-label="Emojis y stickers">😊</button>
+                <button class="tool-btn" id="btn-photo" type="button" title="Fotos" aria-label="Fotos">📷</button>
+                <textarea id="room-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
+                <button class="send-btn" id="btn-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DM -->
+        <div id="view-dm" class="hidden" style="height:100%">
+          <div class="chat-wrap">
+            <div class="room-head">
+              <div style="flex:1;min-width:0">
+                <div class="rn" id="dm-title">Chat 1 a 1</div>
+                <div class="rs">Este chat se borra a las 48 horas</div>
+              </div>
+              <span class="ttl-chip">se borra en 48 h</span>
+            </div>
+            <div class="msgs" id="dm-msgs"></div>
+            <div class="composer">
+              <div class="composer-row">
+                <textarea id="dm-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
+                <button class="send-btn" id="btn-dm-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <nav id="tabbar" aria-label="Pestañas abiertas"></nav>
+    </section>
+
+    <div id="modal-root"></div>
+    <div id="toasts"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+    /* ============ PlazaChat — cliente real con Firebase ============ */
+    var firebaseConfig = {
+      apiKey: "AIzaSyD85AsZAsoWfQTIlABJuhQ4jZRoKQMBYHY",
+      authDomain: "plazachat.firebaseapp.com",
+      projectId: "plazachat",
+      storageBucket: "plazachat.firebasestorage.app",
+      messagingSenderId: "390773371280",
+      appId: "1:390773371280:web:f3f0e139a8ba97747c4315"
+    };
+    var FB_OK = (typeof firebase !== "undefined");
+    var auth = null, db = null, TS = null, INC = null;
+    if (FB_OK) {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.firestore();
+      TS = firebase.firestore.FieldValue.serverTimestamp;
+      INC = firebase.firestore.FieldValue.increment;
+    } else {
+      var ee = document.getElementById("entry-error");
+      if (ee) { ee.textContent = "No se pudo cargar el servidor de chat. Revisa tu conexión a internet y recarga la página."; ee.classList.remove("hidden"); }
+    }
+
+    var OFFICIAL_ROOMS = [
+      { id:"amistad",     name:"Amistad",      topic:"Amistad",      glyph:"A", color:"#a3e635" },
+      { id:"deportes",    name:"Deportes",     topic:"Deportes",     glyph:"D", color:"#38bdf8" },
+      { id:"gaming",      name:"Gaming",       topic:"Gaming",       glyph:"G", color:"#a78bfa" },
+      { id:"musica",      name:"Música",       topic:"Música",       glyph:"M", color:"#f472b6" },
+      { id:"cine-series", name:"Cine y series",topic:"Cine y series",glyph:"C", color:"#fbbf24" },
+      { id:"tecnologia",  name:"Tecnología",   topic:"Tecnología",   glyph:"T", color:"#34d399" },
+      { id:"cocina",      name:"Cocina",       topic:"Cocina",       glyph:"C", color:"#fb923c" },
+      { id:"memes",       name:"Memes",        topic:"Memes",        glyph:"M", color:"#facc15" },
+      { id:"anime",       name:"Anime",        topic:"Anime",        glyph:"A", color:"#f472b6" },
+      { id:"romance",     name:"Romance 18+",  topic:"Romance",      glyph:"R", color:"#fb7185", adult:true }
+    ];
+    var TOPICS = ["Amistad","Deportes","Gaming","Música","Cine y series","Tecnología","Cocina","Memes","Anime","Romance","Negocios y dinero","Autos y motos","Fiesta","Otro"];
+    var RULES_TEMPLATE = "1. Respeto ante todo: nada de insultos ni acoso.\n2. Nada de spam, estafas ni links de descargas.\n3. Solo mayores de 18 años.\n4. Lo que no cumpla las reglas se reporta y se expulsa.\n5. Los mensajes se borran solos a los 40 minutos.";
+    var BANNED_WORDS = ["pendejo","pendeja","puta","puto","mierda","verga","chingada","chingar","culero","idiota","imbecil","estupido","cabron","pinche"];
+    var PIRATE_DOMAINS = ["cuevana","pelisplus","gnula","repelis","pelisflix","cuevana3","descargas","torrent","pirlo","cliver","pelisgratis","seriespapaya","gnula.nu","megadede","plusdede"];
+    var EMOJIS = ["😀","😁","😂","🤣","😊","😍","😘","😎","🤩","😏","😌","🤗","🤔","🤨","😐","🙄","😴","🤤","😜","🤪","😝","😇","🙂","😉","😌","😋","😛","🤠","🥳","😺","👍","👎","👏","🙏","💪","🔥","✨","🎉","❤️","💔","💯","🎮","⚽","🎵","🍕","🍻","☕","🚗","🏍️","💸","📱"];
+    var STICKERS = ["😂","🤣","😍","🥰","😎","🤠","🥳","🤪","😜","👀","🙌","👏","🔥","💥","✨","🎉","❤️","💯","🎮","🏆","⚽","🍕","🍻","🐶","🐱","🦊","🐸","🚀","🌮","🇲🇽"];
+    var NICK_COLORS = ["#a3e635","#38bdf8","#f472b6","#fbbf24","#a78bfa","#34d399","#fb923c","#facc15","#7dd3fc","#fda4af"];
+
+    var S = {
+      user:null, profile:null,
+      rooms:new Map(), roomsLoaded:false, seedTried:false,
+      tabs:[], activeTab:"lobby",
+      currentRoomId:null, roomUnsubs:[], presenceTimer:null, tickTimer:null,
+      roomMsgs:[], roomPresence:[], myRoomMute:null, roomDoc:null,
+      dmChats:new Map(), dmUnsub:null, dmMsgs:[], currentDmId:null,
+      tabWatchers:{}, blocks:new Set(), acceptedRules:new Set(),
+      faltas:0, panelMode:"emojis", pendingRoom:null
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    function numFromUid(uid){ var h=0; for(var i=0;i<uid.length;i++){ h=((h*31)+uid.charCodeAt(i))>>>0; } return 1000 + (h % 9000); }
+    function colorFromUid(uid){ var h=0; for(var i=0;i<uid.length;i++){ h=((h*17)+uid.charCodeAt(i))>>>0; } return NICK_COLORS[h % NICK_COLORS.length]; }
+    function initials(name){ return (name||"?").trim().charAt(0).toUpperCase() || "?"; }
+    function slugify(s){ return (s||"sala").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28) || "sala"; }
+    function fmtTime(ts){ if(!ts) return ""; var d = ts.toDate ? ts.toDate() : new Date(ts); return d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}); }
+    function toast(msg, kind){
+      var t=document.createElement("div"); t.className="toast"+(kind==="err"?" err-t":kind==="ok"?" ok-t":""); t.textContent=msg;
+      $("toasts").appendChild(t); setTimeout(function(){ t.remove(); }, 4600);
+    }
+    function showConnNote(msg){ var n=$("conn-note"); if(!n) return; n.textContent=msg; n.classList.remove("hidden"); }
+    function hideConnNote(){ var n=$("conn-note"); if(n) n.classList.add("hidden"); }
+    function fsErr(e, donde){
+      console.warn("Firestore:", donde, e && e.code, e && e.message);
+      if(e && e.code==="permission-denied"){
+        showConnNote("El servidor de chat rechazó el acceso (faltan las reglas de seguridad de Firestore para PlazaChat). Avísale al administrador: la app está lista, pero la base de datos aún no acepta conexiones públicas.");
+      } else {
+        showConnNote("Sin conexión con el servidor de chat por ahora. Revisa tu internet y recarga la página.");
+      }
+    }
+    function openModal(html){
+      $("modal-root").innerHTML = '<div class="overlay" id="ovl"><div class="sheet">'+html+'</div></div>';
+      $("ovl").addEventListener("click", function(e){ if(e.target.id==="ovl") closeModal(); });
+    }
+    function closeModal(){ $("modal-root").innerHTML=""; }
+    function shareLink(roomId){
+      var base = location.href.split("#")[0].split("?")[0];
+      return roomId ? base + "?sala=" + encodeURIComponent(roomId) : base;
+    }
+    function copyText(txt, okMsg){
+      function done(){ toast(okMsg || "Link copiado. Pégalo donde quieras compartirlo.", "ok"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }catch(e){ toast("Copia este link: " + txt, "err"); }
+        ta.remove();
+      }
+    }
+
+    /* ================= ENTRADA / AUTH ================= */
+    var adultBox = $("f-adult"), nameInput = $("f-name"), enterBtn = $("btn-enter");
+    function validateEntry(){ enterBtn.disabled = !(adultBox.checked && nameInput.value.trim().length >= 2); }
+    adultBox.addEventListener("change", validateEntry);
+    nameInput.addEventListener("input", validateEntry);
+
+    $("entry-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      if(!FB_OK){ entryError("No se pudo cargar el servidor de chat. Revisa tu conexión y recarga la página."); return; }
+      var name = nameInput.value.trim();
+      if(name.length < 2){ entryError("Escribe un nombre de al menos 2 letras."); return; }
+      if(!adultBox.checked){ entryError("Confirma que tienes 18 años o más para entrar."); return; }
+      enterBtn.disabled = true; enterBtn.textContent = "Entrando…";
+      var country = $("f-country").value.trim(), city = $("f-city").value.trim();
+      var p = S.user ? Promise.resolve(S.user) : auth.signInAnonymously();
+      p.then(function(cred){
+        var user = cred.user || cred;
+        return saveProfile(user, name, country, city, true);
+      }).then(function(){
+        toast("¡Bienvenido a la plaza, " + name + "!", "ok");
+      }).catch(function(err){
+        console.warn(err);
+        entryError("No pudimos conectarte con el servidor de chat. Revisa tu internet e inténtalo de nuevo.");
+        enterBtn.disabled = false; enterBtn.textContent = "Entrar a la plaza →";
+      });
+    });
+    function entryError(msg){ var b=$("entry-error"); b.textContent=msg; b.classList.remove("hidden"); }
+
+    function saveProfile(user, name, country, city, isGuest){
+      var ref = db.collection("profiles").doc(user.uid);
+      return ref.get().then(function(snap){
+        var base = {
+          name:name, num:numFromUid(user.uid),
+          country:country || (snap.exists ? (snap.data().country||"") : ""),
+          city:city || (snap.exists ? (snap.data().city||"") : ""),
+          isGuest: !!isGuest, updatedAt: TS()
+        };
+        if(!snap.exists) base.createdAt = TS();
+        return ref.set(base, {merge:true});
+      });
+    }
+
+    $("btn-google-entry").addEventListener("click", function(){
+      if(!FB_OK){ entryError("No se pudo cargar el servidor de chat. Revisa tu conexión y recarga la página."); return; }
+      var provider = new firebase.auth.GoogleAuthProvider();
+      var p = S.user ? S.user.linkWithPopup(provider) : auth.signInWithPopup(provider);
+      p.then(function(cred){
+        var user = cred.user;
+        return db.collection("profiles").doc(user.uid).get().then(function(snap){
+          if(snap.exists){
+            return db.collection("profiles").doc(user.uid).set({isGuest:false, updatedAt:TS()}, {merge:true});
+          }
+          var nm = (user.displayName || "Usuario").split(" ")[0];
+          return saveProfile(user, user.displayName || nm, "", "", false);
+        });
+      }).then(function(){ toast("Cuenta de Google conectada. Tu perfil quedó protegido.", "ok"); })
+      .catch(function(err){
+        console.warn(err);
+        if(err && err.code === "auth/credential-already-in-use") entryError("Esa cuenta de Google ya tiene su propio perfil en PlazaChat. Entra como invitado o usa otra cuenta.");
+        else entryError("No se pudo conectar con Google. Puedes entrar como invitado con solo tu nombre.");
+      });
+    });
+
+    if (FB_OK) auth.onAuthStateChanged(function(user){
+      S.user = user || null;
+      if(!user){ showEntry(); return; }
+      db.collection("profiles").doc(user.uid).get().then(function(snap){
+        if(snap.exists){
+          S.profile = Object.assign({uid:user.uid}, snap.data());
+          S.faltas = S.profile.faltas || 0;
+          loadBlocks();
+          enterApp();
+        } else {
+          showEntry();
+          if(!user.isAnonymous && user.displayName) nameInput.value = user.displayName;
+          validateEntry();
+        }
+      }).catch(function(e){ fsErr(e, "perfil"); showEntry(); });
+    });
+    function showEntry(){ $("entry").classList.remove("hidden"); $("app").classList.add("hidden"); }
+    function loadBlocks(){
+      db.collection("blocks").doc(S.profile.uid).collection("users").get().then(function(q){
+        S.blocks = new Set(); q.forEach(function(d){ S.blocks.add(d.id); });
+      }).catch(function(){});
+    }
+
+    function enterApp(){
+      $("entry").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("me-name").textContent = S.profile.name;
+      $("me-num").textContent = "#" + S.profile.num;
+      $("me-avatar").textContent = initials(S.profile.name);
+      $("me-avatar").style.background = colorFromUid(S.profile.uid);
+      $("me-guest").classList.toggle("hidden", !S.profile.isGuest);
+      if(!S.roomsLoaded) watchRooms();
+      watchDmChats();
+      renderTabs();
+      var salaParam = new URLSearchParams(location.search).get("sala");
+      if(salaParam) S.pendingRoom = salaParam;
+      maybeOpenPendingRoom();
+    }
+
+    /* ================= SALAS / LOBBY ================= */
+    function watchRooms(){
+      db.collection("rooms").onSnapshot(function(q){
+        hideConnNote();
+        S.rooms.clear();
+        q.forEach(function(d){ S.rooms.set(d.id, Object.assign({id:d.id}, d.data())); });
+        S.roomsLoaded = true;
+        if(!hasOfficial() && !S.seedTried){ S.seedTried = true; seedOfficialRooms(); }
+        renderLobby();
+        maybeOpenPendingRoom();
+        if(S.currentRoomId && S.rooms.has(S.currentRoomId)){ S.roomDoc = S.rooms.get(S.currentRoomId); renderRoomHead(); }
+      }, function(e){ fsErr(e, "rooms"); });
+    }
+    function hasOfficial(){ var ok=false; S.rooms.forEach(function(r){ if(r.official) ok=true; }); return ok; }
+    function seedOfficialRooms(){
+      var batch = db.batch();
+      OFFICIAL_ROOMS.forEach(function(r){
+        batch.set(db.collection("rooms").doc(r.id), {
+          name:r.name, topic:r.topic, official:true, adult:!!r.adult,
+          ownerUid:null, ownerName:"PlazaChat", moderators:[],
+          rules:RULES_TEMPLATE, country:"", city:"",
+          presenceCount:0, lastMsgAt:null, closed:false, createdAt:TS()
+        }, {merge:true});
+      });
+      batch.commit().catch(function(e){ fsErr(e, "seed"); });
+    }
+    function roomTile(r){
+      if(r.official){
+        var off = OFFICIAL_ROOMS.filter(function(o){ return o.id===r.id; })[0];
+        var col = off ? off.color : "#a3e635", gl = off ? off.glyph : "#";
+        return '<span class="room-tile" style="background:'+col+'">'+esc(gl)+'</span>';
+      }
+      return '<span class="room-tile" style="background:'+colorFromUid(r.ownerUid||r.id)+'">'+esc(initials(r.name))+'</span>';
+    }
+    function roomCard(r){
+      var sub = esc(r.topic || "General");
+      if(r.country || r.city) sub += " · " + esc([r.city, r.country].filter(Boolean).join(", "));
+      if(!r.official && r.ownerName) sub += " · de " + esc(r.ownerName);
+      var badges = (r.official ? ' <span class="badge badge-oficial">OFICIAL</span>' : '') + (r.adult ? ' <span class="badge badge-adult">18+</span>' : '');
+      return '<button class="room-card" type="button" data-open-room="'+esc(r.id)+'">' + roomTile(r) +
+        '<span class="room-meta"><span class="room-name"># '+esc(r.name)+badges+'</span>' +
+        '<span class="room-sub" style="display:block">'+sub+'</span></span>' +
+        '<span class="room-side"><span class="presence-n">'+(r.presenceCount||0)+'</span><br/><span class="presence-t">adentro</span></span></button>';
+    }
+    function renderLobby(){
+      var q = ($("q").value || "").toLowerCase().trim();
+      function match(r){
+        if(r.closed) return false;
+        if(!q) return true;
+        return (r.name+" "+(r.topic||"")+" "+(r.country||"")+" "+(r.city||"")).toLowerCase().indexOf(q) >= 0;
+      }
+      var all = Array.from(S.rooms.values()).filter(match);
+      var officials = all.filter(function(r){ return r.official; });
+      var community = all.filter(function(r){ return !r.official; });
+      var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && ((r.presenceCount||0) > 0); })
+        .sort(function(a,b){ return (b.presenceCount||0) - (a.presenceCount||0); }).slice(0,5);
+      $("top-rooms").innerHTML = used.length ? used.map(roomCard).join("") :
+        '<div class="empty-note">Todavía no hay movimiento en vivo. Entra a una sala y sé el primero: en cuanto alguien platique, aquí se destacan las más usadas.</div>';
+      $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
+        '<div class="empty-note">Cargando las salas oficiales… si tarda, revisa tu conexión.</div>';
+      $("community-rooms").innerHTML = community.length ? community.map(roomCard).join("") :
+        '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón de abajo: tú pones las reglas y tú la moderas.</div>';
+      renderRequests();
+    }
+    $("q").addEventListener("input", renderLobby);
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-open-room]");
+      if(b) openRoom(b.getAttribute("data-open-room"));
+    });
+    function maybeOpenPendingRoom(){
+      if(S.pendingRoom && S.roomsLoaded){
+        var id = S.pendingRoom; S.pendingRoom = null;
+        if(S.rooms.has(id)){ openRoom(id); toast("Te trajo un link compartido: entraste directo a la sala.", "ok"); }
+        else toast("Esa sala del link ya no existe o fue cerrada.", "err");
+      }
+    }
+    $("btn-share-app").addEventListener("click", function(){ copyText(shareLink(null), "Link de PlazaChat copiado. Compártelo para invitar a tu grupo."); });
+    $("btn-plans").addEventListener("click", openPlans);
+    function openPlans(){
+      openModal(
+        '<h2>Planes de PlazaChat</h2><p class="sub">Sin cobros todavía: estamos validando la beta. Marca «Me interesa» y te avisamos cuando se active; eso nos dice qué construir primero.</p>' +
+        '<div class="plan-card"><h3>Premium</h3><div class="p">MXN 59 / mes</div><p>Insignia Premium, perfil destacado en la lista de presentes, más salas propias y más stickers.</p><button class="btn btn-small" data-interest="Premium MXN 59/mes" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>Comunidad destacada</h3><div class="p">MXN 299–999 / mes</div><p>Tu sala aparece arriba en su tema, insignia de creador verificado y herramientas extra de moderación para tu comunidad.</p><button class="btn btn-small" data-interest="Comunidad destacada" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>Packs de stickers</h3><div class="p">Pago único</div><p>Packs temáticos de stickers para tus salas y tus chats 1 a 1.</p><button class="btn btn-small" data-interest="Packs de stickers" type="button">Me interesa</button></div>' +
+        '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>'
+      );
+    }
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-interest]");
+      if(!b) return;
+      var plan = b.getAttribute("data-interest");
+      db.collection("planInterests").add({plan:plan, uid:S.profile.uid, name:S.profile.name, num:S.profile.num, at:TS()})
+        .then(function(){ toast("¡Anotado! Te avisaremos cuando «" + plan + "» esté disponible.", "ok"); closeModal(); })
+        .catch(function(){ toast("Anotado en este teléfono. Gracias por el interés.", "ok"); closeModal(); });
+    });
+    </script>
+    <script>
+    /* ================= PESTAÑAS (estilo mIRC) ================= */
+    function tabKey(t){ return t.type + ":" + t.id; }
+    function addTab(type, id, label){
+      var k = type + ":" + id;
+      if(!S.tabs.some(function(t){ return tabKey(t)===k; })){
+        S.tabs.push({type:type, id:id, label:label, unread:0, lastRead:Date.now()});
+        watchTab(type, id);
+      }
+      renderTabs();
+    }
+    function removeTab(type, id){
+      var k = type + ":" + id;
+      S.tabs = S.tabs.filter(function(t){ return tabKey(t)!==k; });
+      if(S.tabWatchers[k]){ S.tabWatchers[k](); delete S.tabWatchers[k]; }
+      if(S.activeTab === k) showLobby();
+      renderTabs();
+    }
+    function watchTab(type, id){
+      var k = type + ":" + id;
+      var col = type === "room"
+        ? db.collection("rooms").doc(id).collection("messages")
+        : db.collection("chats").doc(id).collection("messages");
+      S.tabWatchers[k] = col.orderBy("createdAt","desc").limit(1).onSnapshot(function(q){
+        q.forEach(function(d){
+          var m = d.data();
+          if(!m.createdAt) return;
+          var t = S.tabs.filter(function(x){ return tabKey(x)===k; })[0];
+          if(!t) return;
+          var when = m.createdAt.toDate ? m.createdAt.toDate().getTime() : 0;
+          if(S.activeTab !== k && m.uid !== S.profile.uid && when > t.lastRead){
+            t.unread = Math.min(t.unread + 1, 99); renderTabs();
+          }
+        });
+      }, function(){});
+    }
+    function renderTabs(){
+      var html = '<button class="tab lobby-tab' + (S.activeTab==="lobby" ? " active" : "") + '" data-tab="lobby" type="button"><span class="tl">⌂ Plaza</span></button>';
+      S.tabs.forEach(function(t){
+        var k = tabKey(t);
+        html += '<button class="tab' + (S.activeTab===k ? " active" : "") + '" data-tab="'+esc(k)+'" type="button">' +
+          '<span class="tl">' + (t.type==="room" ? "# " : "💬 ") + esc(t.label) + '</span>' +
+          (t.unread ? '<span class="unread">'+t.unread+'</span>' : '') +
+          '<span class="x" data-close-tab="'+esc(k)+'" title="Cerrar pestaña">×</span></button>';
+      });
+      $("tabbar").innerHTML = html;
+    }
+    $("tabbar").addEventListener("click", function(e){
+      var cx = e.target.closest("[data-close-tab]");
+      if(cx){
+        e.stopPropagation();
+        var parts = cx.getAttribute("data-close-tab").split(":");
+        if(parts[0]==="room" && S.currentRoomId===parts[1]) leaveRoom();
+        if(parts[0]==="dm" && S.currentDmId===parts[1]) leaveDm();
+        removeTab(parts[0], parts.slice(1).join(":"));
+        return;
+      }
+      var tb = e.target.closest("[data-tab]");
+      if(!tb) return;
+      var k = tb.getAttribute("data-tab");
+      if(k === "lobby"){ showLobby(); return; }
+      var parts = k.split(":");
+      if(parts[0]==="room") openRoom(parts.slice(1).join(":"), true);
+      else openDm(parts.slice(1).join(":"));
+    });
+    function setActiveTab(k){
+      S.activeTab = k;
+      var t = S.tabs.filter(function(x){ return tabKey(x)===k; })[0];
+      if(t){ t.unread = 0; t.lastRead = Date.now(); }
+      $("view-lobby").classList.toggle("hidden", k !== "lobby");
+      $("view-room").classList.toggle("hidden", !(k.indexOf("room:")===0));
+      $("view-dm").classList.toggle("hidden", !(k.indexOf("dm:")===0));
+      renderTabs();
+    }
+    function showLobby(){
+      if(S.currentRoomId) leaveRoom();
+      if(S.currentDmId) leaveDm();
+      setActiveTab("lobby");
+    }
+
+    /* ================= SALA: ENTRAR / SALIR ================= */
+    function isModOf(room){
+      if(!room || !S.profile) return false;
+      return room.ownerUid === S.profile.uid || (room.moderators || []).indexOf(S.profile.uid) >= 0;
+    }
+    function openRoom(id, fromTab){
+      var room = S.rooms.get(id);
+      if(!room){ toast("Esa sala ya no existe.", "err"); return; }
+      if(room.closed){ toast("Esa sala fue cerrada por su creador o por administración.", "err"); return; }
+      if(room.adult && !S.acceptedRules.has("adult:" + id)){
+        openModal('<h2>Sala 18+: ' + esc(room.name) + '</h2><p class="sub">Esta sala es solo para adultos. Al crear tu entrada ya confirmaste tu mayoría de edad; confírmalo una vez más para entrar. No necesitas cuenta de Google ni nada más.</p>' +
+          '<div class="actions"><button class="btn btn-green" id="m-adult-ok" type="button">Sí, tengo 18+ — entrar</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+        $("m-adult-ok").addEventListener("click", function(){ S.acceptedRules.add("adult:" + id); closeModal(); openRoom(id, fromTab); });
+        return;
+      }
+      if(S.currentRoomId === id){ setActiveTab("room:"+id); return; }
+      // Aceptación de reglas en comunidades
+      if(!room.official && room.rules && !S.acceptedRules.has(id) && room.ownerUid !== S.profile.uid){
+        openModal('<h2>Reglas de #'+esc(room.name)+'</h2><p class="sub">Esta comunidad la modera su creador, <strong style="color:var(--text)">'+esc(room.ownerName||"")+'</strong>, no PlazaChat. Lee sus reglas antes de entrar:</p>' +
+          '<div class="rules-box">'+esc(room.rules)+'</div>' +
+          '<div class="actions"><button class="btn btn-green" id="m-accept-rules" type="button">Acepto las reglas, entrar</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+        $("m-accept-rules").addEventListener("click", function(){ S.acceptedRules.add(id); closeModal(); openRoom(id, fromTab); });
+        return;
+      }
+      // ¿Expulsado?
+      db.collection("rooms").doc(id).collection("mutes").doc(S.profile.uid).get().then(function(snap){
+        if(snap.exists && snap.data().kind === "ban"){
+          toast("Fuiste expulsado de esta sala por su moderación.", "err"); return;
+        }
+        doOpenRoom(room);
+      }).catch(function(){ doOpenRoom(room); });
+    }
+    function doOpenRoom(room){
+      if(S.currentRoomId) leaveRoom();
+      if(S.currentDmId) leaveDm();
+      S.currentRoomId = room.id; S.roomDoc = room; S.roomMsgs = []; S.roomPresence = []; S.myRoomMute = null;
+      addTab("room", room.id, room.name);
+      setActiveTab("room:" + room.id);
+      renderRoomHead();
+      $("room-msgs").innerHTML = '<div class="msg system">Entraste a #'+esc(room.name)+'. Los mensajes se borran solos a los 40 minutos.</div>';
+      joinPresence(room.id);
+      // listeners de la sala
+      var rid = room.id;
+      S.roomUnsubs.push(db.collection("rooms").doc(rid).onSnapshot(function(d){
+        if(d.exists){ S.roomDoc = Object.assign({id:rid}, d.data()); renderRoomHead(); }
+      }, function(){}));
+      S.roomUnsubs.push(db.collection("rooms").doc(rid).collection("messages")
+        .orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
+          var now = Date.now(), arr = [];
+          q.forEach(function(doc){
+            var m = Object.assign({id:doc.id}, doc.data());
+            var exp = m.expiresAt && m.expiresAt.toDate ? m.expiresAt.toDate().getTime() : now + 40*60000;
+            if(exp > now && !S.blocks.has(m.uid)) arr.push(m);
+          });
+          arr.reverse(); S.roomMsgs = arr; renderRoomMsgs();
+        }, function(e){ fsErr(e, "mensajes"); }));
+      S.roomUnsubs.push(db.collection("rooms").doc(rid).collection("presence").onSnapshot(function(q){
+        var now = Date.now(), arr = [];
+        q.forEach(function(doc){
+          var p = Object.assign({uid:doc.id}, doc.data());
+          var seen = p.lastSeen && p.lastSeen.toDate ? p.lastSeen.toDate().getTime() : now;
+          if(now - seen < 90000) arr.push(p);
+        });
+        arr.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
+        S.roomPresence = arr; renderRoomHead();
+      }, function(){}));
+      S.roomUnsubs.push(db.collection("rooms").doc(rid).collection("mutes").doc(S.profile.uid).onSnapshot(function(d){
+        S.myRoomMute = d.exists ? d.data() : null; renderComposerState();
+      }, function(){}));
+      S.tickTimer = setInterval(function(){ renderRoomMsgs(true); }, 30000);
+    }
+    function renderRoomHead(){
+      var r = S.roomDoc; if(!r) return;
+      $("room-title").textContent = "# " + r.name;
+      var sub = (r.topic || "") + (r.country || r.city ? " · " + [r.city, r.country].filter(Boolean).join(", ") : "") +
+        " · " + S.roomPresence.length + " presente" + (S.roomPresence.length===1?"":"s");
+      if(!r.official) sub += " · modera: " + (r.ownerUid === S.profile.uid ? "tú" : (r.ownerName || "su creador"));
+      $("room-sub").textContent = sub;
+    }
+    function renderComposerState(){
+      var muted = S.myRoomMute && S.myRoomMute.kind === "mute";
+      $("room-muted").classList.toggle("hidden", !muted);
+      if(muted) $("room-muted").textContent = "Estás silenciado en esta sala por su moderación. Puedes leer, pero no escribir.";
+      $("room-composer").style.display = muted ? "none" : "";
+    }
+    function joinPresence(rid){
+      var ref = db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid);
+      ref.set({name:S.profile.name, num:S.profile.num, isGuest:!!S.profile.isGuest, lastSeen:TS()}).catch(function(){});
+      db.collection("rooms").doc(rid).update({presenceCount: INC(1)}).catch(function(){});
+      S.presenceTimer = setInterval(function(){ ref.update({lastSeen:TS()}).catch(function(){}); }, 20000);
+    }
+    function leaveRoom(){
+      var rid = S.currentRoomId; if(!rid) return;
+      S.roomUnsubs.forEach(function(u){ try{u();}catch(e){} }); S.roomUnsubs = [];
+      if(S.presenceTimer){ clearInterval(S.presenceTimer); S.presenceTimer = null; }
+      if(S.tickTimer){ clearInterval(S.tickTimer); S.tickTimer = null; }
+      db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid).delete().catch(function(){});
+      db.collection("rooms").doc(rid).update({presenceCount: INC(-1)}).catch(function(){});
+      S.currentRoomId = null; S.roomDoc = null;
+      $("emoji-panel").classList.add("hidden");
+    }
+    window.addEventListener("beforeunload", function(){
+      if(S.currentRoomId){
+        db.collection("rooms").doc(S.currentRoomId).collection("presence").doc(S.profile.uid).delete().catch(function(){});
+      }
+    });
+
+    /* ================= MENSAJES DE SALA ================= */
+    function renderRoomMsgs(light){
+      var box = $("room-msgs"); if(!box || !S.currentRoomId) return;
+      var now = Date.now(), html = "";
+      var oldest = null;
+      S.roomMsgs.forEach(function(m){
+        var exp = m.expiresAt && m.expiresAt.toDate ? m.expiresAt.toDate().getTime() : now + 40*60000;
+        var leftMin = Math.max(0, Math.round((exp - now)/60000));
+        if(oldest === null || exp < oldest) oldest = exp;
+        var col = colorFromUid(m.uid);
+        if(m.type === "sticker"){
+          html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
+        } else {
+          html += '<div class="msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
+        }
+      });
+      box.innerHTML = html || '<div class="msg system">Sala tranquila por ahora. Escribe el primer mensaje: se borrará solo en 40 minutos.</div>';
+      box.scrollTop = box.scrollHeight;
+      if(oldest) $("room-ttl").textContent = "el más viejo se borra en " + Math.max(0, Math.round((oldest-now)/60000)) + " min";
+    }
+    $("room-msgs").addEventListener("click", function(e){
+      var el = e.target.closest("[data-msg]"); if(!el) return;
+      var m = S.roomMsgs.filter(function(x){ return x.id === el.getAttribute("data-msg"); })[0];
+      if(m) openMsgActions(m);
+    });
+    function checkFilter(text){
+      var low = " " + text.toLowerCase() + " ";
+      var hasUrl = /(https?:\/\/|www\.)/.test(text.toLowerCase());
+      if(hasUrl){
+        for(var i=0;i<PIRATE_DOMAINS.length;i++){
+          if(text.toLowerCase().indexOf(PIRATE_DOMAINS[i]) >= 0) return {ok:false, falta:"link de piratería o descargas", msg:"Ese link es de piratería/descargas y está prohibido en PlazaChat. Quedó registrada una falta en tu cuenta."};
+        }
+        return {ok:false, msg:"Los links están desactivados en la beta de PlazaChat (spam y piratería). Comparte el nombre de lo que recomiendas, sin link."};
+      }
+      for(var j=0;j<BANNED_WORDS.length;j++){
+        if(low.indexOf(" " + BANNED_WORDS[j]) >= 0 || low.indexOf(BANNED_WORDS[j] + " ") >= 0 || low.indexOf(BANNED_WORDS[j] + "s ") >= 0){
+          return {ok:false, falta:"lenguaje prohibido", msg:"Ese mensaje trae lenguaje prohibido y no se envió. Quedó registrada una falta en tu cuenta."};
+        }
+      }
+      return {ok:true};
+    }
+    function registerFalta(reason){
+      S.faltas++;
+      db.collection("profiles").doc(S.profile.uid).update({faltas: INC(1)}).catch(function(){});
+      db.collection("strikes").add({uid:S.profile.uid, name:S.profile.name, num:S.profile.num, reason:reason, at:TS()}).catch(function(){});
+      if(S.faltas >= 3) toast("Llevas " + S.faltas + " faltas. A la siguiente falta grave, administración puede suspender tu acceso a PlazaChat.", "err");
+    }
+    function sendRoomMessage(text, type){
+      if(!S.currentRoomId) return;
+      if(S.myRoomMute && S.myRoomMute.kind === "mute"){ toast("Estás silenciado en esta sala.", "err"); return; }
+      var chk = checkFilter(text);
+      if(!chk.ok){ toast(chk.msg, "err"); if(chk.falta) registerFalta(chk.falta); return; }
+      var rid = S.currentRoomId;
+      db.collection("rooms").doc(rid).collection("messages").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num,
+        text:text, type:type || "text",
+        createdAt:TS(), expiresAt:new Date(Date.now() + 40*60000)
+      }).then(function(){
+        db.collection("rooms").doc(rid).update({lastMsgAt:TS()}).catch(function(){});
+      }).catch(function(e){ fsErr(e, "enviar"); toast("No se pudo enviar. Revisa tu conexión.", "err"); });
+    }
+    function doSend(){
+      var inp = $("room-input"), v = inp.value.trim();
+      if(!v) return;
+      inp.value = ""; inp.style.height = "auto";
+      sendRoomMessage(v, "text");
+    }
+    $("btn-send").addEventListener("click", doSend);
+    $("room-input").addEventListener("keydown", function(e){
+      if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); doSend(); }
+    });
+    $("room-input").addEventListener("input", function(){
+      this.style.height = "auto"; this.style.height = Math.min(this.scrollHeight, 110) + "px";
+    });
+    $("btn-photo").addEventListener("click", function(){
+      openModal('<h2>Fotos: muy pronto 📷</h2><p class="sub">Primero validamos el chat de texto con tu grupo. Las fotos llegarán cuando podamos revisarlas automáticamente antes de publicarse, como debe ser.<br/><br/>Video, audios y archivos quedan <strong style="color:var(--text)">fuera de la beta</strong>: con ellos se cuelan películas pirata, virus y costos de servidor que matarían el proyecto. Texto, emojis y stickers sí, sin límite.</p><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Entendido</button></div>');
+    });
+    /* Panel de emojis / stickers */
+    $("btn-emoji").addEventListener("click", function(){
+      $("emoji-panel").classList.toggle("hidden"); renderEmojiPanel();
+    });
+    $("tab-close-panel").addEventListener("click", function(){ $("emoji-panel").classList.add("hidden"); });
+    $("tab-emojis").addEventListener("click", function(){ S.panelMode = "emojis"; renderEmojiPanel(); });
+    $("tab-stickers").addEventListener("click", function(){ S.panelMode = "stickers"; renderEmojiPanel(); });
+    function renderEmojiPanel(){
+      var list = S.panelMode === "stickers" ? STICKERS : EMOJIS;
+      $("emoji-grid").innerHTML = list.map(function(e){
+        return '<button type="button" class="' + (S.panelMode==="stickers" ? "stk" : "") + '" data-emoji="' + esc(e) + '">' + esc(e) + '</button>';
+      }).join("");
+    }
+    $("emoji-grid").addEventListener("click", function(e){
+      var b = e.target.closest("[data-emoji]"); if(!b) return;
+      var v = b.getAttribute("data-emoji");
+      if(S.panelMode === "stickers"){ sendRoomMessage(v, "sticker"); $("emoji-panel").classList.add("hidden"); }
+      else { var inp = $("room-input"); inp.value += v; inp.focus(); }
+    });
+    $("btn-room-share").addEventListener("click", function(){
+      if(S.currentRoomId) copyText(shareLink(S.currentRoomId), "Link de esta sala copiado. Mándalo a tu grupo y caen directo aquí.");
+    });
+
+    /* ================= ACCIONES SOBRE MENSAJES / USUARIOS ================= */
+    function openMsgActions(m){
+      var mine = m.uid === S.profile.uid;
+      var room = S.roomDoc, iMod = isModOf(room);
+      var html = '<h2 style="font-size:1.1rem">' + esc(m.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(m.num) + '</span></h2>' +
+        '<p class="sub">«' + esc(String(m.text).slice(0,140)) + '»</p><div class="actions">';
+      if(!mine) html += '<button class="btn" id="a-dm" type="button">Pedir chat 1 a 1</button>';
+      if(!mine) html += '<button class="btn" id="a-report" type="button">Reportar mensaje</button>';
+      if(!mine) html += '<button class="btn" id="a-block" type="button">Bloquear a esta persona</button>';
+      if(iMod && !mine) html += '<button class="btn" id="a-mute" type="button">Silenciar en esta sala</button>';
+      if(iMod && !mine) html += '<button class="btn" id="a-ban" type="button">Expulsar de esta sala</button>';
+      if(iMod || mine) html += '<button class="btn" id="a-del" type="button">Borrar este mensaje</button>';
+      html += '<button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>';
+      openModal(html);
+      var q = function(id){ return $(id); };
+      if(q("a-dm")) q("a-dm").addEventListener("click", function(){ closeModal(); requestDm(m); });
+      if(q("a-report")) q("a-report").addEventListener("click", function(){ closeModal(); reportMessage(m); });
+      if(q("a-block")) q("a-block").addEventListener("click", function(){ closeModal(); blockUser(m.uid, m.name); });
+      if(q("a-mute")) q("a-mute").addEventListener("click", function(){ closeModal(); setMute(m.uid, "mute", m.name); });
+      if(q("a-ban")) q("a-ban").addEventListener("click", function(){ closeModal(); setMute(m.uid, "ban", m.name); });
+      if(q("a-del")) q("a-del").addEventListener("click", function(){
+        closeModal();
+        db.collection("rooms").doc(S.currentRoomId).collection("messages").doc(m.id).delete()
+          .then(function(){ toast("Mensaje borrado.", "ok"); }).catch(function(){ toast("No se pudo borrar.", "err"); });
+      });
+    }
+    function reportMessage(m){
+      openModal('<h2>Reportar mensaje</h2><p class="sub">El reporte guarda la evidencia (texto, autor y sala) aunque el mensaje se borre a los 40 minutos. Lo revisa administración de PlazaChat y puede terminar en strike o ban de plataforma.</p>' +
+        '<div class="field"><label for="r-reason">Motivo</label><select id="r-reason"><option>Acoso o insultos</option><option>Spam o estafas</option><option>Piratería o links prohibidos</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div>' +
+        '<div class="actions"><button class="btn btn-pink" id="r-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      $("r-send").addEventListener("click", function(){
+        db.collection("reports").add({
+          type:"message", reason:$("r-reason").value,
+          messageText:m.text, messageType:m.type || "text",
+          authorUid:m.uid, authorName:m.name, authorNum:m.num,
+          roomId:S.currentRoomId, roomName:S.roomDoc ? S.roomDoc.name : "",
+          reporterUid:S.profile.uid, reporterName:S.profile.name, reporterNum:S.profile.num,
+          createdAt:TS()
+        }).then(function(){ closeModal(); toast("Reporte enviado. La evidencia quedó guardada.", "ok"); })
+        .catch(function(e){ fsErr(e, "reporte"); closeModal(); toast("No se pudo enviar el reporte. Inténtalo de nuevo.", "err"); });
+      });
+    }
+    function blockUser(uid, name){
+      S.blocks.add(uid);
+      db.collection("blocks").doc(S.profile.uid).collection("users").doc(uid).set({name:name||"", at:TS()}).catch(function(){});
+      toast("Bloqueaste a " + (name||"esta persona") + ". Ya no verás sus mensajes.", "ok");
+      if(S.currentRoomId) renderRoomMsgs();
+    }
+    function setMute(uid, kind, name){
+      db.collection("rooms").doc(S.currentRoomId).collection("mutes").doc(uid).set({
+        kind:kind, by:S.profile.uid, byName:S.profile.name, name:name||"", at:TS()
+      }).then(function(){
+        if(kind === "ban"){
+          db.collection("rooms").doc(S.currentRoomId).collection("presence").doc(uid).delete().catch(function(){});
+          toast((name||"Usuario") + " fue expulsado de la sala.", "ok");
+        } else toast((name||"Usuario") + " fue silenciado en esta sala.", "ok");
+      }).catch(function(){ toast("No se pudo aplicar. Solo el creador y los moderadores pueden hacerlo.", "err"); });
+    }
+
+    /* ================= PRESENTES Y MODERACIÓN ================= */
+    $("btn-room-people").addEventListener("click", openPeople);
+    function openPeople(){
+      var room = S.roomDoc; if(!room) return;
+      var iOwner = room.ownerUid === S.profile.uid, iMod = isModOf(room);
+      var html = '<h2>Presentes en #' + esc(room.name) + '</h2>' +
+        '<p class="sub">' + S.roomPresence.length + ' persona(s) ahora. ' + (room.official ? 'Sala oficial de PlazaChat.' : 'Comunidad de <strong style="color:var(--text)">' + esc(room.ownerName||"") + '</strong>: su creador y moderadores la moderan.') + '</p>';
+      if(room.rules) html += '<div class="sec-title" style="margin-top:6px">Reglas de la sala</div><div class="rules-box">' + esc(room.rules) + '</div>';
+      html += '<div class="sec-title">Gente en la sala</div><div class="people-list">';
+      if(!S.roomPresence.length) html += '<div class="empty-note">Solo estás tú por ahora.</div>';
+      S.roomPresence.forEach(function(p){
+        var badges = "";
+        if(room.ownerUid === p.uid) badges += ' <span class="badge badge-oficial">CREADOR</span>';
+        else if((room.moderators||[]).indexOf(p.uid) >= 0) badges += ' <span class="badge badge-mod">MOD</span>';
+        if(p.isGuest) badges += ' <span class="badge badge-invitado">INVITADO</span>';
+        html += '<button class="person" type="button" data-person="' + esc(p.uid) + '" data-pname="' + esc(p.name||"") + '"><span class="avatar" style="background:' + colorFromUid(p.uid) + '">' + esc(initials(p.name)) + '</span><span class="who"><span class="pn">' + esc(p.name) + badges + '</span><br/><span class="ps">#' + esc(p.num) + '</span></span><span class="dot"></span></button>';
+      });
+      html += '</div>';
+      if(iMod){
+        html += '<div class="sec-title">Moderación de esta sala</div>' +
+          '<p class="sub" style="margin-bottom:10px">Toca a una persona en la lista para silenciarla o expulsarla. Los silenciados y expulsados quedan registrados en la sala.</p>' +
+          '<div id="mutes-box"><div class="empty-note">Cargando registros de moderación…</div></div>';
+      }
+      if(iOwner){
+        html += '<div class="sec-title">Nombrar moderador</div>' +
+          '<div class="field"><label for="mod-num">Número de la persona (ej. 4821)</label><input id="mod-num" type="number" inputmode="numeric" placeholder="Número # de su perfil" /></div>' +
+          '<button class="btn btn-small" id="m-add-mod" type="button">Nombrar moderador</button>' +
+          '<div class="sec-title">Reglas de mi sala</div>' +
+          '<div class="field"><textarea id="m-rules" rows="5">' + esc(room.rules || "") + '</textarea></div>' +
+          '<button class="btn btn-small" id="m-save-rules" type="button">Guardar reglas</button>' +
+          '<div class="sec-title">Zona de riesgo</div>' +
+          '<button class="btn btn-small" id="m-close-room" type="button" style="border-color:rgba(251,113,133,.5);color:#fecdd3">Cerrar esta sala para siempre</button>';
+      }
+      html += '<div class="actions"><button class="btn btn-green" id="m-share" type="button">Compartir link de esta sala</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
+      openModal(html);
+      $("m-share").addEventListener("click", function(){ copyText(shareLink(room.id), "Link de esta sala copiado. Mándalo a tu grupo y caen directo aquí."); });
+      if(iMod) loadMutes(room.id);
+      if(iOwner){
+        $("m-add-mod").addEventListener("click", function(){
+          var n = parseInt($("mod-num").value, 10);
+          if(!n){ toast("Escribe el número de la persona.", "err"); return; }
+          db.collection("profiles").where("num","==",n).limit(1).get().then(function(q){
+            if(q.empty){ toast("No encontramos a nadie con el número #" + n + ".", "err"); return; }
+            var doc = q.docs[0];
+            if(doc.id === S.profile.uid){ toast("Tú ya eres el creador de la sala.", "err"); return; }
+            var mods = (S.roomDoc.moderators || []).slice();
+            if(mods.indexOf(doc.id) < 0) mods.push(doc.id);
+            db.collection("rooms").doc(room.id).update({moderators:mods}).then(function(){
+              toast(doc.data().name + " ahora es moderador de tu sala.", "ok"); closeModal();
+            }).catch(function(){ toast("No se pudo nombrar. Inténtalo de nuevo.", "err"); });
+          }).catch(function(e){ fsErr(e, "buscar mod"); });
+        });
+        $("m-save-rules").addEventListener("click", function(){
+          db.collection("rooms").doc(room.id).update({rules:$("m-rules").value.trim()})
+            .then(function(){ toast("Reglas actualizadas.", "ok"); }).catch(function(){ toast("No se pudieron guardar.", "err"); });
+        });
+        $("m-close-room").addEventListener("click", function(){
+          db.collection("rooms").doc(room.id).update({closed:true}).then(function(){
+            closeModal(); leaveRoom(); removeTab("room", room.id);
+            toast("Sala cerrada. Ya no aparece en la plaza.", "ok");
+          }).catch(function(){ toast("No se pudo cerrar la sala.", "err"); });
+        });
+      }
+      document.querySelectorAll("[data-person]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var uid = b.getAttribute("data-person"), nm = b.getAttribute("data-pname");
+          if(uid === S.profile.uid){ toast("Ese eres tú: " + S.profile.name + " #" + S.profile.num + ".", "ok"); return; }
+          closeModal();
+          openMsgActions({id:"", uid:uid, name:nm, num:"", text:"(desde la lista de presentes)", type:"text"});
+        });
+      });
+    }
+    function loadMutes(rid){
+      db.collection("rooms").doc(rid).collection("mutes").get().then(function(q){
+        var box = $("mutes-box"); if(!box) return;
+        if(q.empty){ box.innerHTML = '<div class="empty-note">Sin silenciados ni expulsados en esta sala.</div>'; return; }
+        var html = "";
+        q.forEach(function(d){
+          var mu = d.data();
+          html += '<div class="kv"><b>' + esc(mu.name || "Usuario") + ' — ' + (mu.kind === "ban" ? "expulsado" : "silenciado") + '</b><span><button class="btn btn-small" data-unmute="' + esc(d.id) + '" type="button">Quitar</button></span></div>';
+        });
+        box.innerHTML = html;
+        box.querySelectorAll("[data-unmute]").forEach(function(b){
+          b.addEventListener("click", function(){
+            db.collection("rooms").doc(rid).collection("mutes").doc(b.getAttribute("data-unmute")).delete()
+              .then(function(){ toast("Registro de moderación quitado.", "ok"); loadMutes(rid); })
+              .catch(function(){ toast("No se pudo quitar.", "err"); });
+          });
+        });
+      }).catch(function(){ var b=$("mutes-box"); if(b) b.innerHTML = '<div class="empty-note">No se pudieron cargar los registros.</div>'; });
+    }
+
+    /* ================= CREAR SALA ================= */
+    $("btn-create-room").addEventListener("click", function(){
+      var topicOpts = TOPICS.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
+      openModal(
+        '<h2>Crea tu comunidad pública</h2>' +
+        '<p class="sub">Tu sala nace pública y descubrible: cualquiera puede encontrarla por tema, país o ciudad. <strong style="color:var(--text)">Tú eres su moderador principal</strong>: pones las reglas, nombras moderadores, silencias y expulsas. PlazaChat no modera las salas de la comunidad; solo interviene en reportes graves y bans de plataforma.</p>' +
+        '<div class="field"><label for="c-name">Nombre de la sala</label><input id="c-name" type="text" maxlength="30" placeholder="Ej. Gaming Guadalajara" /></div>' +
+        '<div class="field"><label for="c-topic">Tema</label><select id="c-topic">' + topicOpts + '</select></div>' +
+        '<div class="row2"><div class="field"><label for="c-country">País (etiqueta)</label><input id="c-country" type="text" maxlength="30" placeholder="México" /></div>' +
+        '<div class="field"><label for="c-city">Ciudad (etiqueta)</label><input id="c-city" type="text" maxlength="30" placeholder="Guadalajara" /></div></div>' +
+        '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea><div class="hint">Se muestran fijadas al entrar y cada quien las acepta para participar. En la beta solo se permite texto, emojis y stickers: fotos muy pronto; video, audios y archivos están bloqueados en todas las salas.</div></div>' +
+        '<label class="check"><input id="c-accept" type="checkbox" /><span>Acepto que <strong>yo modero mi sala</strong> (y mis moderadores), y que si la abandono o se sale de control, PlazaChat puede cerrarla.</span></label>' +
+        '<div class="actions"><button class="btn btn-green" id="c-create" type="button">Crear mi sala pública</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>'
+      );
+      $("c-create").addEventListener("click", function(){
+        var name = $("c-name").value.trim();
+        if(name.length < 3){ toast("Ponle un nombre de al menos 3 letras a tu sala.", "err"); return; }
+        if(!$("c-accept").checked){ toast("Marca la casilla: crear una sala es aceptar moderarla.", "err"); return; }
+        var id = slugify(name) + "-" + Math.random().toString(36).slice(2, 6);
+        var data = {
+          name:name, topic:$("c-topic").value, official:false, adult:$("c-topic").value === "Romance",
+          ownerUid:S.profile.uid, ownerName:S.profile.name, moderators:[],
+          rules:$("c-rules").value.trim() || RULES_TEMPLATE,
+          country:$("c-country").value.trim(), city:$("c-city").value.trim(),
+          presenceCount:0, lastMsgAt:null, closed:false, createdAt:TS()
+        };
+        db.collection("rooms").doc(id).set(data).then(function(){
+          S.rooms.set(id, Object.assign({id:id}, data));
+          closeModal();
+          openModal('<h2>¡Tu sala ya existe! 🎉</h2><p class="sub">#'+esc(name)+' está pública en la plaza. Comparte su link y tu grupo cae directo en la sala, sin buscar nada:</p>' +
+            '<div class="rules-box mono" style="font-size:.82rem">' + esc(shareLink(id)) + '</div>' +
+            '<div class="actions"><button class="btn btn-green" id="c-share" type="button">Copiar link de mi sala</button><button class="btn" id="c-go" type="button">Entrar a mi sala</button></div>');
+          $("c-share").addEventListener("click", function(){ copyText(shareLink(id), "Link de tu sala copiado."); });
+          $("c-go").addEventListener("click", function(){ closeModal(); openRoom(id); });
+          renderLobby();
+        }).catch(function(e){ fsErr(e, "crear sala"); toast("No se pudo crear la sala. Inténtalo de nuevo.", "err"); });
+      });
+    });
+
+    /* ================= CHATS 1 A 1 ================= */
+    function dmIdFor(a, b){ return [a, b].sort().join("_"); }
+    function requestDm(m){
+      var otherUid = m.uid, otherName = m.name || "Usuario";
+      var id = dmIdFor(S.profile.uid, otherUid);
+      var ref = db.collection("chats").doc(id);
+      ref.get().then(function(snap){
+        if(snap.exists){
+          var c = snap.data();
+          if(c.status === "accepted"){ openDm(id); return; }
+          if(c.to === S.profile.uid){
+            ref.update({status:"accepted"}).then(function(){ openDm(id); });
+            return;
+          }
+          toast("Ya le pediste chat a " + otherName + ". Espera a que acepte.", "ok"); return;
+        }
+        ref.set({
+          members:[S.profile.uid, otherUid], from:S.profile.uid, to:otherUid,
+          fromName:S.profile.name, toName:otherName, status:"pending",
+          createdAt:TS(), lastMsgAt:null
+        }).then(function(){ toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en tus pestañas de abajo.", "ok"); })
+        .catch(function(e){ fsErr(e, "dm"); toast("No se pudo enviar la solicitud.", "err"); });
+      }).catch(function(e){ fsErr(e, "dm"); });
+    }
+    function watchDmChats(){
+      if(S.dmUnsub) return;
+      S.dmUnsub = db.collection("chats").where("members","array-contains", S.profile.uid).onSnapshot(function(q){
+        S.dmChats.clear();
+        q.forEach(function(d){ S.dmChats.set(d.id, Object.assign({id:d.id}, d.data())); });
+        renderRequests();
+      }, function(e){ fsErr(e, "chats"); });
+    }
+    function renderRequests(){
+      var box = $("requests-box"); if(!box) return;
+      var reqs = Array.from(S.dmChats.values()).filter(function(c){ return c.status === "pending" && c.to === S.profile.uid; });
+      if(!reqs.length){ box.innerHTML = ""; return; }
+      var html = '<div class="sec-title">Solicitudes de chat 1 a 1</div>';
+      reqs.forEach(function(c){
+        html += '<div class="req-card"><span class="avatar" style="background:' + colorFromUid(c.from) + '">' + esc(initials(c.fromName)) + '</span>' +
+          '<span class="who"><strong>' + esc(c.fromName) + '</strong> quiere platicar contigo 1 a 1</span>' +
+          '<button class="btn btn-small btn-pink" data-accept-dm="' + esc(c.id) + '" type="button">Aceptar</button>' +
+          '<button class="btn btn-small" data-reject-dm="' + esc(c.id) + '" type="button">No</button></div>';
+      });
+      box.innerHTML = html;
+    }
+    document.addEventListener("click", function(e){
+      var a = e.target.closest("[data-accept-dm]"), r = e.target.closest("[data-reject-dm]");
+      if(a){
+        var id = a.getAttribute("data-accept-dm");
+        db.collection("chats").doc(id).update({status:"accepted"}).then(function(){ openDm(id); }).catch(function(){ toast("No se pudo aceptar.", "err"); });
+      }
+      if(r){
+        db.collection("chats").doc(r.getAttribute("data-reject-dm")).delete().catch(function(){});
+      }
+    });
+    function openDm(id){
+      var c = S.dmChats.get(id); if(!c) return;
+      if(c.status !== "accepted"){ toast("Ese chat todavía no fue aceptado.", "err"); return; }
+      if(S.currentRoomId) leaveRoom();
+      var otherUid = c.members.filter(function(u){ return u !== S.profile.uid; })[0];
+      var otherName = c.from === S.profile.uid ? c.toName : c.fromName;
+      if(S.currentDmId && S.currentDmId !== id) leaveDm();
+      S.currentDmId = id;
+      addTab("dm", id, otherName);
+      setActiveTab("dm:" + id);
+      $("dm-title").textContent = "💬 " + otherName;
+      $("dm-msgs").innerHTML = '<div class="msg system">Chat privado con ' + esc(otherName) + '. Todo se borra a las 48 horas.</div>';
+      if(S.dmMsgUnsub) S.dmMsgUnsub();
+      S.dmMsgUnsub = db.collection("chats").doc(id).collection("messages")
+        .orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
+          var now = Date.now(), arr = [];
+          q.forEach(function(doc){
+            var m = Object.assign({id:doc.id}, doc.data());
+            var exp = m.expiresAt && m.expiresAt.toDate ? m.expiresAt.toDate().getTime() : now + 48*3600000;
+            if(exp > now && !S.blocks.has(m.uid)) arr.push(m);
+          });
+          arr.reverse(); S.dmMsgs = arr; renderDmMsgs();
+        }, function(e){ fsErr(e, "dm mensajes"); });
+    }
+    function leaveDm(){
+      if(S.dmMsgUnsub){ S.dmMsgUnsub(); S.dmMsgUnsub = null; }
+      S.currentDmId = null;
+    }
+    function renderDmMsgs(){
+      var box = $("dm-msgs"); if(!box) return;
+      var html = "";
+      S.dmMsgs.forEach(function(m){
+        var col = colorFromUid(m.uid);
+        html += '<div class="msg"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
+      });
+      box.innerHTML = html || '<div class="msg system">Sin mensajes todavía. Di hola 👋</div>';
+      box.scrollTop = box.scrollHeight;
+    }
+    function doSendDm(){
+      var inp = $("dm-input"), v = inp.value.trim();
+      if(!v || !S.currentDmId) return;
+      var chk = checkFilter(v);
+      if(!chk.ok){ toast(chk.msg, "err"); if(chk.falta) registerFalta(chk.falta); return; }
+      inp.value = "";
+      var id = S.currentDmId;
+      db.collection("chats").doc(id).collection("messages").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, text:v, type:"text",
+        createdAt:TS(), expiresAt:new Date(Date.now() + 48*3600000)
+      }).then(function(){ db.collection("chats").doc(id).update({lastMsgAt:TS()}).catch(function(){}); })
+      .catch(function(){ toast("No se pudo enviar. Revisa tu conexión.", "err"); });
+    }
+    $("btn-dm-send").addEventListener("click", doSendDm);
+    $("dm-input").addEventListener("keydown", function(e){
+      if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); doSendDm(); }
+    });
+
+    /* ================= MIS SALAS / MI CUENTA ================= */
+    $("btn-mis-salas").addEventListener("click", function(){
+      var mine = Array.from(S.rooms.values()).filter(function(r){ return r.ownerUid === S.profile.uid; });
+      var html = '<h2>Mi cuenta</h2>' +
+        '<div class="kv"><b>' + esc(S.profile.name) + '</b><span>#' + esc(S.profile.num) + (S.profile.isGuest ? ' · INVITADO' : ' · con Google') + '</span></div>' +
+        '<div class="kv"><b>Tu número es tu identidad</b><span>reportes y faltas van contra él</span></div>' +
+        '<div class="field" style="margin-top:14px"><label for="p-name">Cambiar mi nombre</label><input id="p-name" type="text" maxlength="24" value="' + esc(S.profile.name) + '" /></div>' +
+        '<button class="btn btn-small" id="p-save" type="button">Guardar nombre</button>';
+      if(S.profile.isGuest){
+        html += '<div class="sec-title">Protege tu cuenta</div><p class="sub">Como invitado, tu perfil vive en este teléfono. Conéctalo con Google para conservarlo en cualquier teléfono. Nunca se te pedirá para entrar a una sala.</p><button class="btn btn-small" id="p-google" type="button">Continuar con Google</button>';
+      }
+      html += '<div class="sec-title">Mis salas (las modero yo)</div>';
+      if(mine.length){
+        mine.forEach(function(r){
+          html += '<div class="kv"><b># ' + esc(r.name) + (r.closed ? ' (cerrada)' : '') + '</b><span><button class="btn btn-small" data-goto-room="' + esc(r.id) + '" type="button">Entrar</button> <button class="btn btn-small" data-share-room="' + esc(r.id) + '" type="button">Compartir</button></span></div>';
+        });
+      } else {
+        html += '<p class="sub">Todavía no creas ninguna sala. Crea tu comunidad desde el lobby: tú pones las reglas y tú la moderas.</p>';
+      }
+      html += '<div class="sec-title">Personas bloqueadas</div><div id="blocked-box"><p class="sub">Cargando…</p></div>';
+      html += '<div class="actions"><button class="btn" id="p-logout" type="button">Salir de PlazaChat</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
+      openModal(html);
+      $("p-save").addEventListener("click", function(){
+        var nm = $("p-name").value.trim();
+        if(nm.length < 2){ toast("Nombre muy corto.", "err"); return; }
+        db.collection("profiles").doc(S.profile.uid).update({name:nm, updatedAt:TS()}).then(function(){
+          S.profile.name = nm; $("me-name").textContent = nm; $("me-avatar").textContent = initials(nm);
+          toast("Nombre actualizado.", "ok");
+        }).catch(function(){ toast("No se pudo guardar.", "err"); });
+      });
+      var pg = $("p-google");
+      if(pg) pg.addEventListener("click", function(){
+        S.user.linkWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){
+          return db.collection("profiles").doc(S.profile.uid).set({isGuest:false, updatedAt:TS()}, {merge:true});
+        }).then(function(){
+          S.profile.isGuest = false; $("me-guest").classList.add("hidden"); closeModal();
+          toast("Cuenta protegida con Google.", "ok");
+        }).catch(function(err){
+          toast(err && err.code === "auth/credential-already-in-use" ? "Esa cuenta de Google ya tiene otro perfil en PlazaChat." : "No se pudo conectar con Google.", "err");
+        });
+      });
+      $("p-logout").addEventListener("click", function(){
+        if(S.currentRoomId) leaveRoom();
+        auth.signOut().then(function(){ closeModal(); location.reload(); });
+      });
+      document.querySelectorAll("[data-goto-room]").forEach(function(b){
+        b.addEventListener("click", function(){ closeModal(); openRoom(b.getAttribute("data-goto-room")); });
+      });
+      document.querySelectorAll("[data-share-room]").forEach(function(b){
+        b.addEventListener("click", function(){ copyText(shareLink(b.getAttribute("data-share-room")), "Link de tu sala copiado."); });
+      });
+      db.collection("blocks").doc(S.profile.uid).collection("users").get().then(function(q){
+        var box = $("blocked-box"); if(!box) return;
+        if(q.empty){ box.innerHTML = '<p class="sub">No has bloqueado a nadie.</p>'; return; }
+        var h = "";
+        q.forEach(function(d){ h += '<div class="kv"><b>' + esc(d.data().name || "Usuario") + '</b><span><button class="btn btn-small" data-unblock="' + esc(d.id) + '" type="button">Desbloquear</button></span></div>'; });
+        box.innerHTML = h;
+        box.querySelectorAll("[data-unblock]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var uid = b.getAttribute("data-unblock");
+            db.collection("blocks").doc(S.profile.uid).collection("users").doc(uid).delete().then(function(){
+              S.blocks.delete(uid); toast("Persona desbloqueada.", "ok"); b.closest(".kv").remove();
+            }).catch(function(){ toast("No se pudo desbloquear.", "err"); });
+          });
+        });
+      }).catch(function(){ var b=$("blocked-box"); if(b) b.innerHTML = '<p class="sub">No se pudo cargar la lista.</p>'; });
+    });
+    </script>
+</body>
+</html>
