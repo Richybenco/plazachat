@@ -310,7 +310,7 @@
       .sr-sec{font-family:"IBM Plex Mono",monospace;padding:9px 12px 3px;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
       .sr-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:9px 12px;cursor:pointer;font-size:.95rem;min-height:44px}
       .sr-row:active{background:var(--panel2)}
-      .tag-link{color:var(--cyan);font-weight:700;text-decoration:underline;cursor:pointer}
+      .tag-link{color:var(--cyan);font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;margin:0;min-height:0;font:inherit;display:inline;vertical-align:baseline;text-align:left}
       .feed-filter-chip{display:flex;align-items:center;gap:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:12px;font-size:.9rem}
       .post-video-wrap{position:relative;background:#000}
       .post-video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#000}
@@ -2790,8 +2790,16 @@
       return out;
     }
     function linkifyTags(escapedHtml){
-      return String(escapedHtml || "").replace(/(^|[\s.,;:¡!¿?()\[\]"'«»])#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, function(_, pre, t){
-        return pre + '<a href="#" class="tag-link" data-tag="' + t.toLowerCase() + '">#' + t + '</a>';
+      var s = String(escapedHtml || "");
+      /* Se enlaza TODO hashtag que extractTags reconocería al publicar (pegado a
+         una palabra o a un emoji también: "foto🎮#gaming"), no solo tras espacio
+         o puntuación. Se protege la entidad &#39; de esc(): su # va tras & y no
+         debe convertirse en etiqueta. Botón en vez de <a href="#">: sin salto
+         de hash y con el mismo patrón que ya funciona en el buscador. */
+      return s.replace(/#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, function(m, t, offset){
+        var prev = offset > 0 ? s.charAt(offset - 1) : "";
+        if(prev === "&" || prev === "#") return m;
+        return '<button type="button" class="tag-link" data-tag="' + t.toLowerCase() + '">#' + t + '</button>';
       });
     }
     function setTagFilter(tag){
