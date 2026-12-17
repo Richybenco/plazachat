@@ -152,6 +152,10 @@
       .msg.system{color:var(--muted); font-style:italic; cursor:default; font-size:.9rem}
       .msg.sticker-msg{background:transparent; cursor:pointer}
       .msg .sticker{font-size:2.6rem; line-height:1.2; display:inline-block}
+      .msg-img{display:block; width:100%; max-width:420px; border-radius:12px; margin-top:6px; border:1px solid var(--line2); object-fit:cover; background:var(--panel2)}
+      .photo-note{font-size:.74rem; color:var(--muted2); line-height:1.45; padding:7px 4px 0}
+      .photo-note strong{color:var(--muted)}
+      .viewer-img{width:100%; border-radius:14px; display:block; border:1px solid var(--line2)}
       .composer{flex:none; border-top:1px solid var(--line); background:var(--bg2); padding:10px 10px calc(10px + 0px)}
       .composer-row{display:flex; gap:8px; align-items:flex-end}
       .composer textarea{
@@ -287,6 +291,8 @@
 
           <div id="requests-box"></div>
 
+          <div class="plans-teaser" style="margin-bottom:4px"><strong>💬 Chat 1 a 1:</strong> dentro de cualquier sala, toca el mensaje o el nombre de una persona y elige <strong>«Pedir chat 1 a 1»</strong>. Si acepta, el chat aparece en las pestañas de abajo y dura 48 h. Ahí también puedes mandar fotos con 📷.<br/><strong>＋ Crear sala:</strong> baja hasta «Comunidades de la gente» y toca <strong>«Crea tu comunidad pública»</strong>.</div>
+
           <div class="sec-title">Las más usadas</div>
           <div id="top-rooms" class="room-list"></div>
 
@@ -345,10 +351,12 @@
             <div class="composer" id="room-composer">
               <div class="composer-row">
                 <button class="tool-btn" id="btn-emoji" type="button" title="Emojis y stickers" aria-label="Emojis y stickers">😊</button>
-                <button class="tool-btn" id="btn-photo" type="button" title="Fotos" aria-label="Fotos">📷</button>
+                <button class="tool-btn" id="btn-photo" type="button" title="Enviar foto" aria-label="Enviar foto">📷</button>
                 <textarea id="room-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
                 <button class="send-btn" id="btn-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
               </div>
+              <div class="photo-note">📷 <strong>Fotos sin revisión automática por ahora:</strong> se comparten al momento y se borran en 40 min, igual que los mensajes. Reportar sigue activo. Video, audio y archivos siguen bloqueados.</div>
+              <input type="file" id="file-room" accept="image/*" class="hidden" />
             </div>
           </div>
         </div>
@@ -366,9 +374,12 @@
             <div class="msgs" id="dm-msgs"></div>
             <div class="composer">
               <div class="composer-row">
+                <button class="tool-btn" id="btn-dm-photo" type="button" title="Enviar foto" aria-label="Enviar foto">📷</button>
                 <textarea id="dm-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
                 <button class="send-btn" id="btn-dm-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
               </div>
+              <div class="photo-note">📷 <strong>Fotos sin revisión automática por ahora:</strong> se comparten al momento y se borran en 48 h, igual que este chat. Reportar sigue activo desde las salas. Video, audio y archivos siguen bloqueados.</div>
+              <input type="file" id="file-dm" accept="image/*" class="hidden" />
             </div>
           </div>
         </div>
@@ -393,15 +404,23 @@
       messagingSenderId: "390773371280",
       appId: "1:390773371280:web:f3f0e139a8ba97747c4315"
     };
-    var FB_OK = (typeof firebase !== "undefined");
+    var FB_OK = false;
     var auth = null, db = null, TS = null, INC = null;
-    if (FB_OK) {
-      firebase.initializeApp(firebaseConfig);
-      auth = firebase.auth();
-      db = firebase.firestore();
-      TS = firebase.firestore.FieldValue.serverTimestamp;
-      INC = firebase.firestore.FieldValue.increment;
-    } else {
+    try {
+      if (typeof firebase !== "undefined" && typeof firebase.initializeApp === "function" &&
+          typeof firebase.auth === "function" && typeof firebase.firestore === "function") {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.firestore();
+        TS = firebase.firestore.FieldValue.serverTimestamp;
+        INC = firebase.firestore.FieldValue.increment;
+        FB_OK = !!(auth && db && TS && INC);
+      }
+    } catch (initErr) {
+      console.warn("Firebase no se pudo inicializar:", initErr);
+      FB_OK = false; auth = null; db = null; TS = null; INC = null;
+    }
+    if (!FB_OK) {
       var ee = document.getElementById("entry-error");
       if (ee) { ee.textContent = "No se pudo cargar el servidor de chat. Revisa tu conexión a internet y recarga la página."; ee.classList.remove("hidden"); }
     }
@@ -463,10 +482,11 @@
       $("ovl").addEventListener("click", function(e){ if(e.target.id==="ovl") closeModal(); });
     }
     function closeModal(){ $("modal-root").innerHTML=""; }
+    var PUBLIC_BASE = "https://richybenco.github.io/plazachat/";
     function shareLink(roomId){
-      var base = location.href.split("#")[0].split("?")[0];
-      return roomId ? base + "?sala=" + encodeURIComponent(roomId) : base;
+      return roomId ? PUBLIC_BASE + "?sala=" + encodeURIComponent(roomId) : PUBLIC_BASE;
     }
+    function isValidImg(s){ return typeof s === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=\s]+$/.test(s) && s.length < 1200000; }
     function copyText(txt, okMsg){
       function done(){ toast(okMsg || "Link copiado. Pégalo donde quieras compartirlo.", "ok"); }
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -875,7 +895,9 @@
         var leftMin = Math.max(0, Math.round((exp - now)/60000));
         if(oldest === null || exp < oldest) oldest = exp;
         var col = colorFromUid(m.uid);
-        if(m.type === "sticker"){
+        if(m.type === "image" && isValidImg(m.img)){
+          html += '<div class="msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><img class="msg-img" data-view-img="'+esc(m.id)+'" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="left">se borra en '+leftMin+' min · toca la foto para verla en grande</span></div>';
+        } else if(m.type === "sticker"){
           html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
         } else {
           html += '<div class="msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
@@ -886,10 +908,19 @@
       if(oldest) $("room-ttl").textContent = "el más viejo se borra en " + Math.max(0, Math.round((oldest-now)/60000)) + " min";
     }
     $("room-msgs").addEventListener("click", function(e){
+      var vimg = e.target.closest("[data-view-img]");
+      if(vimg){
+        var vm = S.roomMsgs.filter(function(x){ return x.id === vimg.getAttribute("data-view-img"); })[0];
+        if(vm && isValidImg(vm.img)){ openImageViewer(vm); return; }
+      }
       var el = e.target.closest("[data-msg]"); if(!el) return;
       var m = S.roomMsgs.filter(function(x){ return x.id === el.getAttribute("data-msg"); })[0];
       if(m) openMsgActions(m);
     });
+    function openImageViewer(m){
+      if(!isValidImg(m.img)) return;
+      openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2><p class="sub">Toca fuera o cierra para volver al chat. Esta foto se borra sola con el temporizador de la conversación.</p><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div>');
+    }
     function checkFilter(text){
       var low = " " + text.toLowerCase() + " ";
       var hasUrl = /(https?:\/\/|www\.)/.test(text.toLowerCase());
@@ -939,8 +970,72 @@
     $("room-input").addEventListener("input", function(){
       this.style.height = "auto"; this.style.height = Math.min(this.scrollHeight, 110) + "px";
     });
-    $("btn-photo").addEventListener("click", function(){
-      openModal('<h2>Fotos: muy pronto 📷</h2><p class="sub">Primero validamos el chat de texto con tu grupo. Las fotos llegarán cuando podamos revisarlas automáticamente antes de publicarse, como debe ser.<br/><br/>Video, audios y archivos quedan <strong style="color:var(--text)">fuera de la beta</strong>: con ellos se cuelan películas pirata, virus y costos de servidor que matarían el proyecto. Texto, emojis y stickers sí, sin límite.</p><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Entendido</button></div>');
+    /* ===== FOTOS: compresión en el cliente (sin Firebase Storage) ===== */
+    function compressImageFile(file, cb){
+      if(!file || !/^image\//.test(file.type||"")){ toast("Elige una imagen válida (foto o captura).", "err"); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var maxSide = 1280;
+          var w = img.naturalWidth||img.width, h = img.naturalHeight||img.height;
+          var scale = Math.min(1, maxSide / Math.max(w,h));
+          var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+          var canvas = document.createElement("canvas"); canvas.width=cw; canvas.height=ch;
+          var ctx = canvas.getContext("2d"); ctx.drawImage(img,0,0,cw,ch);
+          URL.revokeObjectURL(url);
+          var quality = 0.72;
+          var dataUrl = canvas.toDataURL("image/jpeg", quality);
+          // Límite Firestore 1 MB por doc: apuntamos a ~850 KB de imagen
+          var tries = 0;
+          while(dataUrl.length > 1130000 && tries < 8){
+            tries++;
+            if(quality > 0.32){ quality = Math.max(0.3, quality - 0.12); }
+            else {
+              // bajar dimensiones 15% y reintentar
+              cw = Math.max(320, Math.round(cw*0.85)); ch = Math.max(320, Math.round(ch*0.85));
+              canvas.width=cw; canvas.height=ch; ctx.drawImage(img,0,0,cw,ch); quality = 0.62;
+            }
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          if(dataUrl.length > 1130000){ toast("Esa foto es demasiado pesada incluso comprimida. Prueba con otra.", "err"); return; }
+          cb(dataUrl);
+        }catch(err){ console.warn(err); toast("No se pudo procesar esa foto.", "err"); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); toast("No se pudo leer esa imagen.", "err"); };
+      img.src = url;
+    }
+    function sendRoomImage(dataUrl){
+      if(!S.currentRoomId) return;
+      if(S.myRoomMute && S.myRoomMute.kind === "mute"){ toast("Estás silenciado en esta sala.", "err"); return; }
+      var rid = S.currentRoomId;
+      db.collection("rooms").doc(rid).collection("messages").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num,
+        text:"", type:"image", img:dataUrl,
+        createdAt:TS(), expiresAt:new Date(Date.now() + 40*60000)
+      }).then(function(){ db.collection("rooms").doc(rid).update({lastMsgAt:TS()}).catch(function(){}); toast("Foto enviada 📷", "ok"); })
+      .catch(function(e){ fsErr(e, "enviar foto"); toast("No se pudo enviar la foto. Revisa tu conexión.", "err"); });
+    }
+    function sendDmImage(dataUrl){
+      if(!S.currentDmId) return;
+      var id = S.currentDmId;
+      db.collection("chats").doc(id).collection("messages").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, text:"", type:"image", img:dataUrl,
+        createdAt:TS(), expiresAt:new Date(Date.now() + 48*3600000)
+      }).then(function(){ db.collection("chats").doc(id).update({lastMsgAt:TS()}).catch(function(){}); toast("Foto enviada 📷", "ok"); })
+      .catch(function(e){ fsErr(e, "enviar foto dm"); toast("No se pudo enviar la foto. Revisa tu conexión.", "err"); });
+    }
+    $("btn-photo").addEventListener("click", function(){ var f=$("file-room"); if(f) f.click(); });
+    $("file-room").addEventListener("change", function(){
+      var file = this.files && this.files[0]; this.value="";
+      if(file) compressImageFile(file, sendRoomImage);
+    });
+    var btnDmPhoto = $("btn-dm-photo");
+    if(btnDmPhoto) btnDmPhoto.addEventListener("click", function(){ var f=$("file-dm"); if(f) f.click(); });
+    var fileDmEl = $("file-dm");
+    if(fileDmEl) fileDmEl.addEventListener("change", function(){
+      var file = this.files && this.files[0]; this.value="";
+      if(file) compressImageFile(file, sendDmImage);
     });
     /* Panel de emojis / stickers */
     $("btn-emoji").addEventListener("click", function(){
@@ -969,8 +1064,9 @@
     function openMsgActions(m){
       var mine = m.uid === S.profile.uid;
       var room = S.roomDoc, iMod = isModOf(room);
+      var previewTxt = m.type === "image" ? "📷 Foto compartida" : String(m.text||"").slice(0,140);
       var html = '<h2 style="font-size:1.1rem">' + esc(m.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(m.num) + '</span></h2>' +
-        '<p class="sub">«' + esc(String(m.text).slice(0,140)) + '»</p><div class="actions">';
+        '<p class="sub">«' + esc(previewTxt) + '»</p><div class="actions">';
       if(!mine) html += '<button class="btn" id="a-dm" type="button">Pedir chat 1 a 1</button>';
       if(!mine) html += '<button class="btn" id="a-report" type="button">Reportar mensaje</button>';
       if(!mine) html += '<button class="btn" id="a-block" type="button">Bloquear a esta persona</button>';
@@ -998,7 +1094,7 @@
       $("r-send").addEventListener("click", function(){
         db.collection("reports").add({
           type:"message", reason:$("r-reason").value,
-          messageText:m.text, messageType:m.type || "text",
+          messageText:m.type === "image" ? "[foto]" : (m.text||""), messageType:m.type || "text", messageImg:(m.type === "image" && m.img) ? m.img : null,
           authorUid:m.uid, authorName:m.name, authorNum:m.num,
           roomId:S.currentRoomId, roomName:S.roomDoc ? S.roomDoc.name : "",
           reporterUid:S.profile.uid, reporterName:S.profile.name, reporterNum:S.profile.num,
@@ -1126,7 +1222,7 @@
         '<div class="field"><label for="c-topic">Tema</label><select id="c-topic">' + topicOpts + '</select></div>' +
         '<div class="row2"><div class="field"><label for="c-country">País (etiqueta)</label><input id="c-country" type="text" maxlength="30" placeholder="México" /></div>' +
         '<div class="field"><label for="c-city">Ciudad (etiqueta)</label><input id="c-city" type="text" maxlength="30" placeholder="Guadalajara" /></div></div>' +
-        '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea><div class="hint">Se muestran fijadas al entrar y cada quien las acepta para participar. En la beta solo se permite texto, emojis y stickers: fotos muy pronto; video, audios y archivos están bloqueados en todas las salas.</div></div>' +
+        '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea><div class="hint">Se muestran fijadas al entrar y cada quien las acepta para participar. En la beta se permite texto, emojis, stickers y fotos (sin revisión automática por ahora, se borran a los 40 min y se pueden reportar); video, audios y archivos están bloqueados en todas las salas.</div></div>' +
         '<label class="check"><input id="c-accept" type="checkbox" /><span>Acepto que <strong>yo modero mi sala</strong> (y mis moderadores), y que si la abandono o se sale de control, PlazaChat puede cerrarla.</span></label>' +
         '<div class="actions"><button class="btn btn-green" id="c-create" type="button">Crear mi sala pública</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>'
       );
@@ -1243,11 +1339,24 @@
       var html = "";
       S.dmMsgs.forEach(function(m){
         var col = colorFromUid(m.uid);
-        html += '<div class="msg"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
+        if(m.type === "image" && isValidImg(m.img)){
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><img class="msg-img" data-view-dm-img="'+esc(m.id)+'" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="left">toca la foto para verla en grande</span></div>';
+        } else if(m.type === "sticker"){
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="sticker">' + esc(m.text) + '</span></div>';
+        } else {
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
+        }
       });
-      box.innerHTML = html || '<div class="msg system">Sin mensajes todavía. Di hola 👋</div>';
+      box.innerHTML = html || '<div class="msg system">Sin mensajes todavía. Di hola 👋 o manda una foto con 📷</div>';
       box.scrollTop = box.scrollHeight;
     }
+    $("dm-msgs").addEventListener("click", function(e){
+      var vimg = e.target.closest("[data-view-dm-img]");
+      if(vimg){
+        var vm = S.dmMsgs.filter(function(x){ return x.id === vimg.getAttribute("data-view-dm-img"); })[0];
+        if(vm && isValidImg(vm.img)) openImageViewer(vm);
+      }
+    });
     function doSendDm(){
       var inp = $("dm-input"), v = inp.value.trim();
       if(!v || !S.currentDmId) return;
