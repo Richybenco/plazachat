@@ -291,6 +291,51 @@
       .posts-grid img{width:100%;height:100%;object-fit:cover;display:block}
       .posts-grid .multi{position:absolute;top:5px;right:5px;background:rgba(3,6,12,.75);color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 7px}
 
+      /* ---------- Estados, video en feed, notificaciones, búsqueda ---------- */
+      .stories-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .stories-row::-webkit-scrollbar{display:none}
+      .story-item{position:relative;background:none;border:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;padding:0;cursor:pointer;flex:none}
+      .story-ring{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line2);display:flex;flex:none}
+      .story-ring.unseen{background:linear-gradient(135deg,var(--green),var(--cyan),var(--pink))}
+      .story-ring .story-av{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#0a0f1c;border:2px solid var(--bg)}
+      .story-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .story-plus{position:absolute;right:4px;top:42px;width:20px;height:20px;border-radius:50%;background:var(--green);color:var(--green-ink);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);line-height:1}
+      .story-name{font-size:.72rem;color:var(--muted);max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .feed-search{position:relative;margin-bottom:12px}
+      .feed-search input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:11px 14px;font-size:.98rem;outline:none;min-height:48px}
+      .feed-search input:focus{border-color:var(--green-d)}
+      #feed-q-results{background:var(--panel);border:1px solid var(--line2);border-radius:12px;margin-top:8px;overflow:hidden}
+      #feed-q-results:empty{display:none;border:none;margin:0}
+      .sr-sec{font-family:"IBM Plex Mono",monospace;padding:9px 12px 3px;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+      .sr-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:9px 12px;cursor:pointer;font-size:.95rem;min-height:44px}
+      .sr-row:active{background:var(--panel2)}
+      .tag-link{color:var(--cyan);font-weight:700;text-decoration:none}
+      .feed-filter-chip{display:flex;align-items:center;gap:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:12px;font-size:.9rem}
+      .post-video-wrap{position:relative;background:#000}
+      .post-video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#000}
+      .vid-sound-btn{position:absolute;right:10px;bottom:10px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(3,6,12,.72);color:#fff;font-size:1.05rem;z-index:2}
+      .vid-badge{position:absolute;left:10px;top:10px;background:rgba(3,6,12,.72);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 8px;border:1px solid rgba(255,255,255,.2)}
+      .publish-video-preview{width:100%;border-radius:12px;margin:10px 0;background:#000;max-height:320px;display:block}
+      .up-progress{height:10px;background:var(--panel3);border-radius:999px;overflow:hidden;margin:10px 0}
+      .up-progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+      .like-btn.saved{border-color:rgba(251,191,36,.6);color:var(--amber);background:rgba(251,191,36,.1)}
+      .notif-row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);margin-bottom:8px;font-size:.93rem;line-height:1.45;cursor:pointer}
+      .notif-row.unread{border-color:rgba(163,230,53,.55)}
+      .notif-row .nt{flex:1;min-width:0;word-break:break-word}
+      .notif-row .ntime{color:var(--muted2);font-size:.74rem}
+      .story-viewer{position:fixed;inset:0;background:#000;z-index:95;display:flex;flex-direction:column}
+      .sv-bars{display:flex;gap:5px;padding:12px 12px 8px;position:relative;z-index:3}
+      .sv-bars .seg{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
+      .sv-bars .seg>span{display:block;height:100%;width:0;background:#fff}
+      .sv-bars .seg.done>span{width:100%}
+      .sv-head{display:flex;align-items:center;gap:10px;padding:2px 12px 10px;color:#fff;position:relative;z-index:3}
+      .sv-media{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:1;min-height:0}
+      .sv-media img,.sv-media video{max-width:100%;max-height:100%;object-fit:contain}
+      .sv-zone{position:absolute;top:120px;bottom:0;width:32%;background:transparent;border:none;z-index:2;min-height:0;padding:0}
+      .sv-prev{left:0}
+      .sv-next{right:0}
+      .grid-video-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:1.7rem;background:var(--panel3)}
+
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -350,6 +395,7 @@
           <span class="num" id="me-num"></span>
           <span class="badge badge-invitado hidden" id="me-guest">INVITADO</span>
         </div>
+        <button class="icon-btn" id="btn-notifs" type="button" title="Notificaciones" aria-label="Notificaciones" style="position:relative">🔔<span class="hidden" id="notif-badge" style="position:absolute;top:-5px;right:-5px;background:var(--pink);color:#2b0a1c;font-size:.62rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px">0</span></button>
         <button class="icon-btn" id="btn-mis-salas" type="button" title="Mis salas y mi cuenta" aria-label="Mis salas y mi cuenta">☰</button>
       </header>
 
@@ -457,10 +503,21 @@
 
         <!-- AMIGOS Y FEED -->
         <div id="view-friends" class="view hidden">
-          <div class="lobby-head"><h1>Amigos y feed</h1><p>El feed de fotos de toda la plaza: todo público, sin perfiles ocultos. Las publicaciones <strong style="color:var(--text)">se quedan guardadas</strong> (no se borran como los chats). El orden no es por hora: sube lo que más gusta y comenta, con impulso extra a lo nuevo y a quienes van empezando.</p></div>
-          <button class="btn btn-green" id="btn-publish" type="button" style="width:100%;margin-bottom:12px">📷 Publicar foto</button>
+          <div class="lobby-head"><h1>Amigos y feed</h1><p>El feed de toda la plaza: fotos, <strong style="color:var(--text)">videos cortos de hasta 60 s</strong> y estados de 24 h. Todo público, sin perfiles ocultos. Las publicaciones <strong style="color:var(--text)">se quedan guardadas</strong> (no se borran como los chats). El orden no es por hora: sube lo que más gusta y comenta, con impulso extra a lo nuevo, a quienes van empezando y a tus amigos y seguidos.</p></div>
+          <div id="stories-row" class="stories-row"></div>
+          <input type="file" id="file-story" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" />
+          <div class="feed-search">
+            <input id="feed-q" type="search" placeholder="🔎 Buscar personas (nombre o #número) o #etiquetas…" aria-label="Buscar personas o etiquetas" autocomplete="off" />
+            <div id="feed-q-results"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <button class="btn btn-green" id="btn-publish" type="button" style="flex:1">📷 Publicar fotos</button>
+            <button class="btn" id="btn-publish-video" type="button" style="flex:1">🎬 Video · máx 60 s</button>
+          </div>
           <input type="file" id="file-post" accept="image/*" multiple class="hidden" />
+          <input type="file" id="file-post-video" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden" />
           <div id="publish-box"></div>
+          <div id="feed-filter"></div>
           <div id="feed-list"><div class="empty-note">Cargando el feed…</div></div>
           <div class="sec-title">Tus amigos · se quedan guardados</div>
           <div id="friends-list-full"></div>
@@ -511,6 +568,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
     <script>
     /* ============ PlazaChat — cliente real con Firebase ============ */
     var firebaseConfig = {
@@ -522,13 +580,16 @@
       appId: "1:390773371280:web:f3f0e139a8ba97747c4315"
     };
     var FB_OK = false;
-    var auth = null, db = null, TS = null, INC = null;
+    var auth = null, db = null, TS = null, INC = null, storage = null, ST_OK = false;
     try {
       if (typeof firebase !== "undefined" && typeof firebase.initializeApp === "function" &&
           typeof firebase.auth === "function" && typeof firebase.firestore === "function") {
         firebase.initializeApp(firebaseConfig);
         auth = firebase.auth();
         db = firebase.firestore();
+        if (typeof firebase.storage === "function") {
+          try { storage = firebase.storage(); ST_OK = !!storage; } catch(se){ storage = null; ST_OK = false; }
+        }
         TS = firebase.firestore.FieldValue.serverTimestamp;
         INC = firebase.firestore.FieldValue.increment;
         FB_OK = !!(auth && db && TS && INC);
@@ -574,6 +635,7 @@
       friends:new Map(), friendStatus:new Map(), friendUnsubs:{}, friendsUnsub:null,
       heartbeatTimer:null, dmPartnerPhoto:null, dmMsgUnsub:null,
       presenceByRoom:{}, presenceUnsubs:{}, lobbyTickStarted:false,
+      following:new Set(), savedPosts:new Set(), followingUnsub:null, savedUnsub:null,
       mainNav:"salas", viewingProfileUid:null, viewingProfileFallback:null, profileFriendsCache:[]
     };
 
@@ -790,6 +852,9 @@
       updateMeChip();
       startHeartbeat();
       loadFriends();
+      if(typeof loadFollowing==="function") loadFollowing();
+      if(typeof loadSaved==="function") loadSaved();
+      if(typeof startNotifs==="function") startNotifs();
       if(!S.roomsLoaded) watchRooms();
       watchDmChats();
       renderTabs();
@@ -821,7 +886,7 @@
       if(!target || !target.uid || target.uid===S.profile.uid) return;
       var data={name:target.name||"Usuario", num:target.num||"", photo: photoForUid(target.uid) || target.photo || null, addedAt:TS()};
       db.collection("friends").doc(S.profile.uid).collection("list").doc(target.uid).set(data,{merge:true})
-        .then(function(){ toast((target.name||"Usuario")+" ahora es tu amigo. Queda guardado en tu cuenta.", "ok"); renderFriends(); })
+        .then(function(){ if(typeof notify==="function") notify(target.uid, "friend", "", ""); toast((target.name||"Usuario")+" ahora es tu amigo. Queda guardado en tu cuenta.", "ok"); renderFriends(); })
         .catch(function(e){ fsErr(e,"amigos"); toast("No se pudo guardar el amigo. Revisa tu conexión.", "err"); });
     }
     function removeFriend(uid, name){
@@ -1091,6 +1156,7 @@
         '<div class="plan-card"><h3>Premium</h3><div class="p">MXN 59 / mes</div><p>Insignia Premium, perfil destacado en la lista de presentes, más salas propias y más stickers.</p><button class="btn btn-small" data-interest="Premium MXN 59/mes" type="button">Me interesa</button></div>' +
         '<div class="plan-card"><h3>Comunidad destacada</h3><div class="p">MXN 299–999 / mes</div><p>Tu sala aparece arriba en su tema, insignia de creador verificado y herramientas extra de moderación para tu comunidad.</p><button class="btn btn-small" data-interest="Comunidad destacada" type="button">Me interesa</button></div>' +
         '<div class="plan-card"><h3>Packs de stickers</h3><div class="p">Pago único</div><p>Packs temáticos de stickers para tus salas y tus chats 1 a 1.</p><button class="btn btn-small" data-interest="Packs de stickers" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>🔴 LIVE — próximamente</h3><div class="p">Fase siguiente</div><p>Transmitir en vivo necesita un servicio de video en directo aparte de la base de datos: no se puede encender solo con un botón. PlazaChat lo sumará cuando el video corto ya esté rodando. Las donaciones a creadores (70% para el creador, 30% para la plataforma) también están en preparación: en los perfiles ya puedes tocar «💝 Apoyar» y registrar tu interés.</p></div>' +
         '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>'
       );
     }
@@ -1264,9 +1330,12 @@
         if(isOwn){
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
         }else{
-          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div><div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
+          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div>' +
+          '<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn" id="prof-follow-btn" type="button">⭐ Seguir</button>')+'<button class="btn" id="prof-donate-btn" type="button">💝 Apoyar</button></div>' +
+          '<div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
         }
         html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
+        if(isOwn) html+='<div class="sec-title">Guardados 🔖 · solo los ves tú</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
         html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Todavía no creas ninguna sala. Usa el botón central ＋ Crear sala del menú de abajo.":"Esta persona todavía no crea salas.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
@@ -1280,6 +1349,7 @@
         }
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
+        if(isOwn && typeof loadSavedGrid==="function") loadSavedGrid();
         var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
         if(isOwn){
           var eb=$("prof-edit-btn"); if(eb) eb.addEventListener("click", function(){ renderProfileEdit(prof||S.profile); });
@@ -1290,6 +1360,9 @@
           var uf=$("prof-unfriend-btn"); if(uf) uf.addEventListener("click", function(){ removeFriend(uid,name); setTimeout(renderProfileView,600); });
           var bl=$("prof-block-btn"); if(bl) bl.addEventListener("click", function(){ blockUser(uid,name); showLobby(); });
           var rp=$("prof-report-btn"); if(rp) rp.addEventListener("click", function(){ reportProfile(uid,name,num); });
+          var fw=$("prof-follow-btn"); if(fw) fw.addEventListener("click", function(){ if(typeof followUser==="function") followUser({uid:uid,name:name,num:num}); setTimeout(renderProfileView,700); });
+          var uw=$("prof-unfollow-btn"); if(uw) uw.addEventListener("click", function(){ if(typeof unfollowUser==="function") unfollowUser(uid); setTimeout(renderProfileView,700); });
+          var dn=$("prof-donate-btn"); if(dn) dn.addEventListener("click", function(){ if(typeof openDonate==="function") openDonate(name, uid); });
         }
       }
       function renderProfileEdit(prof){
@@ -1322,7 +1395,7 @@
        Publicaciones permanentes en la colección posts (+ posts/{id}/comments).
        Orden algorítmico en cliente: (likes×2 + comentarios×3) con decaimiento
        por antigüedad, impulso a lo nuevo (<6 h) y a autores con ≤3 posts. */
-    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[] };
+    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[], tagFilter:null, pendingVideo:null };
     function feedPostById(id){
       var p = FEED.posts.filter(function(x){ return x.id===id; })[0];
       return p || FEED.extra[id] || null;
@@ -1344,6 +1417,7 @@
       var s = base / (1 + postAgeHours(p)/24);
       if(postAgeHours(p) < 6) s *= 1.8;                 /* impulso a lo nuevo */
       if((FEED.authorCounts[p.uid]||0) <= 3) s *= 1.5; /* impulso a autores nuevos */
+      if(S.profile && p.uid !== S.profile.uid && ((S.friends && S.friends.has(p.uid)) || (S.following && S.following.has(p.uid)))) s *= 1.3; /* impulso a amigos y seguidos */
       return s;
     }
     function sortedFeedPosts(){
@@ -1357,6 +1431,7 @@
     }
     function startFeed(){
       if(!S.profile) return;
+      if(typeof startStories==="function") startStories();
       if(FEED.started){ renderFeed(); return; }
       FEED.started = true;
       FEED.unsub = db.collection("posts").orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
@@ -1388,7 +1463,8 @@
     }
     function postCardHtml(p){
       var imgs = (p.imgs||[]).filter(isValidImg);
-      if(!imgs.length) return "";
+      var isVideo = p.type === "video" && !!p.videoUrl;
+      if(!imgs.length && !isVideo) return "";
       var mine = S.profile && p.uid === S.profile.uid;
       var liked = S.profile && (p.likes||[]).indexOf(S.profile.uid) >= 0;
       var info = onlineInfoFor(p.uid);
@@ -1397,11 +1473,17 @@
       html += '<div style="display:flex;align-items:stretch"><button class="post-head" type="button" data-post-author="'+esc(p.id)+'">' + avatarSpan(p.name||"Usuario", p.uid, p.photo||null) +
         '<span class="who"><span class="nm">'+esc(p.name||"Usuario")+'</span><span class="sub" style="display:block">#'+esc(p.num||"") + onHtml + '</span></span></button>' +
         '<div style="display:flex;align-items:center;padding-right:10px"><button class="post-menu-btn" type="button" data-post-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">⋯</button></div></div>';
-      html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
-      if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
-      if(p.caption) html += '<div class="post-caption"><strong>'+esc(p.name||"")+'</strong> ' + esc(p.caption) + '</div>';
+      if(isVideo){
+        html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isValidImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video><span class="vid-badge">🎬 VIDEO</span><button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
+      } else {
+        html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
+        if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
+      }
+      if(p.caption) html += '<div class="post-caption"><strong>'+esc(p.name||"")+'</strong> ' + linkifyTags(esc(p.caption)) + '</div>';
+      var isSaved = !!(S.savedPosts && S.savedPosts.has(p.id));
       html += '<div class="post-actions"><button class="like-btn'+(liked?" liked":"")+'" type="button" data-like="'+esc(p.id)+'">'+(liked?"❤️":"🤍")+' <span>'+(p.likes||[]).length+'</span></button>' +
         '<button class="like-btn" type="button" data-comments-toggle="'+esc(p.id)+'">💬 <span>'+(p.commentCount||0)+' comentarios</span></button>' +
+        '<button class="like-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+esc(p.id)+'">🔖 <span>'+(isSaved?"Guardado":"Guardar")+'</span></button>' +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
       html += '<div class="post-time">'+esc(postTimeLabel(p))+' · Publicación guardada, no se borra</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
@@ -1416,9 +1498,14 @@
       if(ae && ae.getAttribute && ae.getAttribute("data-comment-input")){
         draft = ae.value; draftId = ae.getAttribute("data-comment-input");
       }
+      var ff = $("feed-filter");
+      if(ff) ff.innerHTML = FEED.tagFilter ? '<div class="feed-filter-chip"><span>Filtrando por <b>#'+esc(FEED.tagFilter)+'</b></span><button class="btn btn-small" type="button" data-clear-tag style="margin-left:auto">✕ Quitar filtro</button></div>' : "";
       var posts = sortedFeedPosts();
+      if(FEED.tagFilter) posts = posts.filter(function(p){ return (p.tags||[]).indexOf(FEED.tagFilter) >= 0; });
       if(!posts.length){
-        box.innerHTML = '<div class="empty-note">Todavía no hay publicaciones en la plaza. Sé la primera persona: toca <strong>📷 Publicar foto</strong>, elige hasta 4 fotos y escribe algo. Todo es público y se queda guardado.</div>';
+        box.innerHTML = FEED.tagFilter
+          ? '<div class="empty-note">Nadie ha publicado con <strong>#'+esc(FEED.tagFilter)+'</strong> todavía en el feed reciente. Quita el filtro para ver todo, o sé la primera persona en usar esa etiqueta.</div>'
+          : '<div class="empty-note">Todavía no hay publicaciones en la plaza. Sé la primera persona: toca <strong>📷 Publicar fotos</strong> o <strong>🎬 Video</strong>, y escribe algo. Todo es público y se queda guardado.</div>';
         return;
       }
       var html = "", adN = 0;
@@ -1427,6 +1514,7 @@
         if((i+1) % 5 === 0) html += renderAdCard(adN++);
       });
       box.innerHTML = html;
+      if(typeof observeFeedVideos==="function") observeFeedVideos(box);
       Object.keys(FEED.openComments).forEach(function(id){ if(FEED.openComments[id]) showCommentsBox(id); });
       if(draftId){
         var inp = box.querySelector('[data-comment-input="'+draftId+'"]');
@@ -1439,6 +1527,7 @@
       var has = (p.likes||[]).indexOf(S.profile.uid) >= 0;
       db.collection("posts").doc(postId).update({ likes: has ? FV.arrayRemove(S.profile.uid) : FV.arrayUnion(S.profile.uid) })
         .catch(function(){ toast("No se pudo registrar tu like.", "err"); });
+      if(!has && typeof notify==="function") notify(p.uid, "like", "", postId);
     }
     function subscribeComments(postId){
       if(FEED.cUnsubs[postId]) return;
@@ -1457,7 +1546,7 @@
         var html = "";
         if(!arr.length) html += '<div style="color:var(--muted);font-size:.88rem;padding:6px 0">Sin comentarios todavía. Escribe el primero 👇</div>';
         arr.forEach(function(c){
-          html += '<div class="comment-row">' + avatarSpan(c.name||"Usuario", c.uid, c.photo||photoForUid(c.uid)) + '<span class="ct"><b>'+esc(c.name||"Usuario")+'</b> <span class="mono" style="color:var(--muted2);font-size:.7rem">#'+esc(c.num||"")+'</span><br/>'+esc(c.text||"")+'</span></div>';
+          html += '<div class="comment-row">' + avatarSpan(c.name||"Usuario", c.uid, c.photo||photoForUid(c.uid)) + '<span class="ct"><b>'+esc(c.name||"Usuario")+'</b> <span class="mono" style="color:var(--muted2);font-size:.7rem">#'+esc(c.num||"")+'</span><br/>'+linkifyTags(esc(c.text||""))+'</span></div>';
         });
         html += '<div class="comment-form"><input type="text" maxlength="300" placeholder="Escribe un comentario…" data-comment-input="'+esc(postId)+'" value="'+esc(draft)+'" /><button class="btn btn-small btn-green" type="button" data-comment-send="'+esc(postId)+'">Enviar</button></div>';
         boxEl.innerHTML = html;
@@ -1478,6 +1567,8 @@
         text:text, createdAt:TS()
       }).then(function(){
         db.collection("posts").doc(postId).update({ commentCount: INC(1) }).catch(function(){});
+        var p = feedPostById(postId);
+        if(p && typeof notify==="function") notify(p.uid, "comment", text, postId);
       }).catch(function(){ toast("No se pudo comentar. Revisa tu conexión.", "err"); });
     }
     function openPostMenu(postId){
@@ -1550,10 +1641,23 @@
     }
     function renderPublishBox(){
       var box = $("publish-box"); if(!box) return;
-      if(!FEED.pendingImgs.length){ box.innerHTML = ""; return; }
+      if(!FEED.pendingImgs.length && !FEED.pendingVideo){ box.innerHTML = ""; return; }
+      if(FEED.pendingVideo && !FEED.pendingImgs.length){
+        var pv = FEED.pendingVideo;
+        var vhtml = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nuevo video</strong> <span style="color:var(--muted);font-size:.85rem">(' + Math.round(pv.duration) + ' s · ' + (pv.file.size/1048576).toFixed(1) + ' MB)</span>';
+        vhtml += '<video class="publish-video-preview" src="' + esc(pv.previewUrl || "") + '" controls playsinline></video>';
+        vhtml += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tu video… usa #etiquetas para que te encuentren"></textarea></div>';
+        vhtml += '<div class="up-progress hidden" id="pub-progress"><span></span></div><div id="pub-up-label" style="color:var(--muted);font-size:.85rem;margin-bottom:8px"></div>';
+        vhtml += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send-video" type="button" style="flex:1">Publicar video</button><button class="btn" id="pub-cancel-video" type="button">Cancelar</button></div>';
+        vhtml += '<p style="color:var(--muted2);font-size:.8rem;line-height:1.5;margin:10px 0 0">⏱ <strong style="color:var(--muted)">Límite honesto de 60 segundos:</strong> es por costo de almacenamiento y anti-piratería (que nadie suba películas ni series). Solo clips cortos y tuyos. Tu video es público para toda la plaza y se queda guardado.</p></div>';
+        box.innerHTML = vhtml;
+        $("pub-cancel-video").addEventListener("click", function(){ FEED.pendingVideo = null; renderPublishBox(); });
+        $("pub-send-video").addEventListener("click", function(){ if(typeof publishVideoPost==="function") publishVideoPost(); });
+        return;
+      }
       var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 4 fotos · se deslizan como carrusel)</span>';
       html += '<div class="publish-previews">' + FEED.pendingImgs.map(function(src,i){ return '<span class="pv"><img src="'+esc(src)+'" alt="Foto '+(i+1)+'" /><button type="button" data-pv-remove="'+i+'" aria-label="Quitar foto">✕</button></span>'; }).join("") + '</div>';
-      html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tus fotos…"></textarea></div>';
+      html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tus fotos… usa #etiquetas para que te encuentren"></textarea></div>';
       html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
       html += '<p style="color:var(--muted2);font-size:.8rem;line-height:1.5;margin:10px 0 0">Tu publicación es pública para toda la plaza y se queda guardada. Puedes borrarla cuando quieras desde su menú ⋯.</p></div>';
       box.innerHTML = html;
@@ -1566,7 +1670,7 @@
       var caption = ($("pub-caption") ? $("pub-caption").value.trim() : "");
       db.collection("posts").add({
         uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
-        imgs:FEED.pendingImgs.slice(), caption:caption, likes:[], commentCount:0, createdAt:TS()
+        type:"photo", imgs:FEED.pendingImgs.slice(), caption:caption, tags:(typeof extractTags==="function" ? extractTags(caption) : []), likes:[], commentCount:0, createdAt:TS()
       }).then(function(){
         FEED.pendingImgs = [];
         renderPublishBox();
@@ -1609,20 +1713,41 @@
           return;
         }
         grid.innerHTML = '<div class="posts-grid">' + arr.map(function(p){
-          var img = (p.imgs||[]).filter(isValidImg)[0]; if(!img) return "";
-          return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : "") + '</button>';
+          var img = (p.imgs||[]).filter(isValidImg)[0] || (p.type==="video" && isValidImg(p.poster) ? p.poster : null);
+          var badge = p.type==="video" ? '<span class="multi">🎬</span>' : ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : "");
+          if(!img) return p.type==="video" ? '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>'+badge+'</button>' : "";
+          return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + badge + '</button>';
         }).join("") + '</div>';
       }).catch(function(){ grid.innerHTML = '<div class="empty-note">No se pudieron cargar las publicaciones.</div>'; });
     }
     function openPostViewer(postId){
       var p = feedPostById(postId); if(!p) return;
       openModal('<h2 style="font-size:1.1rem">Publicación de '+esc(p.name||"Usuario")+'</h2>' + postCardHtml(p) + '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      if(typeof observeFeedVideos==="function") observeFeedVideos($("modal-root"));
       FEED.openComments[postId] = true;
       showCommentsBox(postId);
     }
     /* ---------- Delegación de clicks del feed ---------- */
     document.addEventListener("click", function(e){
       var t = e.target;
+      var tg = t.closest("[data-tag]"); if(tg){ e.preventDefault(); if(typeof setTagFilter==="function") setTagFilter(tg.getAttribute("data-tag")); var qr=$("feed-q-results"); if(qr) qr.innerHTML=""; return; }
+      var cf = t.closest("[data-clear-tag]"); if(cf){ FEED.tagFilter = null; renderFeed(); return; }
+      var svd = t.closest("[data-save]"); if(svd){ if(typeof toggleSave==="function") toggleSave(svd.getAttribute("data-save")); return; }
+      var snd = t.closest("[data-vid-sound]"); if(snd){
+        var wrap = snd.closest(".post-video-wrap"); var vv = wrap ? wrap.querySelector("video") : null;
+        if(vv){ vv.muted = !vv.muted; snd.textContent = vv.muted ? "🔇" : "🔊"; if(!vv.muted && vv.paused){ var pr0 = vv.play(); if(pr0 && pr0.catch) pr0.catch(function(){}); } }
+        return;
+      }
+      var sp = t.closest("[data-search-person]"); if(sp){
+        var pr = (typeof PSEARCH!=="undefined" && PSEARCH.map) ? PSEARCH.map[sp.getAttribute("data-search-person")] : null;
+        if(pr){ var qr2=$("feed-q-results"); if(qr2) qr2.innerHTML=""; var qi=$("feed-q"); if(qi) qi.value=""; openUserProfile(pr.uid, pr.name, pr.num, pr.photo); }
+        return;
+      }
+      if(t.closest && t.closest("video.post-video")){
+        var vid = t.closest("video.post-video");
+        if(vid.paused){ var prp = vid.play(); if(prp && prp.catch) prp.catch(function(){}); } else vid.pause();
+        return;
+      }
       var like = t.closest("[data-like]"); if(like){ toggleLike(like.getAttribute("data-like")); return; }
       var ct = t.closest("[data-comments-toggle]"); if(ct){
         var id = ct.getAttribute("data-comments-toggle");
@@ -2171,7 +2296,7 @@
           members:[S.profile.uid, otherUid], from:S.profile.uid, to:otherUid,
           fromName:S.profile.name, toName:otherName, status:"pending",
           createdAt:TS(), lastMsgAt:null
-        }).then(function(){ toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en Chats del menú de abajo.", "ok"); })
+        }).then(function(){ if(typeof notify==="function") notify(otherUid, "dm", "", ""); toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en Chats del menú de abajo.", "ok"); })
         .catch(function(e){ fsErr(e, "dm"); toast("No se pudo enviar la solicitud.", "err"); });
       }).catch(function(e){ fsErr(e, "dm"); });
     }
@@ -2369,6 +2494,535 @@
         });
       }).catch(function(){ var b=$("blocked-box"); if(b) b.innerHTML = '<p class="sub">No se pudo cargar la lista.</p>'; });
     });
+    </script>
+    <script>
+    /* ================= EXTRAS: video (Storage), estados 24 h, seguir, hashtags,
+       búsqueda de personas, notificaciones, guardados y donaciones =================
+       Todas las colecciones nuevas (follows / notifications / saved / stories)
+       fallan SUAVE: si sus reglas aún no están publicadas, la app sigue igual. */
+    function extractTags(text){
+      var out = [], m, re = /#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, t = String(text || "");
+      while((m = re.exec(t))){ var tag = m[1].toLowerCase(); if(out.indexOf(tag) < 0) out.push(tag); if(out.length >= 10) break; }
+      return out;
+    }
+    function linkifyTags(escapedHtml){
+      return String(escapedHtml || "").replace(/(^|\s)#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, function(_, pre, t){
+        return pre + '<a href="#" class="tag-link" data-tag="' + t.toLowerCase() + '">#' + t + '</a>';
+      });
+    }
+    function setTagFilter(tag){
+      FEED.tagFilter = tag ? String(tag).toLowerCase() : null;
+      renderFeed();
+      if(FEED.tagFilter){
+        toast("Feed filtrado por #" + FEED.tagFilter + ". Toca «Quitar filtro» para ver todo.", "ok");
+        showFriendsView();
+      }
+    }
+    function normStr(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+    function timeAgoTs(ts){
+      if(!ts) return "";
+      var t = ts.toDate ? ts.toDate().getTime() : new Date(ts).getTime();
+      if(!t) return "";
+      var h = Math.max(0, (Date.now() - t) / 3600000);
+      if(h < 1) return "hace minutos";
+      if(h < 24) return "hace " + Math.floor(h) + " h";
+      var d = Math.floor(h / 24);
+      return d === 1 ? "ayer" : "hace " + d + " días";
+    }
+
+    /* ---------- Notificaciones ---------- */
+    function notify(toUid, type, text, refId){
+      if(!toUid || !S.profile || toUid === S.profile.uid || !FB_OK) return;
+      try{
+        db.collection("notifications").doc(toUid).collection("items").add({
+          type:type, fromUid:S.profile.uid, fromName:S.profile.name, fromNum:S.profile.num,
+          text:String(text || "").slice(0, 120), refId:refId || "", read:false, createdAt:TS()
+        }).catch(function(){});
+      }catch(e){}
+    }
+    var NOTIFS = { items:[], unsub:null, started:false };
+    function startNotifs(){
+      if(NOTIFS.started || !S.profile) return;
+      NOTIFS.started = true;
+      try{
+        NOTIFS.unsub = db.collection("notifications").doc(S.profile.uid).collection("items").orderBy("createdAt","desc").limit(40).onSnapshot(function(q){
+          NOTIFS.items = [];
+          q.forEach(function(d){ NOTIFS.items.push(Object.assign({id:d.id}, d.data())); });
+          updateNotifBadge();
+        }, function(){ /* sin reglas todavía: la campana queda sin badge, sin error */ });
+      }catch(e){}
+    }
+    function updateNotifBadge(){
+      var b = $("notif-badge"); if(!b) return;
+      var n = NOTIFS.items.filter(function(x){ return !x.read; }).length;
+      b.textContent = n > 99 ? "99+" : String(n);
+      b.classList.toggle("hidden", n === 0);
+    }
+    function notifIcon(t){ return t === "like" ? "❤️" : t === "comment" ? "💬" : t === "friend" ? "👥" : t === "follow" ? "⭐" : t === "dm" ? "✉️" : "🔔"; }
+    function notifText(n){
+      if(n.type === "like") return "le dio ❤️ a tu publicación";
+      if(n.type === "comment") return "comentó tu publicación" + (n.text ? ": «" + n.text + "»" : "");
+      if(n.type === "friend") return "te agregó a sus amigos";
+      if(n.type === "follow") return "empezó a seguirte";
+      if(n.type === "dm") return "te pidió un chat 1 a 1";
+      return n.text || "interactuó contigo";
+    }
+    function openNotifs(){
+      var items = NOTIFS.items;
+      var html = '<h2>🔔 Notificaciones</h2><p class="sub">Likes, comentarios, nuevos amigos, seguidores y solicitudes de chat. Como todo en PlazaChat: público y a la vista.</p>';
+      if(!items.length) html += '<div class="empty-note">Sin notificaciones todavía. Cuando alguien te dé like, comente tu publicación, te agregue de amigo o te siga, aparece aquí.</div>';
+      else html += items.map(function(n, i){
+        return '<button class="notif-row' + (n.read ? "" : " unread") + '" type="button" data-notif="' + i + '"><span style="font-size:1.2rem">' + notifIcon(n.type) + '</span><span class="nt"><b>' + esc(n.fromName || "Alguien") + '</b> <span class="mono" style="color:var(--muted2);font-size:.72rem">#' + esc(n.fromNum || "") + '</span> ' + esc(notifText(n)) + '<br/><span class="ntime">' + esc(timeAgoTs(n.createdAt)) + '</span></span><span style="color:var(--muted)">›</span></button>';
+      }).join("");
+      html += '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
+      openModal(html);
+      try{
+        items.forEach(function(n){
+          if(!n.read){ n.read = true; db.collection("notifications").doc(S.profile.uid).collection("items").doc(n.id).update({read:true}).catch(function(){}); }
+        });
+        updateNotifBadge();
+      }catch(e){}
+      document.querySelectorAll("[data-notif]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var n = NOTIFS.items[parseInt(b.getAttribute("data-notif"), 10)];
+          closeModal();
+          if(!n) return;
+          if((n.type === "like" || n.type === "comment") && n.refId) openPostById(n.refId);
+          else if(n.type === "dm") showChatsList();
+          else if(n.fromUid) openUserProfile(n.fromUid, n.fromName, n.fromNum, null);
+        });
+      });
+    }
+    function openPostById(postId){
+      if(feedPostById(postId)){ openPostViewer(postId); return; }
+      db.collection("posts").doc(postId).get().then(function(s){
+        if(!s.exists){ toast("Esa publicación ya no existe.", "err"); return; }
+        FEED.extra[postId] = Object.assign({id:s.id}, s.data());
+        openPostViewer(postId);
+      }).catch(function(){ toast("No se pudo abrir la publicación.", "err"); });
+    }
+    (function(){ var bn = $("btn-notifs"); if(bn) bn.addEventListener("click", openNotifs); })();
+
+    /* ---------- Seguir (follows/{uid}/list) ---------- */
+    function loadFollowing(){
+      if(!S.profile || S.followingUnsub) return;
+      try{
+        S.followingUnsub = db.collection("follows").doc(S.profile.uid).collection("list").onSnapshot(function(q){
+          S.following = new Set();
+          q.forEach(function(d){ S.following.add(d.id); });
+        }, function(){});
+      }catch(e){}
+    }
+    function followUser(target){
+      if(!target || !target.uid || target.uid === S.profile.uid) return;
+      S.following.add(target.uid);
+      db.collection("follows").doc(S.profile.uid).collection("list").doc(target.uid).set({name:target.name || "Usuario", num:target.num || "", at:TS()})
+        .then(function(){ toast("Ahora sigues a " + (target.name || "esta persona") + ". Sus publicaciones suben en tu feed ⭐", "ok"); notify(target.uid, "follow", "", ""); })
+        .catch(function(){ toast("Seguir aún no está disponible en el servidor. Inténtalo más tarde.", "err"); });
+    }
+    function unfollowUser(uid){
+      S.following.delete(uid);
+      db.collection("follows").doc(S.profile.uid).collection("list").doc(uid).delete()
+        .then(function(){ toast("Dejaste de seguir a esta persona.", "ok"); })
+        .catch(function(){});
+    }
+
+    /* ---------- Guardados (saved/{uid}/list) ---------- */
+    function loadSaved(){
+      if(!S.profile || S.savedUnsub) return;
+      try{
+        S.savedUnsub = db.collection("saved").doc(S.profile.uid).collection("list").onSnapshot(function(q){
+          S.savedPosts = new Set();
+          q.forEach(function(d){ S.savedPosts.add(d.id); });
+        }, function(){});
+      }catch(e){}
+    }
+    function toggleSave(postId){
+      if(!S.profile) return;
+      var ref = db.collection("saved").doc(S.profile.uid).collection("list").doc(postId);
+      if(S.savedPosts.has(postId)){
+        S.savedPosts.delete(postId);
+        ref.delete().catch(function(){});
+        toast("Quitado de tus Guardados.", "ok");
+      } else {
+        S.savedPosts.add(postId);
+        ref.set({at:TS()}).catch(function(){ toast("Guardar aún no está disponible en el servidor.", "err"); });
+        toast("Guardado 🔖 Lo encuentras en tu perfil, sección Guardados.", "ok");
+      }
+      renderFeed();
+    }
+    function gridTileHtml(p){
+      var img = (p.imgs || []).filter(isValidImg)[0] || (p.type === "video" && isValidImg(p.poster) ? p.poster : null);
+      var badge = p.type === "video" ? '<span class="multi">🎬</span>' : ((p.imgs || []).length > 1 ? '<span class="multi">⧉ ' + (p.imgs || []).length + '</span>' : "");
+      if(!img) return p.type === "video" ? '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>' + badge + '</button>' : "";
+      return '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir publicación"><img src="' + esc(img) + '" alt="Publicación de ' + esc(p.name || "") + '" loading="lazy" />' + badge + '</button>';
+    }
+    function loadSavedGrid(){
+      var grid = $("prof-saved-grid"); if(!grid || !S.profile) return;
+      var ids = Array.from(S.savedPosts);
+      if(!ids.length){ grid.innerHTML = '<div class="empty-note">Sin publicaciones guardadas todavía. Toca 🔖 en cualquier publicación del feed para guardarla aquí.</div>'; return; }
+      grid.innerHTML = '<div class="empty-note">Cargando guardados…</div>';
+      Promise.all(ids.map(function(id){
+        return db.collection("posts").doc(id).get().then(function(s){ return s.exists ? Object.assign({id:s.id}, s.data()) : null; }).catch(function(){ return null; });
+      })).then(function(arr){
+        arr = arr.filter(Boolean);
+        arr.forEach(function(p){ FEED.extra[p.id] = p; });
+        var g2 = $("prof-saved-grid"); if(!g2) return;
+        g2.innerHTML = arr.length ? '<div class="posts-grid">' + arr.map(gridTileHtml).join("") + '</div>' : '<div class="empty-note">Tus publicaciones guardadas ya no están disponibles.</div>';
+      });
+    }
+
+    /* ---------- Donaciones (preparación: sin cobros, solo interés) ---------- */
+    function openDonate(name, uid){
+      openModal('<h2>💝 Apoyar a ' + esc(name || "este creador") + '</h2>' +
+        '<p class="sub">Las donaciones llegan pronto: cuando se activen podrás apoyar directo a los creadores desde su perfil. <strong style="color:var(--text)">PlazaChat retendrá el 30% y el creador recibirá el 70%</strong> de cada donación, sin cargos ocultos. Por ahora no se mueve dinero ni se pide ninguna tarjeta.</p>' +
+        '<div class="actions"><button class="btn btn-green" id="dn-interest" type="button">Me interesa — avísenme</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      $("dn-interest").addEventListener("click", function(){
+        try{ db.collection("planInterests").add({type:"donations", plan:"Donaciones 70/30", uid:S.profile.uid, name:S.profile.name, num:S.profile.num, toUid:uid || "", toName:name || "", at:TS()}).catch(function(){}); }catch(e){}
+        closeModal();
+        toast("¡Anotado! Te avisamos cuando las donaciones estén activas 💝", "ok");
+      });
+    }
+
+    /* ---------- Video: validación (60 s / 25 MB), póster y subida a Storage ---------- */
+    function validateVideoFile(file, cb){
+      if(!file){ cb(null); return; }
+      var okType = /video\/(mp4|webm|quicktime)/.test(file.type || "") || /\.(mp4|webm|mov)$/i.test(file.name || "");
+      if(!okType){ toast("Ese formato no se acepta: usa un video MP4, WebM o MOV.", "err"); cb(null); return; }
+      if(file.size > 25 * 1024 * 1024){ toast("El video pesa " + (file.size / 1048576).toFixed(1) + " MB y el máximo es 25 MB. Recórtalo o bájale la calidad.", "err"); cb(null); return; }
+      var url = URL.createObjectURL(file);
+      var v = document.createElement("video");
+      v.preload = "metadata"; v.muted = true; v.playsInline = true; v.src = url;
+      var settled = false;
+      function done(meta){ if(settled) return; settled = true; try{ URL.revokeObjectURL(url); }catch(e){} cb(meta); }
+      v.onloadedmetadata = function(){
+        var dur = v.duration || 0;
+        if(dur > 60.5){ toast("El video dura " + Math.round(dur) + " s y el límite es 60 s. Recórtalo y vuelve a intentar.", "err"); done(null); return; }
+        var posterDone = false;
+        function finishPoster(poster){
+          if(posterDone) return; posterDone = true;
+          done({file:file, duration:dur, poster:poster || null, previewUrl:URL.createObjectURL(file)});
+        }
+        v.onseeked = function(){
+          try{
+            var w = v.videoWidth || 640, h = v.videoHeight || 360, sc = Math.min(1, 640 / Math.max(w, h));
+            var c = document.createElement("canvas");
+            c.width = Math.max(2, Math.round(w * sc)); c.height = Math.max(2, Math.round(h * sc));
+            c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+            var d = c.toDataURL("image/jpeg", 0.6);
+            finishPoster(d.length < 400000 ? d : null);
+          }catch(e){ finishPoster(null); }
+        };
+        try{ v.currentTime = Math.min(0.4, Math.max(0.05, dur / 3)); }catch(e){ finishPoster(null); }
+        setTimeout(function(){ finishPoster(null); }, 2600);
+      };
+      v.onerror = function(){ toast("No se pudo leer ese video.", "err"); done(null); };
+    }
+    function uploadToStorage(file, onProgress){
+      return new Promise(function(resolve, reject){
+        if(!ST_OK || !storage || !S.profile){ reject(new Error("storage no disponible")); return; }
+        var safe = String(file.name || "video").replace(/[^A-Za-z0-9._-]+/g, "_").slice(-44) || "video";
+        var ref = storage.ref("media/" + S.profile.uid + "/" + Date.now() + "-" + safe);
+        var task = ref.put(file);
+        task.on("state_changed",
+          function(snap){ if(onProgress && snap.totalBytes) onProgress(Math.round(snap.bytesTransferred / snap.totalBytes * 100)); },
+          function(err){ reject(err); },
+          function(){ task.snapshot.ref.getDownloadURL().then(resolve, reject); });
+      });
+    }
+    function publishVideoPost(){
+      var pv = FEED.pendingVideo; if(!pv || !S.profile) return;
+      if(!ST_OK){ toast("El almacenamiento de video todavía no está activo en el servidor. Inténtalo más tarde.", "err"); return; }
+      var caption = ($("pub-caption") ? $("pub-caption").value.trim() : "");
+      var btn = $("pub-send-video"); if(btn){ btn.disabled = true; btn.textContent = "Subiendo…"; }
+      var bar = $("pub-progress"); if(bar) bar.classList.remove("hidden");
+      uploadToStorage(pv.file, function(pc){
+        var fill = document.querySelector("#pub-progress span"); if(fill) fill.style.width = pc + "%";
+        var lbl = $("pub-up-label"); if(lbl) lbl.textContent = "Subiendo video… " + pc + "%";
+      }).then(function(url){
+        return db.collection("posts").add({
+          uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo || null,
+          type:"video", videoUrl:url, poster:pv.poster || null, imgs:[],
+          caption:caption, tags:extractTags(caption), likes:[], commentCount:0, createdAt:TS()
+        });
+      }).then(function(){
+        FEED.pendingVideo = null;
+        renderPublishBox();
+        startFeed();
+        toast("¡Video publicado! 🎬 Ya está en el feed de la plaza.", "ok");
+        var views = $("views"); if(views) views.scrollTop = 0;
+      }).catch(function(e){
+        console.warn("video post", e);
+        toast("No se pudo subir el video. Revisa tu conexión e inténtalo de nuevo.", "err");
+        var b2 = $("pub-send-video"); if(b2){ b2.disabled = false; b2.textContent = "Publicar video"; }
+      });
+    }
+    (function(){
+      var bv = $("btn-publish-video"), fv = $("file-post-video");
+      if(bv && fv) bv.addEventListener("click", function(){ fv.click(); });
+      if(fv) fv.addEventListener("change", function(){
+        var file = this.files && this.files[0]; this.value = "";
+        if(!file) return;
+        validateVideoFile(file, function(meta){
+          if(!meta) return;
+          FEED.pendingImgs = [];
+          FEED.pendingVideo = meta;
+          renderPublishBox();
+          toast("Video listo (" + Math.round(meta.duration) + " s). Escribe la descripción y publica.", "ok");
+        });
+      });
+    })();
+    /* Videos del feed: se reproducen en silencio al entrar en pantalla y se pausan al salir. */
+    var vidObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        if(en.isIntersecting){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
+        else v.pause();
+      });
+    }, {threshold:0.35}) : null;
+    function observeFeedVideos(root){
+      if(!vidObs || !root || !root.querySelectorAll) return;
+      root.querySelectorAll("video.post-video").forEach(function(v){ vidObs.observe(v); });
+    }
+
+    /* ---------- Estados de 24 h (colección stories) ---------- */
+    var STORIES = { byUser:{}, order:[], unsub:null, started:false, seq:[], seqIdx:0, idx:0, timer:null };
+    function storyTimeMs(s){ return s && s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().getTime() : 0; }
+    function startStories(){
+      if(STORIES.started || !S.profile) return;
+      STORIES.started = true;
+      renderStoriesRow();
+      try{
+        STORIES.unsub = db.collection("stories").orderBy("createdAt","desc").limit(80).onSnapshot(function(q){
+          var now = Date.now(), by = {}, latest = {};
+          q.forEach(function(d){
+            var s = Object.assign({id:d.id}, d.data());
+            var exp = s.expiresAt && s.expiresAt.toDate ? s.expiresAt.toDate().getTime() : 0;
+            if(exp && exp <= now) return; /* expirado: se oculta */
+            if(!by[s.uid]) by[s.uid] = [];
+            by[s.uid].push(s);
+            var t = storyTimeMs(s);
+            if(!latest[s.uid] || t > latest[s.uid]) latest[s.uid] = t;
+          });
+          Object.keys(by).forEach(function(uid){ by[uid].reverse(); }); /* en orden de publicación para el visor */
+          STORIES.byUser = by;
+          STORIES.order = Object.keys(by).filter(function(uid){ return uid !== S.profile.uid; }).sort(function(a, b){ return (latest[b] || 0) - (latest[a] || 0); });
+          renderStoriesRow();
+        }, function(){ /* sin reglas de stories todavía: queda solo el botón de crear */ });
+      }catch(e){}
+    }
+    function storyAvatarHtml(name, uid, photo){
+      var bg = isValidPhoto(photo) ? "transparent" : colorFromUid(uid || name || "?");
+      return '<span class="story-av" style="background:' + bg + '">' + avatarInner(name, uid, photo) + '</span>';
+    }
+    function renderStoriesRow(){
+      var row = $("stories-row"); if(!row || !S.profile) return;
+      var mine = STORIES.byUser[S.profile.uid] || [];
+      var html = '<button class="story-item" type="button" data-story-add>' +
+        '<span class="story-ring' + (mine.length ? " unseen" : "") + '">' + storyAvatarHtml(S.profile.name, S.profile.uid, S.profile.photo) + '</span>' +
+        '<span class="story-plus">＋</span><span class="story-name">Tu estado</span></button>';
+      STORIES.order.forEach(function(uid){
+        var list = STORIES.byUser[uid] || []; if(!list.length) return;
+        var first = list[list.length - 1];
+        var unseen = list.some(function(s){ return (s.views || []).indexOf(S.profile.uid) < 0; });
+        html += '<button class="story-item" type="button" data-story-user="' + esc(uid) + '">' +
+          '<span class="story-ring' + (unseen ? " unseen" : "") + '">' + storyAvatarHtml(first.name || "Usuario", uid, first.photo || photoForUid(uid)) + '</span>' +
+          '<span class="story-name">' + esc(first.name || "Usuario") + '</span></button>';
+      });
+      row.innerHTML = html;
+    }
+    function publishStoryFile(file){
+      if(!file || !S.profile) return;
+      if(/^image\//.test(file.type || "")){
+        compressPostPhoto(file, function(d){
+          if(d) addStoryDoc(d, "photo");
+          else toast("No se pudo procesar la foto del estado.", "err");
+        });
+        return;
+      }
+      if(/^video\//.test(file.type || "") || /\.(mp4|webm|mov)$/i.test(file.name || "")){
+        validateVideoFile(file, function(meta){
+          if(!meta) return;
+          if(!ST_OK){ toast("Los estados en video necesitan el almacenamiento activo. Por ahora publica una foto.", "err"); return; }
+          toast("Subiendo tu estado en video…", "ok");
+          uploadToStorage(meta.file, null).then(function(url){ addStoryDoc(url, "video"); })
+            .catch(function(){ toast("No se pudo subir el video del estado.", "err"); });
+        });
+        return;
+      }
+      toast("Ese archivo no es foto ni video.", "err");
+    }
+    function addStoryDoc(media, type){
+      db.collection("stories").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo || null,
+        media:media, type:type, views:[], createdAt:TS(), expiresAt:new Date(Date.now() + 24 * 3600000)
+      }).then(function(){ toast("Estado publicado ⏱ Se borra solo en 24 h.", "ok"); })
+      .catch(function(){ toast("No se pudo publicar el estado. Inténtalo de nuevo.", "err"); });
+    }
+    (function(){
+      var fs = $("file-story");
+      if(fs) fs.addEventListener("change", function(){
+        var f = this.files && this.files[0]; this.value = "";
+        if(f) publishStoryFile(f);
+      });
+      var row = $("stories-row");
+      if(row) row.addEventListener("click", function(e){
+        var add = e.target.closest("[data-story-add]");
+        if(add){
+          if(e.target.closest(".story-plus")){ var inp1 = $("file-story"); if(inp1) inp1.click(); return; }
+          var mine = STORIES.byUser[S.profile.uid] || [];
+          if(mine.length) openStoryViewer(S.profile.uid);
+          else { var inp2 = $("file-story"); if(inp2) inp2.click(); }
+          return;
+        }
+        var u = e.target.closest("[data-story-user]");
+        if(u) openStoryViewer(u.getAttribute("data-story-user"));
+      });
+    })();
+    function ensureStoryViewer(){
+      if($("story-viewer")) return;
+      var d = document.createElement("div");
+      d.id = "story-viewer";
+      d.className = "story-viewer hidden";
+      d.innerHTML =
+        '<div class="sv-bars" id="sv-bars"></div>' +
+        '<div class="sv-head"><span id="sv-av"></span><div style="flex:1;min-width:0"><div id="sv-name" style="font-weight:700"></div><div id="sv-time" style="color:#cbd5e1;font-size:.78rem"></div></div><span id="sv-views" style="color:#e2e8f0;font-size:.82rem"></span><button class="icon-btn" id="sv-close" type="button" aria-label="Cerrar estado">✕</button></div>' +
+        '<div class="sv-media" id="sv-media"></div>' +
+        '<button class="sv-zone sv-prev" id="sv-prev" type="button" aria-label="Estado anterior"></button>' +
+        '<button class="sv-zone sv-next" id="sv-next" type="button" aria-label="Estado siguiente"></button>';
+      document.body.appendChild(d);
+      $("sv-close").addEventListener("click", closeStoryViewer);
+      $("sv-next").addEventListener("click", function(){ nextStory(); });
+      $("sv-prev").addEventListener("click", function(){ prevStory(); });
+    }
+    function openStoryViewer(uid){
+      ensureStoryViewer();
+      var seq = [];
+      if((STORIES.byUser[S.profile.uid] || []).length) seq.push(S.profile.uid);
+      STORIES.order.forEach(function(u){ if(seq.indexOf(u) < 0) seq.push(u); });
+      var start = seq.indexOf(uid);
+      if(start < 0) return;
+      STORIES.seq = seq; STORIES.seqIdx = start; STORIES.idx = 0;
+      $("story-viewer").classList.remove("hidden");
+      showStory();
+    }
+    function closeStoryViewer(){
+      stopStoryTimer();
+      var v = $("story-viewer");
+      if(v){ v.classList.add("hidden"); var m = $("sv-media"); if(m) m.innerHTML = ""; }
+    }
+    function stopStoryTimer(){ if(STORIES.timer){ clearInterval(STORIES.timer); STORIES.timer = null; } }
+    function currentStoryList(){ return STORIES.byUser[STORIES.seq[STORIES.seqIdx]] || []; }
+    function showStory(){
+      var list = currentStoryList();
+      if(!list.length || STORIES.idx >= list.length){ nextStoryUser(); return; }
+      if(STORIES.idx < 0) STORIES.idx = 0;
+      var st = list[STORIES.idx];
+      $("sv-bars").innerHTML = list.map(function(_, i){
+        return '<span class="seg' + (i < STORIES.idx ? " done" : "") + '"><span id="sv-fill-' + i + '"></span></span>';
+      }).join("");
+      $("sv-av").innerHTML = '<span class="avatar" style="background:' + (isValidPhoto(st.photo) ? "transparent" : colorFromUid(st.uid)) + '">' + avatarInner(st.name || "Usuario", st.uid, st.photo) + '</span>';
+      $("sv-name").textContent = (st.name || "Usuario") + " #" + (st.num || "");
+      $("sv-time").textContent = timeAgoTs(st.createdAt) + " · se borra en 24 h";
+      $("sv-views").textContent = st.uid === S.profile.uid ? ("👁 " + (st.views || []).length + " vistas") : "";
+      var media = $("sv-media");
+      stopStoryTimer();
+      if(st.type === "video"){
+        media.innerHTML = '<video src="' + esc(st.media) + '" autoplay playsinline></video>';
+        var v = media.querySelector("video");
+        var begun = false;
+        function begin(){ if(begun) return; begun = true; startStoryProgress(Math.min(60000, Math.max(1500, (v.duration || 15) * 1000))); }
+        v.addEventListener("loadedmetadata", begin);
+        v.addEventListener("ended", function(){ nextStory(); });
+        var pr = v.play();
+        if(pr && pr.catch) pr.catch(function(){ v.muted = true; var p2 = v.play(); if(p2 && p2.catch) p2.catch(function(){}); begin(); });
+        setTimeout(begin, 1500);
+      } else {
+        media.innerHTML = '<img src="' + esc(st.media) + '" alt="Estado de ' + esc(st.name || "") + '" />';
+        startStoryProgress(5000);
+      }
+      if(st.uid !== S.profile.uid && (st.views || []).indexOf(S.profile.uid) < 0){
+        st.views = (st.views || []).concat([S.profile.uid]);
+        try{ db.collection("stories").doc(st.id).update({views:firebase.firestore.FieldValue.arrayUnion(S.profile.uid)}).catch(function(){}); }catch(e){}
+        renderStoriesRow();
+      }
+    }
+    function startStoryProgress(durMs){
+      stopStoryTimer();
+      var t0 = Date.now();
+      STORIES.timer = setInterval(function(){
+        var el = Date.now() - t0;
+        var fill = $("sv-fill-" + STORIES.idx);
+        if(fill) fill.style.width = Math.min(100, el / durMs * 100) + "%";
+        if(el >= durMs) nextStory();
+      }, 100);
+    }
+    function nextStoryUser(){
+      STORIES.seqIdx++;
+      if(STORIES.seqIdx >= STORIES.seq.length){ closeStoryViewer(); return; }
+      STORIES.idx = 0;
+      showStory();
+    }
+    function nextStory(){
+      stopStoryTimer();
+      STORIES.idx++;
+      if(STORIES.idx >= currentStoryList().length) nextStoryUser();
+      else showStory();
+    }
+    function prevStory(){
+      stopStoryTimer();
+      if(STORIES.idx > 0){ STORIES.idx--; showStory(); return; }
+      if(STORIES.seqIdx > 0){
+        STORIES.seqIdx--;
+        var l = currentStoryList();
+        STORIES.idx = Math.max(0, l.length - 1);
+        showStory();
+      } else showStory();
+    }
+
+    /* ---------- Buscador global del feed: personas y etiquetas ---------- */
+    var PSEARCH = { cache:[], at:0, map:{} };
+    function fetchPeople(){
+      if(PSEARCH.cache.length && Date.now() - PSEARCH.at < 60000) return Promise.resolve(PSEARCH.cache);
+      return db.collection("profiles").orderBy("name").limit(200).get().then(function(q){
+        PSEARCH.cache = [];
+        q.forEach(function(d){ PSEARCH.cache.push(Object.assign({uid:d.id}, d.data())); });
+        PSEARCH.at = Date.now();
+        return PSEARCH.cache;
+      }).catch(function(){ return PSEARCH.cache; });
+    }
+    function feedSearch(raw){
+      var box = $("feed-q-results"); if(!box) return;
+      var q = normStr(raw).replace(/^#/, "");
+      if(q.length < 2){ box.innerHTML = ""; return; }
+      var tagSet = {};
+      FEED.posts.forEach(function(p){ (p.tags || []).forEach(function(t){ if(t.indexOf(q) >= 0) tagSet[t] = true; }); });
+      var tags = Object.keys(tagSet).slice(0, 4);
+      var html = "";
+      if(tags.length) html += '<div class="sr-sec">Etiquetas</div>' + tags.map(function(t){
+        return '<button class="sr-row" type="button" data-tag="' + esc(t) + '"><span style="font-size:1.05rem">🏷️</span><span><b>#' + esc(t) + '</b> <span style="color:var(--muted);font-size:.82rem">· ver publicaciones</span></span></button>';
+      }).join("");
+      html += '<div class="sr-sec">Personas</div><div id="sr-people"><div class="sr-row" style="cursor:default;color:var(--muted)">Buscando personas…</div></div>';
+      box.innerHTML = html;
+      var numeric = /^\d+$/.test(q);
+      fetchPeople().then(function(list){
+        var el = $("sr-people"); if(!el) return;
+        var res = list.filter(function(p){
+          if(S.profile && p.uid === S.profile.uid) return false;
+          if(numeric) return String(p.num || "") === q;
+          return normStr(p.name).indexOf(q) >= 0;
+        }).slice(0, 6);
+        PSEARCH.map = {};
+        res.forEach(function(p){ PSEARCH.map[p.uid] = p; });
+        el.innerHTML = res.length ? res.map(function(p){
+          return '<button class="sr-row" type="button" data-search-person="' + esc(p.uid) + '">' + avatarSpan(p.name, p.uid, p.photo || null) + '<span style="flex:1;min-width:0"><b>' + esc(p.name) + '</b> <span class="mono" style="color:var(--muted);font-size:.76rem">#' + esc(p.num || "") + '</span>' + ((p.city || p.country) ? '<br/><span style="color:var(--muted);font-size:.8rem">' + esc([p.city, p.country].filter(Boolean).join(", ")) + '</span>' : "") + '</span><span style="color:var(--muted)">›</span></button>';
+        }).join("") : '<div class="sr-row" style="cursor:default;color:var(--muted)">Sin personas con ese nombre o número por ahora.</div>';
+      });
+    }
+    (function(){
+      var inp = $("feed-q");
+      if(inp) inp.addEventListener("input", function(){ feedSearch(this.value); });
+    })();
     </script>
 </body>
 </html>
