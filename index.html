@@ -8,6 +8,7 @@
     <meta name="description" content="PlazaChat: salas públicas de chat en español, estilo mIRC moderno. Entra con solo un nombre, crea tu comunidad y modérala tú." />
     <link rel="icon" href="data:," />
     <title>PlazaChat — Salas públicas de chat</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8887980314186674" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -309,7 +310,7 @@
       .sr-sec{font-family:"IBM Plex Mono",monospace;padding:9px 12px 3px;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
       .sr-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:9px 12px;cursor:pointer;font-size:.95rem;min-height:44px}
       .sr-row:active{background:var(--panel2)}
-      .tag-link{color:var(--cyan);font-weight:700;text-decoration:none}
+      .tag-link{color:var(--cyan);font-weight:700;text-decoration:underline;cursor:pointer}
       .feed-filter-chip{display:flex;align-items:center;gap:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:12px;font-size:.9rem}
       .post-video-wrap{position:relative;background:#000}
       .post-video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#000}
@@ -336,6 +337,17 @@
       .sv-next{right:0}
       .grid-video-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:1.7rem;background:var(--panel3)}
 
+      /* ---------- Registro / cuenta ---------- */
+      .auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+      .auth-tab{flex:1;background:var(--panel);border:1px solid var(--line2);color:var(--muted);border-radius:12px;padding:11px 8px;font-weight:600;font-size:.95rem;min-height:46px}
+      .auth-tab.active{background:var(--green);border-color:var(--green);color:var(--green-ink);font-weight:700}
+      .guest-link{display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);text-decoration:underline;font-size:.88rem;min-height:36px;padding:6px 10px}
+      /* Menú principal compacto: 6 accesos */
+      #main-nav .main-nav-btn{font-size:.6rem;padding:7px 1px 5px;letter-spacing:0}
+      #main-nav .main-nav-btn .ic{font-size:1.12rem}
+      #main-nav .main-nav-create{font-size:.6rem;letter-spacing:0}
+      #main-nav .main-nav-create .plus{width:42px;height:42px;font-size:1.5rem;margin-top:-14px}
+      ins.adsbygoogle{display:block;min-height:60px}
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -349,39 +361,77 @@
     <section id="entry">
       <div class="entry-card">
         <div class="logo">plaza<span class="chat">chat</span><span class="beta">BETA</span></div>
-        <p class="tagline">Salas públicas a la antigua, como el viejo mIRC pero moderno: <strong>entras con solo un nombre y ya estás platicando</strong>. Sin grupos privados ni links de invitación. Los mensajes de sala <strong>se borran a los 40 minutos</strong> y los chats 1 a 1 a las <strong>48 horas</strong>.</p>
+        <p class="tagline">Salas públicas · Feed sin límites.</p>
 
         <div id="entry-error" class="err hidden"></div>
 
-        <form id="entry-form" autocomplete="off">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-register" type="button">Crear cuenta</button>
+          <button class="auth-tab" id="tab-login" type="button">Iniciar sesión</button>
+        </div>
+
+        <form id="register-form" autocomplete="off">
           <div class="field">
-            <label for="f-name">Tu nombre en la plaza</label>
-            <input id="f-name" type="text" maxlength="24" placeholder="Ej. Richyto777" autocomplete="off" />
-            <div class="hint">Se puede repetir: el sistema te distingue con tu número único, ej. <span class="mono">Richyto777 #4821</span>. Reportes y faltas van contra ese número, no contra el nombre.</div>
+            <label for="r-name">Nombre</label>
+            <input id="r-name" type="text" maxlength="24" placeholder="Ej. Richyto777" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="r-email">Correo</label>
+            <input id="r-email" type="email" maxlength="60" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="r-pass">Contraseña</label>
+            <input id="r-pass" type="password" maxlength="60" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
           </div>
           <div class="row2">
             <div class="field">
-              <label for="f-country">País (opcional)</label>
-              <input id="f-country" type="text" maxlength="30" placeholder="México" autocomplete="off" />
+              <label for="r-country">País (opcional)</label>
+              <input id="r-country" type="text" maxlength="30" placeholder="México" autocomplete="off" />
             </div>
             <div class="field">
-              <label for="f-city">Ciudad (opcional)</label>
-              <input id="f-city" type="text" maxlength="30" placeholder="Guadalajara" autocomplete="off" />
+              <label for="r-city">Ciudad (opcional)</label>
+              <input id="r-city" type="text" maxlength="30" placeholder="Guadalajara" autocomplete="off" />
             </div>
           </div>
           <label class="check">
-            <input id="f-adult" type="checkbox" />
-            <span>Confirmo que tengo <strong>18 años o más</strong>. PlazaChat es solo para adultos.</span>
+            <input id="r-adult" type="checkbox" />
+            <span>Confirmo que tengo <strong>18 años o más</strong>.</span>
           </label>
-          <button id="btn-enter" class="btn btn-green" type="submit" disabled>Entrar a la plaza →</button>
+          <button id="btn-register" class="btn btn-green" type="submit" disabled>Crear cuenta →</button>
+        </form>
+
+        <form id="login-form" class="hidden" autocomplete="off">
+          <div class="field">
+            <label for="l-email">Correo</label>
+            <input id="l-email" type="email" maxlength="60" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="l-pass">Contraseña</label>
+            <input id="l-pass" type="password" maxlength="60" autocomplete="current-password" />
+          </div>
+          <button id="btn-login" class="btn btn-green" type="submit">Entrar →</button>
+        </form>
+
+        <form id="guest-form" class="hidden" autocomplete="off">
+          <div class="field">
+            <label for="f-name">Tu nombre en la plaza</label>
+            <input id="f-name" type="text" maxlength="24" placeholder="Ej. Richyto777" autocomplete="off" />
+          </div>
+          <label class="check">
+            <input id="f-adult" type="checkbox" />
+            <span>Confirmo que tengo <strong>18 años o más</strong>.</span>
+          </label>
+          <button id="btn-enter" class="btn btn-green" type="submit" disabled>Entrar como invitado →</button>
+          <p class="entry-fine">Invitado: solo salas y chats.</p>
         </form>
 
         <div class="google-wrap">
-          <p><strong style="color:var(--text)">¿Quieres proteger tu nombre?</strong><br/>Entra con Google para conservar tu perfil en cualquier teléfono. Es opcional y nunca se pide para entrar a ninguna sala: como invitado platicas en todas, creas tu comunidad y la moderas; la cuenta solo protege tu perfil para conservarlo en cualquier teléfono.</p>
-          <button id="btn-google-entry" class="btn" type="button">Continuar con Google</button>
+          <button id="btn-google-entry" class="btn" type="button" style="width:100%">Continuar con Google</button>
         </div>
 
-        <p class="entry-fine">Al entrar aceptas las reglas de la comunidad: respeto, nada de spam ni estafas, y reportar lo que esté mal. Los reportes guardan evidencia aunque el chat se borre.</p>
+        <button class="guest-link" id="link-guest" type="button">Entrar como invitado (solo salas)</button>
+
+        <p class="entry-fine">Solo 18+ · Al entrar aceptas las reglas.</p>
       </div>
     </section>
 
@@ -402,10 +452,7 @@
       <main id="views">
         <!-- LOBBY -->
         <div id="view-lobby" class="view">
-          <div class="lobby-head">
-            <h1>La plaza está abierta</h1>
-            <p>Busca una sala, toca para entrar y ya estás platicando. Para cambiar de sala o de chat usa el menú de abajo: <strong style="color:var(--text)">Salas</strong> y <strong style="color:var(--text)">Chats</strong>. Cada creador modera su propia sala.</p>
-          </div>
+          <div class="lobby-head"><h1>Salas</h1></div>
           <div id="conn-note" class="conn-note hidden"></div>
 
           <div id="requests-box"></div>
@@ -416,7 +463,7 @@
               <input id="q" type="search" placeholder="🔎 Buscar salas por nombre, tema, país o ciudad…" aria-label="Buscar salas por nombre, tema, país o ciudad" autocomplete="off" />
               <button id="q-clear" class="search-clear hidden" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">✕</button>
             </div>
-            <div id="search-status" class="search-status">Escribe y la lista se filtra <strong>al momento</strong>, sin recargar.</div>
+            <div id="search-status" class="search-status"></div>
             <div id="search-empty"></div>
           </div>
 
@@ -426,33 +473,29 @@
           </div>
 
           <div id="wrap-official-rooms">
-            <div class="sec-title">Salas oficiales por tema</div>
+            <div class="sec-title">Salas oficiales</div>
             <div id="official-rooms" class="room-list"></div>
           </div>
 
           <div id="wrap-community-rooms">
-            <div class="sec-title">Comunidades de la gente</div>
+            <div class="sec-title">Comunidades</div>
             <div id="community-rooms" class="room-list"></div>
           </div>
 
-          <div class="sec-title">Amigos · se quedan guardados</div>
-          <div id="friends-box"><div class="empty-note">Todavía no tienes amigos guardados. En una sala toca el nombre de alguien → <strong>Ver perfil</strong> → <strong>Agregar a amigos</strong>. Tus amigos no se borran con el temporizador: quedan en tu cuenta.</div></div>
+          <div class="sec-title">Amigos</div>
+          <div id="friends-box"><div class="empty-note">Sin amigos todavía.</div></div>
 
-          <div class="plans-teaser" style="margin:14px 0 4px"><strong>💬 Chat 1 a 1:</strong> dentro de cualquier sala, toca el mensaje o el nombre de una persona y elige <strong>«Pedir chat 1 a 1»</strong>. Si acepta, el chat aparece en <strong>Chats</strong> del menú de abajo y dura 48 h. Ahí también puedes mandar fotos con 📷. Para crear tu sala usa el botón central <strong>＋ Crear sala</strong> del menú de abajo.</div>
+          
 
-          <div class="sec-title">Planes (muy pronto, sin cobros todavía)</div>
+          <div class="sec-title">Planes</div>
           <div class="plans-teaser">
-            <strong>Premium — <span class="price">MXN 59/mes</span>:</strong> insignia, perfil destacado y más salas.<br/>
-            <strong>Comunidad destacada — <span class="price">MXN 299–999/mes</span>:</strong> tu sala arriba en su tema, insignia de creador y mejores herramientas de moderación.<br/>
-            <strong>Packs de stickers</strong> de pago único. Sin cargos por ahora: solo medimos interés.
-            <div style="margin-top:12px"><button class="btn btn-small" id="btn-plans" type="button">Ver planes y decir «me interesa»</button></div>
+            <strong>Premium — <span class="price">MXN 59/mes</span></strong><br/>
+            <strong>Comunidad destacada — <span class="price">MXN 299–999/mes</span></strong><br/>
+            <strong>Packs de stickers</strong> · pago único
+            <div style="margin-top:12px"><button class="btn btn-small" id="btn-plans" type="button">Ver planes</button></div>
           </div>
 
-          <div class="sec-title">¿Por qué PlazaChat y no Discord?</div>
-          <div class="plans-teaser">
-            Discord es privado, cerrado y complicado: necesitas invitación y nadie descubre tu servidor. PlazaChat es al revés: <strong>salas abiertas y descubribles</strong>, entras y ya hay gente, mensajes que se borran solos a los 40 minutos, todo en español para LATAM y en 2 toques ya estás platicando.
-          </div>
-          <div style="height:8px"></div>
+          
           <button class="btn btn-ghost btn-small" id="btn-share-app" type="button">Compartir PlazaChat</button>
         </div>
 
@@ -486,7 +529,7 @@
                 <textarea id="room-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
                 <button class="send-btn" id="btn-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
               </div>
-              <div class="photo-note">📷 <strong>Fotos sin revisión automática por ahora:</strong> se comparten al momento y se borran en 40 min, igual que los mensajes. Reportar sigue activo. Video, audio y archivos siguen bloqueados.</div>
+              <div class="photo-note">📷 Sin revisión automática · se borra en 40 min</div>
               <input type="file" id="file-room" accept="image/*" class="hidden" />
             </div>
           </div>
@@ -494,20 +537,20 @@
 
         <!-- CHATS (lista 1 a 1) -->
         <div id="view-chats" class="view hidden">
-          <div class="lobby-head"><h1>Chats 1 a 1</h1><p>Tus conversaciones privadas. Se borran a las <strong style="color:var(--text)">48 horas</strong>. Toca una para seguir platicando o acepta una solicitud.</p></div>
+          <div class="lobby-head"><h1>Chats</h1></div>
           <div id="chats-requests"></div>
           <div class="sec-title">Conversaciones</div>
           <div id="chats-list"></div>
-          <div class="plans-teaser" style="margin-top:14px"><strong>¿Quieres un chat nuevo?</strong> Entra a una sala, toca el nombre o la foto de una persona y elige <strong>Ver perfil → Pedir chat 1 a 1</strong>. También desde Amigos tienes botón directo.</div>
+          
         </div>
 
-        <!-- AMIGOS Y FEED -->
-        <div id="view-friends" class="view hidden">
-          <div class="lobby-head"><h1>Amigos y feed</h1><p>El feed de toda la plaza: fotos, <strong style="color:var(--text)">videos cortos de hasta 60 s</strong> y estados de 24 h. Todo público, sin perfiles ocultos. Las publicaciones <strong style="color:var(--text)">se quedan guardadas</strong> (no se borran como los chats). El orden no es por hora: sube lo que más gusta y comenta, con impulso extra a lo nuevo, a quienes van empezando y a tus amigos y seguidos.</p></div>
+        <!-- FEED -->
+        <div id="view-feed" class="view hidden">
+          <div class="lobby-head"><h1>Feed</h1></div>
           <div id="stories-row" class="stories-row"></div>
           <input type="file" id="file-story" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" />
           <div class="feed-search">
-            <input id="feed-q" type="search" placeholder="🔎 Buscar personas (nombre o #número) o #etiquetas…" aria-label="Buscar personas o etiquetas" autocomplete="off" />
+            <input id="feed-q" type="search" placeholder="🔎 Buscar personas o #etiquetas…" aria-label="Buscar personas o etiquetas" autocomplete="off" />
             <div id="feed-q-results"></div>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -519,7 +562,12 @@
           <div id="publish-box"></div>
           <div id="feed-filter"></div>
           <div id="feed-list"><div class="empty-note">Cargando el feed…</div></div>
-          <div class="sec-title">Tus amigos · se quedan guardados</div>
+          <button class="btn hidden" id="btn-feed-more" type="button" style="width:100%;margin-bottom:8px">Cargar más</button>
+        </div>
+
+        <!-- AMIGOS -->
+        <div id="view-friends" class="view hidden">
+          <div class="lobby-head"><h1>Amigos</h1></div>
           <div id="friends-list-full"></div>
         </div>
 
@@ -535,7 +583,7 @@
               <button class="icon-btn" id="btn-dm-back" type="button" title="Volver a Chats" aria-label="Volver a Chats">←</button>
               <div style="flex:1;min-width:0">
                 <div class="rn" id="dm-title">Chat 1 a 1</div>
-                <div class="rs">Este chat se borra a las 48 horas</div>
+                <div class="rs">se borra en 48 h</div>
               </div>
               <span class="ttl-chip">se borra en 48 h</span>
             </div>
@@ -546,7 +594,7 @@
                 <textarea id="dm-input" rows="1" maxlength="500" placeholder="Escribe tu mensaje…"></textarea>
                 <button class="send-btn" id="btn-dm-send" type="button" title="Enviar" aria-label="Enviar">➤</button>
               </div>
-              <div class="photo-note">📷 <strong>Fotos sin revisión automática por ahora:</strong> se comparten al momento y se borran en 48 h, igual que este chat. Reportar sigue activo desde las salas. Video, audio y archivos siguen bloqueados.</div>
+              <div class="photo-note">📷 Sin revisión automática · se borra en 48 h</div>
               <input type="file" id="file-dm" accept="image/*" class="hidden" />
             </div>
           </div>
@@ -555,8 +603,9 @@
 
       <nav id="main-nav" aria-label="Menú principal">
         <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
-        <button class="main-nav-btn" type="button" data-nav="chats"><span class="ic">💬</span><span>Chats</span><span class="nav-badge hidden" id="nav-chats-badge">0</span></button>
+        <button class="main-nav-btn" type="button" data-nav="feed"><span class="ic">🎬</span><span>Feed</span></button>
         <button class="main-nav-create" type="button" data-nav="crear" aria-label="Crear sala nueva"><span class="plus">＋</span><span>Crear sala</span></button>
+        <button class="main-nav-btn" type="button" data-nav="chats"><span class="ic">💬</span><span>Chats</span><span class="nav-badge hidden" id="nav-chats-badge">0</span></button>
         <button class="main-nav-btn" type="button" data-nav="amigos"><span class="ic">👥</span><span>Amigos</span></button>
         <button class="main-nav-btn" type="button" data-nav="perfil"><span class="ic">👤</span><span>Perfil</span></button>
       </nav>
@@ -570,6 +619,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
     <script>
+    /* ============ Configuración de anuncios (AdSense) ============ */
+    window.PLZ_ADSENSE_CLIENT = "ca-pub-8887980314186674";
+    window.PLZ_AD_SLOT = "";
     /* ============ PlazaChat — cliente real con Firebase ============ */
     var firebaseConfig = {
       apiKey: "AIzaSyD85AsZAsoWfQTIlABJuhQ4jZRoKQMBYHY",
@@ -671,6 +723,8 @@
     }
     function isValidImg(s){ return typeof s === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=\s]+$/.test(s) && s.length < 1200000; }
     function isValidPhoto(s){ return isValidImg(s); }
+    /* Imágenes del feed: data-URL antiguas o URL de Storage (https). */
+    function isPostImg(s){ return isValidImg(s) || (typeof s === "string" && /^https:\/\/[^\s"']+$/.test(s)); }
     function avatarInner(name, uid, photo){
       if(isValidPhoto(photo)) return '<img src="'+esc(photo)+'" alt="" />';
       return esc(initials(name||"?"));
@@ -738,29 +792,102 @@
     }
 
     /* ================= ENTRADA / AUTH ================= */
+    /* ----- Entrada: cuenta (registro / sesión), Google e invitado ----- */
+    function showAuthTab(which){
+      var reg = which === "register", log = which === "login", gst = which === "guest";
+      $("register-form").classList.toggle("hidden", !reg);
+      $("login-form").classList.toggle("hidden", !log);
+      $("guest-form").classList.toggle("hidden", !gst);
+      $("tab-register").classList.toggle("active", reg);
+      $("tab-login").classList.toggle("active", log);
+      var ee = $("entry-error"); if(ee) ee.classList.add("hidden");
+    }
+    window.showAuthTab = showAuthTab;
+    $("tab-register").addEventListener("click", function(){ showAuthTab("register"); });
+    $("tab-login").addEventListener("click", function(){ showAuthTab("login"); });
+    $("link-guest").addEventListener("click", function(){ showAuthTab("guest"); });
+    function authErrMsg(err, modo){
+      var c = err && err.code ? err.code : "";
+      if(c === "auth/email-already-in-use") return "Ese correo ya tiene cuenta. Inicia sesión.";
+      if(c === "auth/invalid-email") return "Correo no válido.";
+      if(c === "auth/weak-password") return "Contraseña muy corta (mín. 6).";
+      if(c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Correo o contraseña incorrectos.";
+      if(c === "auth/user-disabled") return "Esa cuenta está desactivada.";
+      if(c === "auth/too-many-requests") return "Demasiados intentos. Espera un poco.";
+      if(c === "auth/network-request-failed") return "Sin conexión. Revisa tu internet.";
+      if(c === "auth/operation-not-allowed") return "El registro por correo aún no está activo. Entra con Google o como invitado.";
+      return modo === "login" ? "No se pudo iniciar sesión." : "No se pudo crear la cuenta.";
+    }
+    function validEmail(em){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em); }
+
+    /* Registro con correo */
+    var regBtn = $("btn-register");
+    function validateRegister(){
+      regBtn.disabled = !($("r-adult").checked && $("r-name").value.trim().length >= 2 && validEmail($("r-email").value.trim()) && $("r-pass").value.length >= 6);
+    }
+    ["r-name","r-email","r-pass"].forEach(function(id){ $(id).addEventListener("input", validateRegister); });
+    $("r-adult").addEventListener("change", validateRegister);
+    $("register-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      if(!FB_OK){ entryError("No se pudo cargar el servidor. Revisa tu conexión y recarga."); return; }
+      var name = $("r-name").value.trim(), email = $("r-email").value.trim(), pass = $("r-pass").value;
+      if(name.length < 2){ entryError("Escribe un nombre de al menos 2 letras."); return; }
+      if(!validEmail(email)){ entryError("Correo no válido."); return; }
+      if(pass.length < 6){ entryError("Contraseña muy corta (mín. 6)."); return; }
+      if(!$("r-adult").checked){ entryError("Confirma que tienes 18 años o más."); return; }
+      regBtn.disabled = true; regBtn.textContent = "Creando cuenta…";
+      window.__pendingName = name;
+      auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+        return saveProfile(cred.user, name, $("r-country").value.trim(), $("r-city").value.trim(), false);
+      }).then(function(){
+        toast("¡Cuenta creada! Bienvenido, " + name + " ✅", "ok");
+      }).catch(function(err){
+        console.warn(err);
+        entryError(authErrMsg(err, "register"));
+        regBtn.disabled = false; regBtn.textContent = "Crear cuenta →";
+      });
+    });
+
+    /* Iniciar sesión con correo */
+    $("login-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      if(!FB_OK){ entryError("No se pudo cargar el servidor. Revisa tu conexión y recarga."); return; }
+      var email = $("l-email").value.trim(), pass = $("l-pass").value;
+      if(!validEmail(email)){ entryError("Correo no válido."); return; }
+      if(!pass){ entryError("Escribe tu contraseña."); return; }
+      var btn = $("btn-login"); btn.disabled = true; btn.textContent = "Entrando…";
+      auth.signInWithEmailAndPassword(email, pass).then(function(){
+        toast("¡Hola de nuevo! 👋", "ok");
+      }).catch(function(err){
+        console.warn(err);
+        entryError(authErrMsg(err, "login"));
+        btn.disabled = false; btn.textContent = "Entrar →";
+      });
+    });
+
+    /* Invitado (solo salas y chats) */
     var adultBox = $("f-adult"), nameInput = $("f-name"), enterBtn = $("btn-enter");
     function validateEntry(){ enterBtn.disabled = !(adultBox.checked && nameInput.value.trim().length >= 2); }
     adultBox.addEventListener("change", validateEntry);
     nameInput.addEventListener("input", validateEntry);
 
-    $("entry-form").addEventListener("submit", function(e){
+    $("guest-form").addEventListener("submit", function(e){
       e.preventDefault();
       if(!FB_OK){ entryError("No se pudo cargar el servidor de chat. Revisa tu conexión y recarga la página."); return; }
       var name = nameInput.value.trim();
       if(name.length < 2){ entryError("Escribe un nombre de al menos 2 letras."); return; }
       if(!adultBox.checked){ entryError("Confirma que tienes 18 años o más para entrar."); return; }
       enterBtn.disabled = true; enterBtn.textContent = "Entrando…";
-      var country = $("f-country").value.trim(), city = $("f-city").value.trim();
-      var p = S.user ? Promise.resolve(S.user) : auth.signInAnonymously();
+      var p = (S.user && S.user.isAnonymous) ? Promise.resolve(S.user) : auth.signInAnonymously();
       p.then(function(cred){
         var user = cred.user || cred;
-        return saveProfile(user, name, country, city, true);
+        return saveProfile(user, name, "", "", true);
       }).then(function(){
-        toast("¡Bienvenido a la plaza, " + name + "!", "ok");
+        toast("Entraste como invitado 👋", "ok");
       }).catch(function(err){
         console.warn(err);
-        entryError("No pudimos conectarte con el servidor de chat. Revisa tu internet e inténtalo de nuevo.");
-        enterBtn.disabled = false; enterBtn.textContent = "Entrar a la plaza →";
+        entryError("No pudimos conectarte. Revisa tu internet e inténtalo de nuevo.");
+        enterBtn.disabled = false; enterBtn.textContent = "Entrar como invitado →";
       });
     });
     function entryError(msg){ var b=$("entry-error"); b.textContent=msg; b.classList.remove("hidden"); }
@@ -809,9 +936,21 @@
           S.faltas = S.profile.faltas || 0;
           loadBlocks();
           enterApp();
+        } else if(!user.isAnonymous){
+          var nm2 = window.__pendingName || user.displayName || (user.email ? user.email.split("@")[0] : "Usuario");
+          window.__pendingName = null;
+          saveProfile(user, nm2, "", "", false).then(function(){
+            return db.collection("profiles").doc(user.uid).get();
+          }).then(function(snap2){
+            if(!snap2.exists){ showEntry(); return; }
+            S.profile = Object.assign({uid:user.uid}, snap2.data());
+            S.faltas = S.profile.faltas || 0;
+            loadBlocks();
+            enterApp();
+          }).catch(function(){ showEntry(); });
         } else {
           showEntry();
-          if(!user.isAnonymous && user.displayName) nameInput.value = user.displayName;
+          showAuthTab("guest");
           validateEntry();
         }
       }).catch(function(e){ fsErr(e, "perfil"); showEntry(); });
@@ -821,6 +960,62 @@
       db.collection("blocks").doc(S.profile.uid).collection("users").get().then(function(q){
         S.blocks = new Set(); q.forEach(function(d){ S.blocks.add(d.id); });
       }).catch(function(){});
+    }
+
+    /* ---------- Invitado: publicar pide cuenta ---------- */
+    function isGuestUser(){ return !!(S.profile && S.profile.isGuest); }
+    function requireAccount(accion){
+      openModal('<h2>Crea tu cuenta para publicar</h2><p class="sub">Como invitado solo puedes estar en salas y chats.</p>' +
+        '<div class="actions"><button class="btn btn-green" id="ra-create" type="button">Crear cuenta</button><button class="btn" id="ra-google" type="button">Continuar con Google</button><button class="btn btn-ghost" onclick="closeModal()" type="button">Seguir como invitado</button></div>');
+      $("ra-create").addEventListener("click", function(){ openLinkAccountModal(); });
+      $("ra-google").addEventListener("click", function(){
+        if(!S.user || !S.user.isAnonymous){ closeModal(); auth.signOut().then(function(){ location.reload(); }); return; }
+        S.user.linkWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){
+          return db.collection("profiles").doc(S.profile.uid).set({isGuest:false, updatedAt:TS()}, {merge:true});
+        }).then(function(){
+          S.profile.isGuest = false; updateMeChip(); closeModal();
+          toast("¡Cuenta creada con Google! Ya puedes publicar ✅", "ok");
+        }).catch(function(err){
+          console.warn(err);
+          toast(err && err.code === "auth/credential-already-in-use" ? "Esa cuenta de Google ya tiene otro perfil." : "No se pudo conectar con Google.", "err");
+        });
+      });
+    }
+    function openLinkAccountModal(){
+      openModal('<h2>Crear cuenta</h2><p class="sub">Conservas tu nombre, amigos y salas.</p>' +
+        '<div class="field"><label for="ra-name">Nombre</label><input id="ra-name" type="text" maxlength="24" value="' + esc(S.profile ? S.profile.name : "") + '" /></div>' +
+        '<div class="field"><label for="ra-email">Correo</label><input id="ra-email" type="email" maxlength="60" autocomplete="email" /></div>' +
+        '<div class="field"><label for="ra-pass">Contraseña</label><input id="ra-pass" type="password" maxlength="60" autocomplete="new-password" /></div>' +
+        '<div class="actions"><button class="btn btn-green" id="ra-save" type="button">Crear mi cuenta</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      $("ra-save").addEventListener("click", function(){
+        var nm = $("ra-name").value.trim(), em = $("ra-email").value.trim(), pw = $("ra-pass").value;
+        if(nm.length < 2){ toast("Nombre muy corto.", "err"); return; }
+        if(!validEmail(em)){ toast("Correo no válido.", "err"); return; }
+        if(pw.length < 6){ toast("Contraseña muy corta (mín. 6).", "err"); return; }
+        var btn = this; btn.disabled = true; btn.textContent = "Creando…";
+        function fallbackCreate(){
+          auth.signOut().then(function(){
+            closeModal(); showEntry(); showAuthTab("register");
+            var re = $("r-email"); if(re) re.value = em;
+            var rn = $("r-name"); if(rn) rn.value = nm;
+            toast("Completa tu registro.", "ok");
+          });
+        }
+        if(S.user && S.user.isAnonymous && firebase.auth.EmailAuthProvider){
+          var cred = firebase.auth.EmailAuthProvider.credential(em, pw);
+          S.user.linkWithCredential(cred).then(function(){
+            return saveProfile(S.user, nm, "", "", false);
+          }).then(function(){
+            if(S.profile){ S.profile.isGuest = false; S.profile.name = nm; }
+            updateMeChip(); closeModal();
+            toast("¡Cuenta creada! Ya puedes publicar ✅", "ok");
+          }).catch(function(err){
+            console.warn(err);
+            if(err && err.code === "auth/email-already-in-use"){ toast("Ese correo ya tiene cuenta. Inicia sesión con él.", "err"); btn.disabled = false; btn.textContent = "Crear mi cuenta"; }
+            else fallbackCreate();
+          });
+        } else fallbackCreate();
+      });
     }
 
     function updateMeChip(){
@@ -898,7 +1093,7 @@
       var box=$("friends-box"); if(!S.profile) return;
       var arr=Array.from(S.friends.values());
       arr.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
-      var emptyHtml='<div class="empty-note">Todavía no tienes amigos guardados. En una sala toca el nombre de alguien → <strong>Ver perfil</strong> → <strong>Agregar a amigos</strong>. Tus amigos no se borran con el temporizador: quedan en tu cuenta.</div>';
+      var emptyHtml='<div class="empty-note">Sin amigos todavía.</div>';
       if(box){
         if(!arr.length){ box.innerHTML=emptyHtml; }
         else{
@@ -1100,10 +1295,10 @@
         if(wrapTop) wrapTop.classList.add("hidden");
         var total = all.length;
         if(status) status.innerHTML = total ?
-          '<strong>' + total + (total===1 ? ' sala encontrada' : ' salas encontradas') + '</strong> para “' + esc(qRaw) + '”. Toca una para entrar.' :
+          '<strong>' + total + (total===1 ? ' sala encontrada' : ' salas encontradas') + '</strong> para “' + esc(qRaw) + '”' :
           'Sin resultados para “' + esc(qRaw) + '”.';
         if(emptyBox) emptyBox.innerHTML = total ? "" :
-          '<div class="empty-note" style="margin-top:10px">Sin resultados para “' + esc(qRaw) + '”. La búsqueda ignora mayúsculas y acentos y busca por raíz: «game» encuentra Gaming y «music» encuentra Música. Prueba con la raíz de la palabra, un tema, un país o una ciudad.</div>';
+          '<div class="empty-note" style="margin-top:10px">Sin resultados para “' + esc(qRaw) + '”.</div>';
         if(wrapOff) wrapOff.classList.toggle("hidden", !officials.length);
         if(wrapCom) wrapCom.classList.toggle("hidden", !community.length);
         if(officials.length) $("official-rooms").innerHTML = officials.map(roomCard).join("");
@@ -1115,16 +1310,16 @@
         if(emptyBox) emptyBox.innerHTML = "";
         var totalAll = Array.from(S.rooms.values()).filter(function(r){ return !r.closed; }).length;
         if(status) status.innerHTML = totalAll ?
-          '<strong>' + totalAll + (totalAll===1 ? ' sala abierta' : ' salas abiertas') + '</strong> · escribe y la lista se filtra <strong>al momento</strong>, sin recargar.' :
-          'Escribe y la lista se filtra <strong>al momento</strong>, sin recargar.';
+          '<strong>' + totalAll + (totalAll===1 ? ' sala abierta' : ' salas abiertas') + '</strong>' :
+          '';
         var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && (displayPresenceCount(r) > 0); })
           .sort(function(a,b){ return displayPresenceCount(b) - displayPresenceCount(a); }).slice(0,5);
         $("top-rooms").innerHTML = used.length ? used.map(roomCard).join("") :
-          '<div class="empty-note">Todavía no hay movimiento en vivo. Entra a una sala y sé el primero: en cuanto alguien platique, aquí se destacan las más usadas.</div>';
+          '<div class="empty-note">Sin movimiento por ahora.</div>';
         $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
-          '<div class="empty-note">Cargando las salas oficiales… si tarda, revisa tu conexión.</div>';
+          '<div class="empty-note">Cargando…</div>';
         $("community-rooms").innerHTML = community.length ? community.map(roomCard).join("") :
-          '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</div>';
+          '<div class="empty-note">Sin comunidades todavía.</div>';
       }
       renderRequests();
     }
@@ -1152,11 +1347,11 @@
     $("btn-plans").addEventListener("click", openPlans);
     function openPlans(){
       openModal(
-        '<h2>Planes de PlazaChat</h2><p class="sub">Sin cobros todavía: estamos validando la beta. Marca «Me interesa» y te avisamos cuando se active; eso nos dice qué construir primero.</p>' +
-        '<div class="plan-card"><h3>Premium</h3><div class="p">MXN 59 / mes</div><p>Insignia Premium, perfil destacado en la lista de presentes, más salas propias y más stickers.</p><button class="btn btn-small" data-interest="Premium MXN 59/mes" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>Comunidad destacada</h3><div class="p">MXN 299–999 / mes</div><p>Tu sala aparece arriba en su tema, insignia de creador verificado y herramientas extra de moderación para tu comunidad.</p><button class="btn btn-small" data-interest="Comunidad destacada" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>Packs de stickers</h3><div class="p">Pago único</div><p>Packs temáticos de stickers para tus salas y tus chats 1 a 1.</p><button class="btn btn-small" data-interest="Packs de stickers" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>🔴 LIVE — próximamente</h3><div class="p">Fase siguiente</div><p>Transmitir en vivo necesita un servicio de video en directo aparte de la base de datos: no se puede encender solo con un botón. PlazaChat lo sumará cuando el video corto ya esté rodando. Las donaciones a creadores (70% para el creador, 30% para la plataforma) también están en preparación: en los perfiles ya puedes tocar «💝 Apoyar» y registrar tu interés.</p></div>' +
+        '<h2>Planes</h2><p class="sub">Sin cobros todavía.</p>' +
+        '<div class="plan-card"><h3>Premium</h3><div class="p">MXN 59 / mes</div><p>• Insignia Premium<br/>• Perfil destacado<br/>• Más salas<br/>• Más stickers</p><button class="btn btn-small" data-interest="Premium MXN 59/mes" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>Comunidad destacada</h3><div class="p">MXN 299–999 / mes</div><p>• Sala arriba en su tema<br/>• Insignia de creador<br/>• Moderación extra</p><button class="btn btn-small" data-interest="Comunidad destacada" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>Packs de stickers</h3><div class="p">Pago único</div><p>Packs temáticos para salas y chats.</p><button class="btn btn-small" data-interest="Packs de stickers" type="button">Me interesa</button></div>' +
+        '<div class="plan-card"><h3>LIVE · Próximamente</h3></div>' +
         '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>'
       );
     }
@@ -1234,6 +1429,7 @@
       if(t){ t.unread = 0; t.lastRead = Date.now(); }
       if(k==="lobby" || k.indexOf("room:")===0) S.mainNav="salas";
       else if(k.indexOf("dm:")===0 || k==="chats") S.mainNav="chats";
+      else if(k==="feed") S.mainNav="feed";
       else if(k==="friends") S.mainNav="amigos";
       else if(k==="profile") S.mainNav="perfil";
       $("view-lobby").classList.toggle("hidden", k !== "lobby");
@@ -1241,12 +1437,14 @@
       $("view-dm").classList.toggle("hidden", !(k.indexOf("dm:")===0));
       var vc=$("view-chats"); if(vc) vc.classList.toggle("hidden", k!=="chats");
       var vf=$("view-friends"); if(vf) vf.classList.toggle("hidden", k!=="friends");
+      var vd=$("view-feed"); if(vd) vd.classList.toggle("hidden", k!=="feed");
       var vp=$("view-profile"); if(vp) vp.classList.toggle("hidden", k!=="profile");
       var views=$("views"); if(views) views.scrollTop=0;
       updateMainNavUI();
       renderTabs();
       if(k==="chats") renderChatsView();
-      if(k==="friends"){ renderFriends(); if(typeof startFeed==="function") startFeed(); }
+      if(k==="friends") renderFriends();
+      if(k==="feed" && typeof startFeed==="function") startFeed();
     }
     function showLobby(){
       if(S.currentRoomId) leaveRoom();
@@ -1262,6 +1460,11 @@
       if(S.currentRoomId) leaveRoom();
       if(S.currentDmId) leaveDm();
       setActiveTab("friends");
+    }
+    function showFeedView(){
+      if(S.currentRoomId) leaveRoom();
+      if(S.currentDmId) leaveDm();
+      setActiveTab("feed");
     }
     /* ---------- Vista Chats ---------- */
     function renderChatsView(){
@@ -1285,7 +1488,7 @@
         }
         reqBox.innerHTML=rh;
       }
-      if(!accepted.length){ list.innerHTML='<div class="empty-note">Sin conversaciones todavía. Desde una sala o desde Amigos, toca a una persona y elige «Pedir chat 1 a 1».</div>'; }
+      if(!accepted.length){ list.innerHTML='<div class="empty-note">Sin conversaciones todavía.</div>'; }
       else{
         list.innerHTML=accepted.map(function(c){
           var otherUid=c.members.filter(function(u){ return u!==S.profile.uid; })[0];
@@ -1326,7 +1529,7 @@
         html+='<div class="ig-head"><span class="ig-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'"><span class="inner">'+avatarInner(name,uid,photo)+'</span></span><div class="ig-stats"><div><b>'+myRooms.length+'</b><span>salas creadas</span></div><div><b>'+friendsCount+'</b><span>amigos</span></div><div><b>'+(online?"●":"○")+'</b><span>'+(online?"en línea":"fuera")+'</span></div></div></div>';
         html+='<div class="ig-name">'+esc(name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>';
         html+='<div class="ig-meta" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(online?"":" off")+'"></span><span class="online-txt'+(online?" on":"")+'">'+(online?"En línea":("Últ. vez "+(last||"hace rato")))+'</span>'+(loc?' · '+esc(loc):"")+'</div>';
-        html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía. Toca «Editar perfil» y escribe la tuya.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
+        html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
         if(isOwn){
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
         }else{
@@ -1335,17 +1538,17 @@
           '<div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
         }
         html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
-        if(isOwn) html+='<div class="sec-title">Guardados 🔖 · solo los ves tú</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
+        if(isOwn) html+='<div class="sec-title">Guardados 🔖</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
-        html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Todavía no creas ninguna sala. Usa el botón central ＋ Crear sala del menú de abajo.":"Esta persona todavía no crea salas.")+'</div>';
+        html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Sin salas todavía.":"Sin salas todavía.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
         if(isOwn){
           var arr=Array.from(S.friends.values());
           html+= arr.length? arr.map(function(f){ var st=S.friendStatus.get(f.uid); var ph=(st&&st.photo)||f.photo||null; var on=st?st.online:false; return '<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,ph)+'<span style="flex:1;min-width:0"><strong>'+esc(f.name)+'</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span><br/><span class="online-txt'+(on?" on":"")+'">'+(on?"● En línea":"○ Últ. vez")+'</span></span><span style="color:var(--muted)">›</span></button>'; }).join("") : '<div class="empty-note">Sin amigos guardados todavía.</div>';
         }else if(friendsKnown){
-          html+= friendsList.length? friendsList.map(function(f){ return '<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,f.photo||null)+'<span style="flex:1;min-width:0"><strong>'+esc(f.name||"Usuario")+'</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span style="color:var(--muted)">›</span></button>'; }).join("") : '<div class="empty-note">Su lista de amigos está vacía por ahora.</div>';
+          html+= friendsList.length? friendsList.map(function(f){ return '<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,f.photo||null)+'<span style="flex:1;min-width:0"><strong>'+esc(f.name||"Usuario")+'</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span style="color:var(--muted)">›</span></button>'; }).join("") : '<div class="empty-note">Sin amigos todavía.</div>';
         }else{
-          html+='<div class="empty-note">Su lista de amigos no se pudo cargar aquí.</div>';
+          html+='<div class="empty-note">No se pudo cargar.</div>';
         }
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
@@ -1368,9 +1571,9 @@
       function renderProfileEdit(prof){
         var eb=$("prof-edit-box"); if(!eb) return;
         var curPhoto=prof.photo||S.profile.photo||null;
-        eb.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px"><div class="field"><label>Foto de perfil</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="pe-photo-btn" type="button">📷 Cambiar foto</button>'+(curPhoto?'<button class="btn btn-small" id="pe-photo-del" type="button">Quitar foto</button>':"")+'</div><input type="file" id="file-profile-view" accept="image/*" class="hidden" /></div><div class="field"><label for="pe-name">Nombre</label><input id="pe-name" type="text" maxlength="24" value="'+esc(prof.name||"")+'" /></div><div class="field"><label for="pe-bio">Frase / estado</label><input id="pe-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="'+esc(prof.bio||"")+'" /><div class="hint">Corta, tipo Instagram: se ve justo debajo de tu nombre.</div></div><div class="row2"><div class="field"><label for="pe-country">País</label><input id="pe-country" type="text" maxlength="30" value="'+esc(prof.country||"")+'" /></div><div class="field"><label for="pe-city">Ciudad</label><input id="pe-city" type="text" maxlength="30" value="'+esc(prof.city||"")+'" /></div></div><button class="btn btn-green" id="pe-save" type="button">Guardar perfil</button></div>';
+        eb.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px"><div class="field"><label>Foto de perfil</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="pe-photo-btn" type="button">📷 Cambiar foto</button>'+(curPhoto?'<button class="btn btn-small" id="pe-photo-del" type="button">Quitar foto</button>':"")+'</div><input type="file" id="file-profile-view" accept="image/*" class="hidden" /></div><div class="field"><label for="pe-name">Nombre</label><input id="pe-name" type="text" maxlength="24" value="'+esc(prof.name||"")+'" /></div><div class="field"><label for="pe-bio">Frase / estado</label><input id="pe-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="'+esc(prof.bio||"")+'" /></div><div class="row2"><div class="field"><label for="pe-country">País</label><input id="pe-country" type="text" maxlength="30" value="'+esc(prof.country||"")+'" /></div><div class="field"><label for="pe-city">Ciudad</label><input id="pe-city" type="text" maxlength="30" value="'+esc(prof.city||"")+'" /></div></div><button class="btn btn-green" id="pe-save" type="button">Guardar perfil</button></div>';
         var pb=$("pe-photo-btn"); if(pb) pb.addEventListener("click", function(){ var f=$("file-profile-view"); if(f) f.click(); });
-        var fv=$("file-profile-view"); if(fv) fv.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file) compressProfilePhoto(file, function(dataUrl){ db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl,updatedAt:TS()},{merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto guardada 📷","ok"); renderProfileView(); }).catch(function(){ toast("No se pudo guardar la foto.","err"); }); }); });
+        var fv=$("file-profile-view"); if(fv) fv.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file && isGuestUser()){ requireAccount("tener foto de perfil"); return; } if(file) compressProfilePhoto(file, function(dataUrl){ db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl,updatedAt:TS()},{merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto guardada 📷","ok"); renderProfileView(); }).catch(function(){ toast("No se pudo guardar la foto.","err"); }); }); });
         var pd=$("pe-photo-del"); if(pd) pd.addEventListener("click", function(){ db.collection("profiles").doc(S.profile.uid).set({photo:null,updatedAt:TS()},{merge:true}).then(function(){ S.profile.photo=null; updateMeChip(); renderProfileView(); }).catch(function(){}); });
         $("pe-save").addEventListener("click", function(){
           var nm=$("pe-name").value.trim(); if(nm.length<2){ toast("Nombre muy corto.","err"); return; }
@@ -1380,13 +1583,28 @@
       }
       window.__renderProfileEdit=renderProfileEdit;
       if(isOwn){ paint(S.profile, [], true); return; }
-      var profData=null, fl=[], flKnown=false, done=0;
-      function finish(){ done++; if(done>=2) paint(profData, fl, flKnown); }
-      db.collection("profiles").doc(uid).get().then(function(snap){ if(snap.exists) profData=Object.assign({uid:uid},snap.data()); }).catch(function(){}).then(finish);
-      db.collection("friends").doc(uid).collection("list").get().then(function(q){ flKnown=true; q.forEach(function(d){ fl.push(Object.assign({uid:d.id},d.data())); }); }).catch(function(){ flKnown=false; }).then(finish);
+      /* Pintar YA con lo que se sabe (fallback + caché de amigos/presencia),
+         igual que desde el buscador: nunca quedarse en "Cargando perfil…".
+         Después se refresca con los datos de Firestore. */
+      var cachedProf = null;
+      var fst = S.friendStatus.get(uid), fdoc = S.friends.get(uid);
+      if(fst || fdoc || fb.name){
+        cachedProf = { uid:uid,
+          name:(fst&&fst.name)||(fdoc&&fdoc.name)||fb.name||"Usuario",
+          num:(fst&&fst.num)||(fdoc&&fdoc.num)||fb.num||"",
+          photo:(fst&&fst.photo)||(fdoc&&fdoc.photo)||fb.photo||null,
+          online: fst ? !!fst.online : false, lastSeen: fst ? fst.lastSeen : null, isGuest:false };
+      }
+      var painted = false;
+      function paintOnce(prof, list, known){ if(painted) return; painted = true; paint(prof, list, known); }
+      paintOnce(cachedProf, [], false);
+      var profData = cachedProf, fl2 = [], flKnown = false, done = 0;
+      function finish(){ done++; if(done>=2){ painted = false; paintOnce(profData, fl2, flKnown); } }
+      try{ db.collection("profiles").doc(uid).get().then(function(snap){ if(snap.exists) profData=Object.assign({uid:uid},snap.data()); }).catch(function(){}).then(finish); }catch(e){ finish(); }
+      try{ db.collection("friends").doc(uid).collection("list").get().then(function(q){ flKnown=true; q.forEach(function(d){ fl2.push(Object.assign({uid:d.id},d.data())); }); }).catch(function(){ flKnown=false; }).then(finish); }catch(e){ finish(); }
     }
     function reportProfile(uid,name,num){
-      openModal('<h2>Reportar perfil</h2><p class="sub">El reporte lo revisa administración de PlazaChat y puede terminar en strike o ban de plataforma.</p><div class="field"><label for="rp-reason">Motivo</label><select id="rp-reason"><option>Acoso o insultos</option><option>Spam o estafas</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div><div class="actions"><button class="btn btn-pink" id="rp-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      openModal('<h2>Reportar perfil</h2><p class="sub">Lo revisa administración.</p><div class="field"><label for="rp-reason">Motivo</label><select id="rp-reason"><option>Acoso o insultos</option><option>Spam o estafas</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div><div class="actions"><button class="btn btn-pink" id="rp-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
       $("rp-send").addEventListener("click", function(){
         db.collection("reports").add({type:"profile",reason:$("rp-reason").value,authorUid:uid,authorName:name,authorNum:num||"",reporterUid:S.profile.uid,reporterName:S.profile.name,reporterNum:S.profile.num,createdAt:TS()}).then(function(){ closeModal(); toast("Reporte enviado.","ok"); }).catch(function(){ closeModal(); toast("No se pudo enviar el reporte.","err"); });
       });
@@ -1395,7 +1613,7 @@
        Publicaciones permanentes en la colección posts (+ posts/{id}/comments).
        Orden algorítmico en cliente: (likes×2 + comentarios×3) con decaimiento
        por antigüedad, impulso a lo nuevo (<6 h) y a autores con ≤3 posts. */
-    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[], tagFilter:null, pendingVideo:null };
+    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[], tagFilter:null, pendingVideo:null, lastDoc:null, hasMore:false, loading:false };
     function feedPostById(id){
       var p = FEED.posts.filter(function(x){ return x.id===id; })[0];
       return p || FEED.extra[id] || null;
@@ -1429,32 +1647,75 @@
         return tb - ta;
       });
     }
+    /* Feed sin tope: se trae por páginas de 40 (por fecha) con "Cargar más"
+       y el orden algorítmico se aplica sobre todo lo cargado. */
+    var FEED_PAGE = 40;
     function startFeed(){
       if(!S.profile) return;
       if(typeof startStories==="function") startStories();
       if(FEED.started){ renderFeed(); return; }
       FEED.started = true;
-      FEED.unsub = db.collection("posts").orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
-        FEED.posts = []; FEED.authorCounts = {};
-        q.forEach(function(d){
+      loadFeedPage(true);
+    }
+    function loadFeedPage(reset){
+      if(FEED.loading) return;
+      if(!reset && !FEED.hasMore) return;
+      FEED.loading = true;
+      var q = db.collection("posts").orderBy("createdAt","desc");
+      if(!reset && FEED.lastDoc) q = q.startAfter(FEED.lastDoc);
+      q.limit(FEED_PAGE).get().then(function(snap){
+        FEED.loading = false;
+        if(reset){ FEED.posts = []; FEED.authorCounts = {}; FEED.lastDoc = null; }
+        var seen = {};
+        FEED.posts.forEach(function(p){ seen[p.id] = true; });
+        snap.forEach(function(d){
+          if(seen[d.id]) return;
           var p = Object.assign({id:d.id}, d.data());
           FEED.posts.push(p);
           FEED.authorCounts[p.uid] = (FEED.authorCounts[p.uid]||0) + 1;
         });
+        if(snap.docs.length) FEED.lastDoc = snap.docs[snap.docs.length-1];
+        FEED.hasMore = snap.docs.length === FEED_PAGE;
         renderFeed();
-      }, function(e){
+        updateFeedMoreBtn();
+      }).catch(function(e){
+        FEED.loading = false;
         fsErr(e, "feed");
         var el = $("feed-list");
-        if(el && !FEED.posts.length) el.innerHTML = '<div class="empty-note">El feed no se pudo cargar. Revisa tu conexión y vuelve a entrar a Amigos.</div>';
+        if(el && !FEED.posts.length) el.innerHTML = '<div class="empty-note">No se pudo cargar el feed.</div>';
+        updateFeedMoreBtn();
       });
     }
-    /* Anuncio propio (house ad): UN solo componente, fácil de sustituir por
-       una red de anuncios web después. Se inserta 1 cada 5 publicaciones. */
-    function renderAdCard(n){
+    function updateFeedMoreBtn(){
+      var b = $("btn-feed-more"); if(!b) return;
+      b.classList.toggle("hidden", !FEED.hasMore);
+      b.textContent = FEED.loading ? "Cargando…" : "Cargar más";
+    }
+    /* Anuncios reales: AdSense in-feed (window.PLZ_ADSENSE_CLIENT).
+       Sin slot configurado, la tarjeta propia queda de respaldo visible. */
+    function houseAdHtml(n){
       if(n % 2 === 0){
         return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>⭐ PlazaChat Premium</h3><p>Insignia Premium, perfil destacado y más salas para ti. Muy pronto por <strong style="color:var(--text)">MXN 59/mes</strong> — sin cobros todavía.</p><button class="btn btn-small btn-green" type="button" data-ad-plans>Me interesa Premium</button></div>';
       }
-      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>💎 Tu sala, hasta arriba</h3><p>Con Comunidad destacada tu sala aparece primero en su tema, con insignia de creador. Planes de <strong style="color:var(--text)">MXN 299–999/mes</strong>, muy pronto.</p><button class="btn btn-small btn-green" type="button" data-ad-plans>Quiero destacar mi sala</button></div>';
+      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>💎 Tu sala, hasta arriba</h3><p>Comunidad destacada · <strong style="color:var(--text)">MXN 299–999/mes</strong></p><button class="btn btn-small btn-green" type="button" data-ad-plans>Quiero destacar mi sala</button></div>';
+    }
+    function renderAdCard(n){
+      var client = window.PLZ_ADSENSE_CLIENT || "";
+      if(!client) return houseAdHtml(n);
+      var slot = window.PLZ_AD_SLOT || "";
+      var ins = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(client) + '" data-ad-format="fluid"' + (slot ? ' data-ad-slot="' + esc(slot) + '"' : '') + '></ins>';
+      if(!slot) return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span>' + ins + '</div>' + houseAdHtml(n);
+      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span>' + ins + '</div>';
+    }
+    function pushAdsense(){
+      if(!window.PLZ_ADSENSE_CLIENT) return;
+      try{
+        document.querySelectorAll("ins.adsbygoogle").forEach(function(el){
+          if(el.getAttribute("data-plz-pushed")) return;
+          el.setAttribute("data-plz-pushed", "1");
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        });
+      }catch(e){}
     }
     function feedCarouselScroll(el){
       var idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
@@ -1462,7 +1723,7 @@
       card.querySelectorAll(".post-dots span").forEach(function(d,i){ d.classList.toggle("on", i===idx); });
     }
     function postCardHtml(p){
-      var imgs = (p.imgs||[]).filter(isValidImg);
+      var imgs = (p.imgs||[]).filter(isPostImg);
       var isVideo = p.type === "video" && !!p.videoUrl;
       if(!imgs.length && !isVideo) return "";
       var mine = S.profile && p.uid === S.profile.uid;
@@ -1474,7 +1735,7 @@
         '<span class="who"><span class="nm">'+esc(p.name||"Usuario")+'</span><span class="sub" style="display:block">#'+esc(p.num||"") + onHtml + '</span></span></button>' +
         '<div style="display:flex;align-items:center;padding-right:10px"><button class="post-menu-btn" type="button" data-post-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">⋯</button></div></div>';
       if(isVideo){
-        html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isValidImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video><span class="vid-badge">🎬 VIDEO</span><button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
+        html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isPostImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video><span class="vid-badge">🎬 VIDEO</span><button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
       } else {
         html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
         if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
@@ -1504,8 +1765,8 @@
       if(FEED.tagFilter) posts = posts.filter(function(p){ return (p.tags||[]).indexOf(FEED.tagFilter) >= 0; });
       if(!posts.length){
         box.innerHTML = FEED.tagFilter
-          ? '<div class="empty-note">Nadie ha publicado con <strong>#'+esc(FEED.tagFilter)+'</strong> todavía en el feed reciente. Quita el filtro para ver todo, o sé la primera persona en usar esa etiqueta.</div>'
-          : '<div class="empty-note">Todavía no hay publicaciones en la plaza. Sé la primera persona: toca <strong>📷 Publicar fotos</strong> o <strong>🎬 Video</strong>, y escribe algo. Todo es público y se queda guardado.</div>';
+          ? '<div class="empty-note">Sin publicaciones con <strong>#'+esc(FEED.tagFilter)+'</strong> todavía.</div>'
+          : '<div class="empty-note">Sin publicaciones todavía.</div>';
         return;
       }
       var html = "", adN = 0;
@@ -1520,11 +1781,17 @@
         var inp = box.querySelector('[data-comment-input="'+draftId+'"]');
         if(inp){ inp.value = draft; inp.focus(); }
       }
+      pushAdsense();
+      updateFeedMoreBtn();
     }
     function toggleLike(postId){
       var p = feedPostById(postId); if(!p || !S.profile) return;
       var FV = firebase.firestore.FieldValue;
       var has = (p.likes||[]).indexOf(S.profile.uid) >= 0;
+      p.likes = (p.likes||[]).slice();
+      if(has) p.likes = p.likes.filter(function(u){ return u !== S.profile.uid; });
+      else p.likes.push(S.profile.uid);
+      renderFeed();
       db.collection("posts").doc(postId).update({ likes: has ? FV.arrayRemove(S.profile.uid) : FV.arrayUnion(S.profile.uid) })
         .catch(function(){ toast("No se pudo registrar tu like.", "err"); });
       if(!has && typeof notify==="function") notify(p.uid, "like", "", postId);
@@ -1568,6 +1835,7 @@
       }).then(function(){
         db.collection("posts").doc(postId).update({ commentCount: INC(1) }).catch(function(){});
         var p = feedPostById(postId);
+        if(p){ p.commentCount = (p.commentCount||0) + 1; renderFeed(); }
         if(p && typeof notify==="function") notify(p.uid, "comment", text, postId);
       }).catch(function(){ toast("No se pudo comentar. Revisa tu conexión.", "err"); });
     }
@@ -1596,7 +1864,7 @@
       .catch(function(){ ref.delete().then(function(){ toast("Publicación borrada.", "ok"); }).catch(function(){ toast("No se pudo borrar.", "err"); }); });
     }
     function reportPost(p){
-      openModal('<h2>Reportar publicación</h2><p class="sub">El reporte guarda la evidencia (autor, descripción y primera foto) y lo revisa administración de PlazaChat.</p>' +
+      openModal('<h2>Reportar publicación</h2><p class="sub">Lo revisa administración.</p>' +
         '<div class="field"><label for="rp2-reason">Motivo</label><select id="rp2-reason"><option>Contenido inapropiado</option><option>Acoso o insultos</option><option>Spam o estafas</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div>' +
         '<div class="actions"><button class="btn btn-pink" id="rp2-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
       $("rp2-send").addEventListener("click", function(){
@@ -1610,27 +1878,27 @@
         .catch(function(){ closeModal(); toast("No se pudo enviar el reporte.", "err"); });
       });
     }
-    /* ---------- Publicar (1 a 4 fotos, máx ~640px JPEG 0.6) ---------- */
+    /* ---------- Publicar (1 a 10 fotos → Firebase Storage) ---------- */
     function compressPostPhoto(file, cb){
       if(!file || !/^image\//.test(file.type||"")){ toast("Elige una imagen válida.", "err"); cb(null); return; }
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function(){
         try{
-          var maxSide = 640;
+          var maxSide = 1600;
           var w = img.naturalWidth||img.width, h = img.naturalHeight||img.height;
           var scale = Math.min(1, maxSide/Math.max(w,h));
           var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
           var canvas = document.createElement("canvas"); canvas.width = cw; canvas.height = ch;
           var ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
-          var quality = 0.6;
+          var quality = 0.82;
           var dataUrl = canvas.toDataURL("image/jpeg", quality);
           var tries = 0;
-          while(dataUrl.length > 300000 && tries < 6){
+          while(dataUrl.length > 4500000 && tries < 6){
             tries++;
-            if(quality > 0.34){ quality = Math.max(0.32, quality - 0.1); }
-            else { cw = Math.max(280, Math.round(cw*0.85)); ch = Math.max(280, Math.round(ch*0.85)); canvas.width = cw; canvas.height = ch; ctx.drawImage(img, 0, 0, cw, ch); quality = 0.55; }
+            if(quality > 0.5){ quality = Math.max(0.5, quality - 0.12); }
+            else { cw = Math.max(320, Math.round(cw*0.85)); ch = Math.max(320, Math.round(ch*0.85)); canvas.width = cw; canvas.height = ch; ctx.drawImage(img, 0, 0, cw, ch); quality = 0.72; }
             dataUrl = canvas.toDataURL("image/jpeg", quality);
           }
           cb(dataUrl);
@@ -1646,47 +1914,61 @@
         var pv = FEED.pendingVideo;
         var vhtml = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nuevo video</strong> <span style="color:var(--muted);font-size:.85rem">(' + Math.round(pv.duration) + ' s · ' + (pv.file.size/1048576).toFixed(1) + ' MB)</span>';
         vhtml += '<video class="publish-video-preview" src="' + esc(pv.previewUrl || "") + '" controls playsinline></video>';
-        vhtml += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tu video… usa #etiquetas para que te encuentren"></textarea></div>';
+        vhtml += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
         vhtml += '<div class="up-progress hidden" id="pub-progress"><span></span></div><div id="pub-up-label" style="color:var(--muted);font-size:.85rem;margin-bottom:8px"></div>';
         vhtml += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send-video" type="button" style="flex:1">Publicar video</button><button class="btn" id="pub-cancel-video" type="button">Cancelar</button></div>';
-        vhtml += '<p style="color:var(--muted2);font-size:.8rem;line-height:1.5;margin:10px 0 0">⏱ <strong style="color:var(--muted)">Límite honesto de 60 segundos:</strong> es por costo de almacenamiento y anti-piratería (que nadie suba películas ni series). Solo clips cortos y tuyos. Tu video es público para toda la plaza y se queda guardado.</p></div>';
+        vhtml += '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">Video máx. 60 s</p></div>';
         box.innerHTML = vhtml;
         $("pub-cancel-video").addEventListener("click", function(){ FEED.pendingVideo = null; renderPublishBox(); });
         $("pub-send-video").addEventListener("click", function(){ if(typeof publishVideoPost==="function") publishVideoPost(); });
         return;
       }
-      var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 4 fotos · se deslizan como carrusel)</span>';
+      var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 10 fotos)</span>';
       html += '<div class="publish-previews">' + FEED.pendingImgs.map(function(src,i){ return '<span class="pv"><img src="'+esc(src)+'" alt="Foto '+(i+1)+'" /><button type="button" data-pv-remove="'+i+'" aria-label="Quitar foto">✕</button></span>'; }).join("") + '</div>';
-      html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tus fotos… usa #etiquetas para que te encuentren"></textarea></div>';
+      html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
       html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
-      html += '<p style="color:var(--muted2);font-size:.8rem;line-height:1.5;margin:10px 0 0">Tu publicación es pública para toda la plaza y se queda guardada. Puedes borrarla cuando quieras desde su menú ⋯.</p></div>';
+      html += '</div>';
       box.innerHTML = html;
       $("pub-cancel").addEventListener("click", function(){ FEED.pendingImgs = []; renderPublishBox(); });
       $("pub-send").addEventListener("click", publishPost);
     }
+    /* Sube una imagen (data-URL) a Storage y devuelve su URL pública. */
+    function uploadFeedImage(dataUrl){
+      return new Promise(function(resolve, reject){
+        if(!ST_OK || !storage || !S.profile){ reject(new Error("storage no disponible")); return; }
+        var ref = storage.ref("media/" + S.profile.uid + "/post-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg");
+        ref.putString(dataUrl, "data_url").then(function(){ return ref.getDownloadURL(); }).then(resolve, reject);
+      });
+    }
     function publishPost(){
       if(!FEED.pendingImgs.length || !S.profile) return;
-      var btn = $("pub-send"); if(btn){ btn.disabled = true; btn.textContent = "Publicando…"; }
+      if(isGuestUser()){ requireAccount("publicar en el feed"); return; }
+      if(!ST_OK){ toast("El almacenamiento aún no está activo. Inténtalo más tarde.", "err"); return; }
+      var btn = $("pub-send"); if(btn){ btn.disabled = true; btn.textContent = "Subiendo fotos…"; }
       var caption = ($("pub-caption") ? $("pub-caption").value.trim() : "");
-      db.collection("posts").add({
-        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
-        type:"photo", imgs:FEED.pendingImgs.slice(), caption:caption, tags:(typeof extractTags==="function" ? extractTags(caption) : []), likes:[], commentCount:0, createdAt:TS()
+      var imgs = FEED.pendingImgs.slice();
+      Promise.all(imgs.map(function(d){ return uploadFeedImage(d); })).then(function(urls){
+        return db.collection("posts").add({
+          uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
+          type:"photo", imgs:urls, caption:caption, tags:(typeof extractTags==="function" ? extractTags(caption) : []), likes:[], commentCount:0, createdAt:TS()
+        });
       }).then(function(){
         FEED.pendingImgs = [];
         renderPublishBox();
-        startFeed();
-        toast("¡Publicado! Tu foto ya está en el feed de la plaza 🎉", "ok");
+        loadFeedPage(true);
+        toast("¡Publicado! 🎉", "ok");
         var views = $("views"); if(views) views.scrollTop = 0;
-      }).catch(function(e){ fsErr(e, "publicar"); toast("No se pudo publicar. Revisa tu conexión.", "err"); if(btn){ btn.disabled = false; btn.textContent = "Publicar"; } });
+      }).catch(function(e){ console.warn(e); toast("No se pudo publicar. Revisa tu conexión.", "err"); if(btn){ btn.disabled = false; btn.textContent = "Publicar"; } });
     }
     (function(){
       var bp = $("btn-publish"), fp = $("file-post");
-      if(bp && fp) bp.addEventListener("click", function(){ fp.click(); });
+      if(bp && fp) bp.addEventListener("click", function(){ if(isGuestUser()){ requireAccount("publicar en el feed"); return; } fp.click(); });
+      var bm = $("btn-feed-more"); if(bm) bm.addEventListener("click", function(){ loadFeedPage(false); });
       if(fp) fp.addEventListener("change", function(){
         var files = Array.prototype.slice.call(this.files||[]); this.value = "";
         if(!files.length) return;
-        var room = 4 - FEED.pendingImgs.length;
-        if(room <= 0){ toast("Máximo 4 fotos por publicación. Quita una para agregar otra.", "err"); return; }
+        var room = 10 - FEED.pendingImgs.length;
+        if(room <= 0){ toast("Máximo 10 fotos por publicación. Quita una para agregar otra.", "err"); return; }
         files = files.slice(0, room);
         var i = 0;
         (function next(){
@@ -1709,11 +1991,11 @@
         arr.forEach(function(p){ FEED.extra[p.id] = p; });
         var cnt = $("prof-posts-count"); if(cnt) cnt.textContent = arr.length ? "· " + arr.length : "";
         if(!arr.length){
-          grid.innerHTML = '<div class="empty-note">' + (uid===S.profile.uid ? 'Sin publicaciones todavía. Comparte tu primera foto desde <strong>Amigos y feed → 📷 Publicar foto</strong>.' : 'Esta persona todavía no publica fotos.') + '</div>';
+          grid.innerHTML = '<div class="empty-note">' + 'Sin publicaciones todavía.' + '</div>';
           return;
         }
         grid.innerHTML = '<div class="posts-grid">' + arr.map(function(p){
-          var img = (p.imgs||[]).filter(isValidImg)[0] || (p.type==="video" && isValidImg(p.poster) ? p.poster : null);
+          var img = (p.imgs||[]).filter(isPostImg)[0] || (p.type==="video" && isPostImg(p.poster) ? p.poster : null);
           var badge = p.type==="video" ? '<span class="multi">🎬</span>' : ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : "");
           if(!img) return p.type==="video" ? '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>'+badge+'</button>' : "";
           return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + badge + '</button>';
@@ -1787,6 +2069,7 @@
         var k=b.getAttribute("data-nav");
         if(k==="crear"){ openCreateRoom(); return; }
         if(k==="salas"){ S.viewingProfileUid=null; showLobby(); return; }
+        if(k==="feed"){ S.viewingProfileUid=null; showFeedView(); return; }
         if(k==="chats"){ S.viewingProfileUid=null; if(S.currentDmId){ setActiveTab("dm:"+S.currentDmId); } else showChatsList(); return; }
         if(k==="amigos"){ S.viewingProfileUid=null; showFriendsView(); return; }
         if(k==="perfil"){ openMyProfile(); return; }
@@ -1807,15 +2090,15 @@
       if(!room){ toast("Esa sala ya no existe.", "err"); return; }
       if(room.closed){ toast("Esa sala fue cerrada por su creador o por administración.", "err"); return; }
       if(room.adult && !S.acceptedRules.has("adult:" + id)){
-        openModal('<h2>Sala 18+: ' + esc(room.name) + '</h2><p class="sub">Esta sala es solo para adultos. Al crear tu entrada ya confirmaste tu mayoría de edad; confírmalo una vez más para entrar. No necesitas cuenta de Google ni nada más.</p>' +
-          '<div class="actions"><button class="btn btn-green" id="m-adult-ok" type="button">Sí, tengo 18+ — entrar</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+        openModal('<h2>' + esc(room.name) + '</h2><p class="sub">Sala 18+ · Solo adultos</p>' +
+          '<div class="actions"><button class="btn btn-green" id="m-adult-ok" type="button">Entrar</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
         $("m-adult-ok").addEventListener("click", function(){ S.acceptedRules.add("adult:" + id); closeModal(); openRoom(id, fromTab); });
         return;
       }
       if(S.currentRoomId === id){ setActiveTab("room:"+id); return; }
       // Aceptación de reglas en comunidades
       if(!room.official && room.rules && !S.acceptedRules.has(id) && room.ownerUid !== S.profile.uid){
-        openModal('<h2>Reglas de #'+esc(room.name)+'</h2><p class="sub">Esta comunidad la modera su creador, <strong style="color:var(--text)">'+esc(room.ownerName||"")+'</strong>, no PlazaChat. Lee sus reglas antes de entrar:</p>' +
+        openModal('<h2>Reglas de #'+esc(room.name)+'</h2><p class="sub">Modera: <strong style="color:var(--text)">'+esc(room.ownerName||"")+'</strong></p>' +
           '<div class="rules-box">'+esc(room.rules)+'</div>' +
           '<div class="actions"><button class="btn btn-green" id="m-accept-rules" type="button">Acepto las reglas, entrar</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
         $("m-accept-rules").addEventListener("click", function(){ S.acceptedRules.add(id); closeModal(); openRoom(id, fromTab); });
@@ -1939,7 +2222,7 @@
     });
     function openImageViewer(m){
       if(!isValidImg(m.img)) return;
-      openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2><p class="sub">Toca fuera o cierra para volver al chat. Esta foto se borra sola con el temporizador de la conversación.</p><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div>');
+      openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div>');
     }
     function checkFilter(text){
       var low = " " + text.toLowerCase() + " ";
@@ -2114,7 +2397,7 @@
       });
     }
     function reportMessage(m){
-      openModal('<h2>Reportar mensaje</h2><p class="sub">El reporte guarda la evidencia (texto, autor y sala) aunque el mensaje se borre a los 40 minutos. Lo revisa administración de PlazaChat y puede terminar en strike o ban de plataforma.</p>' +
+      openModal('<h2>Reportar mensaje</h2><p class="sub">Lo revisa administración.</p>' +
         '<div class="field"><label for="r-reason">Motivo</label><select id="r-reason"><option>Acoso o insultos</option><option>Spam o estafas</option><option>Piratería o links prohibidos</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div>' +
         '<div class="actions"><button class="btn btn-pink" id="r-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
       $("r-send").addEventListener("click", function(){
@@ -2152,7 +2435,7 @@
       var room = S.roomDoc; if(!room) return;
       var iOwner = room.ownerUid === S.profile.uid, iMod = isModOf(room);
       var html = '<h2>Presentes en #' + esc(room.name) + '</h2>' +
-        '<p class="sub">' + S.roomPresence.length + ' persona(s) ahora. ' + (room.official ? 'Sala oficial de PlazaChat.' : 'Comunidad de <strong style="color:var(--text)">' + esc(room.ownerName||"") + '</strong>: su creador y moderadores la moderan.') + '</p>';
+        '<p class="sub">' + S.roomPresence.length + ' en línea' + '</p>';
       if(room.rules) html += '<div class="sec-title" style="margin-top:6px">Reglas de la sala</div><div class="rules-box">' + esc(room.rules) + '</div>';
       html += '<div class="sec-title">Gente en la sala</div><div class="people-list">';
       if(!S.roomPresence.length) html += '<div class="empty-note">Solo estás tú por ahora.</div>';
@@ -2166,7 +2449,7 @@
       html += '</div>';
       if(iMod){
         html += '<div class="sec-title">Moderación de esta sala</div>' +
-          '<p class="sub" style="margin-bottom:10px">Toca a una persona en la lista para silenciarla o expulsarla. Los silenciados y expulsados quedan registrados en la sala.</p>' +
+          '' +
           '<div id="mutes-box"><div class="empty-note">Cargando registros de moderación…</div></div>';
       }
       if(iOwner){
@@ -2239,16 +2522,17 @@
 
     /* ================= CREAR SALA (solo desde el botón central ＋ del menú principal) ================= */
     function openCreateRoom(){
+      if(isGuestUser()){ requireAccount("crear salas"); return; }
       var topicOpts = TOPICS.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
       openModal(
-        '<h2>Crea tu comunidad pública</h2>' +
-        '<p class="sub">Tu sala nace pública y descubrible: cualquiera puede encontrarla por tema, país o ciudad. <strong style="color:var(--text)">Tú eres su moderador principal</strong>: pones las reglas, nombras moderadores, silencias y expulsas. PlazaChat no modera las salas de la comunidad; solo interviene en reportes graves y bans de plataforma.</p>' +
+        '<h2>Crear sala</h2>' +
+        '<p class="sub">Sala pública · Tú moderas.</p>' +
         '<div class="field"><label for="c-name">Nombre de la sala</label><input id="c-name" type="text" maxlength="30" placeholder="Ej. Gaming Guadalajara" /></div>' +
         '<div class="field"><label for="c-topic">Tema</label><select id="c-topic">' + topicOpts + '</select></div>' +
         '<div class="row2"><div class="field"><label for="c-country">País (etiqueta)</label><input id="c-country" type="text" maxlength="30" placeholder="México" /></div>' +
         '<div class="field"><label for="c-city">Ciudad (etiqueta)</label><input id="c-city" type="text" maxlength="30" placeholder="Guadalajara" /></div></div>' +
-        '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea><div class="hint">Se muestran fijadas al entrar y cada quien las acepta para participar. En la beta se permite texto, emojis, stickers y fotos (sin revisión automática por ahora, se borran a los 40 min y se pueden reportar); video, audios y archivos están bloqueados en todas las salas.</div></div>' +
-        '<label class="check"><input id="c-accept" type="checkbox" /><span>Acepto que <strong>yo modero mi sala</strong> (y mis moderadores), y que si la abandono o se sale de control, PlazaChat puede cerrarla.</span></label>' +
+        '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea></div>' +
+        '<label class="check"><input id="c-accept" type="checkbox" /><span>Acepto moderar mi sala.</span></label>' +
         '<div class="actions"><button class="btn btn-green" id="c-create" type="button">Crear mi sala pública</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>'
       );
       $("c-create").addEventListener("click", function(){
@@ -2266,7 +2550,7 @@
         db.collection("rooms").doc(id).set(data).then(function(){
           S.rooms.set(id, Object.assign({id:id}, data));
           closeModal();
-          openModal('<h2>¡Tu sala ya existe! 🎉</h2><p class="sub">#'+esc(name)+' está pública en la plaza. Comparte su link y tu grupo cae directo en la sala, sin buscar nada:</p>' +
+          openModal('<h2>¡Tu sala ya existe! 🎉</h2><p class="sub">#'+esc(name)+' </p>' +
             '<div class="rules-box mono" style="font-size:.82rem">' + esc(shareLink(id)) + '</div>' +
             '<div class="actions"><button class="btn btn-green" id="c-share" type="button">Copiar link de mi sala</button><button class="btn" id="c-go" type="button">Entrar a mi sala</button></div>');
           $("c-share").addEventListener("click", function(){ copyText(shareLink(id), "Link de tu sala copiado."); });
@@ -2296,7 +2580,7 @@
           members:[S.profile.uid, otherUid], from:S.profile.uid, to:otherUid,
           fromName:S.profile.name, toName:otherName, status:"pending",
           createdAt:TS(), lastMsgAt:null
-        }).then(function(){ if(typeof notify==="function") notify(otherUid, "dm", "", ""); toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en Chats del menú de abajo.", "ok"); })
+        }).then(function(){ if(typeof notify==="function") notify(otherUid, "dm", "", ""); toast("Solicitud enviada a " + otherName + ".", "ok"); })
         .catch(function(e){ fsErr(e, "dm"); toast("No se pudo enviar la solicitud.", "err"); });
       }).catch(function(e){ fsErr(e, "dm"); });
     }
@@ -2342,7 +2626,7 @@
       addTab("dm", id, otherName);
       setActiveTab("dm:" + id);
       $("dm-title").textContent = "💬 " + otherName;
-      $("dm-msgs").innerHTML = '<div class="msg system">Chat privado con ' + esc(otherName) + '. Todo se borra a las 48 horas.</div>';
+      $("dm-msgs").innerHTML = '<div class="msg system">Chat con ' + esc(otherName) + ' · se borra en 48 h</div>';
       if(S.dmMsgUnsub) S.dmMsgUnsub();
       S.dmMsgUnsub = db.collection("chats").doc(id).collection("messages")
         .orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
@@ -2372,7 +2656,7 @@
           html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
         }
       });
-      box.innerHTML = html || '<div class="msg system">Sin mensajes todavía. Di hola 👋 o manda una foto con 📷</div>';
+      box.innerHTML = html || '<div class="msg system">Sin mensajes todavía.</div>';
       box.scrollTop = box.scrollHeight;
     }
     $("dm-msgs").addEventListener("click", function(e){
@@ -2406,23 +2690,23 @@
       var myPhoto = S.profile.photo||null;
       var html = '<h2>Mi perfil</h2>' +
         '<div class="profile-hero"><span class="profile-avatar-lg" style="background:'+(isValidPhoto(myPhoto)?"transparent":colorFromUid(S.profile.uid))+'">' + avatarInner(S.profile.name,S.profile.uid,myPhoto) + '</span><div><div style="font-weight:800;font-size:1.1rem">' + esc(S.profile.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(S.profile.num) + '</span></div><div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="online-dot"></span><span class="online-txt on">En línea</span><span style="color:var(--muted);font-size:.8rem">· '+(S.profile.isGuest?'INVITADO':'con Google')+'</span></div></div></div>' +
-        '<div class="field"><label>Foto de perfil (se ve en mensajes, presentes, amigos y tu ficha)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="p-photo-btn" type="button">📷 Cambiar foto</button>' + (myPhoto?'<button class="btn btn-small" id="p-photo-del" type="button">Quitar foto</button>':"") + '</div><input type="file" id="file-profile" accept="image/*" class="hidden" /><div class="hint">Se recorta a 256×256 y se guarda comprimida en tu perfil. Sin foto se ve tu inicial con color.</div></div>' +
-        '<div class="kv"><b>Tu número es tu identidad</b><span>reportes y faltas van contra él</span></div>' +
+        '<div class="field"><label>Foto de perfil</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="p-photo-btn" type="button">📷 Cambiar foto</button>' + (myPhoto?'<button class="btn btn-small" id="p-photo-del" type="button">Quitar foto</button>':"") + '</div><input type="file" id="file-profile" accept="image/*" class="hidden" /></div>' +
+        '' +
         '<div class="field" style="margin-top:14px"><label for="p-name">Cambiar mi nombre</label><input id="p-name" type="text" maxlength="24" value="' + esc(S.profile.name) + '" /></div>' +
-        '<div class="field"><label for="p-bio">Frase / estado (tipo Instagram)</label><input id="p-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="' + esc(S.profile.bio||"") + '" /></div>' +
+        '<div class="field"><label for="p-bio">Frase / estado</label><input id="p-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="' + esc(S.profile.bio||"") + '" /></div>' +
         '<div class="row2"><div class="field"><label for="p-country">País</label><input id="p-country" type="text" maxlength="30" value="' + esc(S.profile.country||"") + '" /></div><div class="field"><label for="p-city">Ciudad</label><input id="p-city" type="text" maxlength="30" value="' + esc(S.profile.city||"") + '" /></div></div>' +
         '<button class="btn btn-small" id="p-save" type="button">Guardar perfil</button>' +
-        '<div class="sec-title">Mis amigos ('+S.friends.size+')</div><div id="my-friends-box"></div><p class="sub">Toca un amigo para ver su perfil, su estado en línea y pedirle chat 1 a 1. Los amigos se quedan guardados: '+(S.profile.isGuest?'en este dispositivo/navegador como invitado':'en tu cuenta de Google, en cualquier dispositivo')+'.</p>';
+        '<div class="sec-title">Mis amigos ('+S.friends.size+')</div><div id="my-friends-box"></div>';
       if(S.profile.isGuest){
-        html += '<div class="sec-title">Protege tu cuenta</div><p class="sub">Como invitado, tu perfil vive en este teléfono. Conéctalo con Google para conservarlo en cualquier teléfono. Nunca se te pedirá para entrar a una sala.</p><button class="btn btn-small" id="p-google" type="button">Continuar con Google</button>';
+        html += '<div class="sec-title">Protege tu cuenta</div><p class="sub">Invitado · guarda tu perfil con Google.</p><button class="btn btn-small" id="p-google" type="button">Continuar con Google</button>';
       }
-      html += '<div class="sec-title">Mis salas (las modero yo)</div>';
+      html += '<div class="sec-title">Mis salas</div>';
       if(mine.length){
         mine.forEach(function(r){
           html += '<div class="kv"><b># ' + esc(r.name) + (r.closed ? ' (cerrada)' : '') + '</b><span><button class="btn btn-small" data-goto-room="' + esc(r.id) + '" type="button">Entrar</button> <button class="btn btn-small" data-share-room="' + esc(r.id) + '" type="button">Compartir</button></span></div>';
         });
       } else {
-        html += '<p class="sub">Todavía no creas ninguna sala. Créala con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</p>';
+        html += '<p class="sub">Sin salas todavía.</p>';
       }
       html += '<div class="sec-title">Personas bloqueadas</div><div id="blocked-box"><p class="sub">Cargando…</p></div>';
       html += '<div class="actions"><button class="btn" id="p-logout" type="button">Salir de PlazaChat</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
@@ -2430,7 +2714,7 @@
       // lista de amigos dentro de Mi perfil
       (function(){
         var fb=$("my-friends-box"); if(!fb) return;
-        if(!S.friends.size){ fb.innerHTML='<div class="empty-note">Sin amigos todavía. Agrega desde la ficha de una persona en una sala.</div>'; return; }
+        if(!S.friends.size){ fb.innerHTML='<div class="empty-note">Sin amigos todavía.</div>'; return; }
         var h=""; Array.from(S.friends.values()).forEach(function(f){ var st=S.friendStatus.get(f.uid); var ph=(st&&st.photo)||f.photo||null; var on=st?st.online:false; h+='<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,ph)+'<span style="flex:1"><strong>'+esc(f.name)+'</strong> <span class="mono" style="color:var(--muted);font-size:.78rem">#'+esc(f.num||"")+'</span><br/><span class="online-txt'+(on?" on":"")+'">'+(on?"● En línea":"○ Últ. vez "+(st&&st.lastSeen?fmtTime(st.lastSeen):"hace rato"))+'</span></span></button>'; });
         fb.innerHTML=h;
         fb.querySelectorAll("[data-friend]").forEach(function(b){ b.addEventListener("click", function(){ var uid=b.getAttribute("data-friend"); var f=S.friends.get(uid); closeModal(); if(f) openUserProfile(uid,f.name,f.num,f.photo); }); });
@@ -2438,12 +2722,12 @@
       var pPhotoBtn=$("p-photo-btn");
       if(pPhotoBtn) pPhotoBtn.addEventListener("click", function(){ var f=$("file-profile"); if(f) f.click(); });
       var fileProf=$("file-profile");
-      if(fileProf) fileProf.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file) compressProfilePhoto(file, function(dataUrl){
-        db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto de perfil guardada 📷 Se ve en mensajes, presentes y amigos.", "ok"); closeModal(); }).catch(function(e){ fsErr(e,"foto perfil"); toast("No se pudo guardar la foto.", "err"); });
+      if(fileProf) fileProf.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file && isGuestUser()){ requireAccount("tener foto de perfil"); return; } if(file) compressProfilePhoto(file, function(dataUrl){
+        db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto de perfil guardada 📷", "ok"); closeModal(); }).catch(function(e){ fsErr(e,"foto perfil"); toast("No se pudo guardar la foto.", "err"); });
       }); });
       var pPhotoDel=$("p-photo-del");
       if(pPhotoDel) pPhotoDel.addEventListener("click", function(){
-        db.collection("profiles").doc(S.profile.uid).set({photo:null, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=null; updateMeChip(); toast("Foto quitada. Ahora se ve tu inicial.", "ok"); closeModal(); }).catch(function(){ toast("No se pudo quitar.", "err"); });
+        db.collection("profiles").doc(S.profile.uid).set({photo:null, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=null; updateMeChip(); toast("Foto quitada.", "ok"); closeModal(); }).catch(function(){ toast("No se pudo quitar.", "err"); });
       });
       $("p-save").addEventListener("click", function(){
         var nm = $("p-name").value.trim();
@@ -2506,7 +2790,7 @@
       return out;
     }
     function linkifyTags(escapedHtml){
-      return String(escapedHtml || "").replace(/(^|\s)#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, function(_, pre, t){
+      return String(escapedHtml || "").replace(/(^|[\s.,;:¡!¿?()\[\]"'«»])#([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+)/g, function(_, pre, t){
         return pre + '<a href="#" class="tag-link" data-tag="' + t.toLowerCase() + '">#' + t + '</a>';
       });
     }
@@ -2514,8 +2798,9 @@
       FEED.tagFilter = tag ? String(tag).toLowerCase() : null;
       renderFeed();
       if(FEED.tagFilter){
-        toast("Feed filtrado por #" + FEED.tagFilter + ". Toca «Quitar filtro» para ver todo.", "ok");
-        showFriendsView();
+        toast("Feed filtrado por #" + FEED.tagFilter, "ok");
+        closeModal();
+        showFeedView();
       }
     }
     function normStr(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
@@ -2569,8 +2854,8 @@
     }
     function openNotifs(){
       var items = NOTIFS.items;
-      var html = '<h2>🔔 Notificaciones</h2><p class="sub">Likes, comentarios, nuevos amigos, seguidores y solicitudes de chat. Como todo en PlazaChat: público y a la vista.</p>';
-      if(!items.length) html += '<div class="empty-note">Sin notificaciones todavía. Cuando alguien te dé like, comente tu publicación, te agregue de amigo o te siga, aparece aquí.</div>';
+      var html = '<h2>🔔 Notificaciones</h2>';
+      if(!items.length) html += '<div class="empty-note">Sin notificaciones todavía.</div>';
       else html += items.map(function(n, i){
         return '<button class="notif-row' + (n.read ? "" : " unread") + '" type="button" data-notif="' + i + '"><span style="font-size:1.2rem">' + notifIcon(n.type) + '</span><span class="nt"><b>' + esc(n.fromName || "Alguien") + '</b> <span class="mono" style="color:var(--muted2);font-size:.72rem">#' + esc(n.fromNum || "") + '</span> ' + esc(notifText(n)) + '<br/><span class="ntime">' + esc(timeAgoTs(n.createdAt)) + '</span></span><span style="color:var(--muted)">›</span></button>';
       }).join("");
@@ -2617,7 +2902,7 @@
       if(!target || !target.uid || target.uid === S.profile.uid) return;
       S.following.add(target.uid);
       db.collection("follows").doc(S.profile.uid).collection("list").doc(target.uid).set({name:target.name || "Usuario", num:target.num || "", at:TS()})
-        .then(function(){ toast("Ahora sigues a " + (target.name || "esta persona") + ". Sus publicaciones suben en tu feed ⭐", "ok"); notify(target.uid, "follow", "", ""); })
+        .then(function(){ toast("Ahora sigues a " + (target.name || "esta persona") + " ⭐", "ok"); notify(target.uid, "follow", "", ""); })
         .catch(function(){ toast("Seguir aún no está disponible en el servidor. Inténtalo más tarde.", "err"); });
     }
     function unfollowUser(uid){
@@ -2647,12 +2932,12 @@
       } else {
         S.savedPosts.add(postId);
         ref.set({at:TS()}).catch(function(){ toast("Guardar aún no está disponible en el servidor.", "err"); });
-        toast("Guardado 🔖 Lo encuentras en tu perfil, sección Guardados.", "ok");
+        toast("Guardado 🔖", "ok");
       }
       renderFeed();
     }
     function gridTileHtml(p){
-      var img = (p.imgs || []).filter(isValidImg)[0] || (p.type === "video" && isValidImg(p.poster) ? p.poster : null);
+      var img = (p.imgs || []).filter(isPostImg)[0] || (p.type === "video" && isPostImg(p.poster) ? p.poster : null);
       var badge = p.type === "video" ? '<span class="multi">🎬</span>' : ((p.imgs || []).length > 1 ? '<span class="multi">⧉ ' + (p.imgs || []).length + '</span>' : "");
       if(!img) return p.type === "video" ? '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>' + badge + '</button>' : "";
       return '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir publicación"><img src="' + esc(img) + '" alt="Publicación de ' + esc(p.name || "") + '" loading="lazy" />' + badge + '</button>';
@@ -2660,7 +2945,7 @@
     function loadSavedGrid(){
       var grid = $("prof-saved-grid"); if(!grid || !S.profile) return;
       var ids = Array.from(S.savedPosts);
-      if(!ids.length){ grid.innerHTML = '<div class="empty-note">Sin publicaciones guardadas todavía. Toca 🔖 en cualquier publicación del feed para guardarla aquí.</div>'; return; }
+      if(!ids.length){ grid.innerHTML = '<div class="empty-note">Sin guardados todavía.</div>'; return; }
       grid.innerHTML = '<div class="empty-note">Cargando guardados…</div>';
       Promise.all(ids.map(function(id){
         return db.collection("posts").doc(id).get().then(function(s){ return s.exists ? Object.assign({id:s.id}, s.data()) : null; }).catch(function(){ return null; });
@@ -2668,14 +2953,14 @@
         arr = arr.filter(Boolean);
         arr.forEach(function(p){ FEED.extra[p.id] = p; });
         var g2 = $("prof-saved-grid"); if(!g2) return;
-        g2.innerHTML = arr.length ? '<div class="posts-grid">' + arr.map(gridTileHtml).join("") + '</div>' : '<div class="empty-note">Tus publicaciones guardadas ya no están disponibles.</div>';
+        g2.innerHTML = arr.length ? '<div class="posts-grid">' + arr.map(gridTileHtml).join("") + '</div>' : '<div class="empty-note">Sin guardados disponibles.</div>';
       });
     }
 
     /* ---------- Donaciones (preparación: sin cobros, solo interés) ---------- */
     function openDonate(name, uid){
       openModal('<h2>💝 Apoyar a ' + esc(name || "este creador") + '</h2>' +
-        '<p class="sub">Las donaciones llegan pronto: cuando se activen podrás apoyar directo a los creadores desde su perfil. <strong style="color:var(--text)">PlazaChat retendrá el 30% y el creador recibirá el 70%</strong> de cada donación, sin cargos ocultos. Por ahora no se mueve dinero ni se pide ninguna tarjeta.</p>' +
+        '<p class="sub">Donaciones pronto · 70% creador / 30% plataforma</p>' +
         '<div class="actions"><button class="btn btn-green" id="dn-interest" type="button">Me interesa — avísenme</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
       $("dn-interest").addEventListener("click", function(){
         try{ db.collection("planInterests").add({type:"donations", plan:"Donaciones 70/30", uid:S.profile.uid, name:S.profile.name, num:S.profile.num, toUid:uid || "", toName:name || "", at:TS()}).catch(function(){}); }catch(e){}
@@ -2699,22 +2984,25 @@
         var dur = v.duration || 0;
         if(dur > 60.5){ toast("El video dura " + Math.round(dur) + " s y el límite es 60 s. Recórtalo y vuelve a intentar.", "err"); done(null); return; }
         var posterDone = false;
-        function finishPoster(poster){
-          if(posterDone) return; posterDone = true;
-          done({file:file, duration:dur, poster:poster || null, previewUrl:URL.createObjectURL(file)});
-        }
-        v.onseeked = function(){
+        function capturePoster(){
           try{
             var w = v.videoWidth || 640, h = v.videoHeight || 360, sc = Math.min(1, 640 / Math.max(w, h));
             var c = document.createElement("canvas");
             c.width = Math.max(2, Math.round(w * sc)); c.height = Math.max(2, Math.round(h * sc));
             c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
             var d = c.toDataURL("image/jpeg", 0.6);
-            finishPoster(d.length < 400000 ? d : null);
-          }catch(e){ finishPoster(null); }
-        };
-        try{ v.currentTime = Math.min(0.4, Math.max(0.05, dur / 3)); }catch(e){ finishPoster(null); }
-        setTimeout(function(){ finishPoster(null); }, 2600);
+            return d.length < 400000 ? d : null;
+          }catch(e){ return null; }
+        }
+        function finishPoster(poster){
+          if(posterDone) return; posterDone = true;
+          done({file:file, duration:dur, poster:poster || null, previewUrl:URL.createObjectURL(file)});
+        }
+        /* Póster: ir al fotograma de ~0.5 s y esperar el evento seeked ANTES
+           de capturar el canvas; capturar antes daba póster negro. */
+        v.onseeked = function(){ finishPoster(capturePoster()); };
+        try{ v.currentTime = dur > 1 ? 0.5 : Math.max(0.05, dur / 2); }catch(e){ finishPoster(capturePoster()); }
+        setTimeout(function(){ finishPoster(capturePoster()); }, 5000);
       };
       v.onerror = function(){ toast("No se pudo leer ese video.", "err"); done(null); };
     }
@@ -2732,6 +3020,7 @@
     }
     function publishVideoPost(){
       var pv = FEED.pendingVideo; if(!pv || !S.profile) return;
+      if(isGuestUser()){ requireAccount("publicar en el feed"); return; }
       if(!ST_OK){ toast("El almacenamiento de video todavía no está activo en el servidor. Inténtalo más tarde.", "err"); return; }
       var caption = ($("pub-caption") ? $("pub-caption").value.trim() : "");
       var btn = $("pub-send-video"); if(btn){ btn.disabled = true; btn.textContent = "Subiendo…"; }
@@ -2748,7 +3037,7 @@
       }).then(function(){
         FEED.pendingVideo = null;
         renderPublishBox();
-        startFeed();
+        loadFeedPage(true);
         toast("¡Video publicado! 🎬 Ya está en el feed de la plaza.", "ok");
         var views = $("views"); if(views) views.scrollTop = 0;
       }).catch(function(e){
@@ -2759,7 +3048,7 @@
     }
     (function(){
       var bv = $("btn-publish-video"), fv = $("file-post-video");
-      if(bv && fv) bv.addEventListener("click", function(){ fv.click(); });
+      if(bv && fv) bv.addEventListener("click", function(){ if(isGuestUser()){ requireAccount("publicar en el feed"); return; } fv.click(); });
       if(fv) fv.addEventListener("change", function(){
         var file = this.files && this.files[0]; this.value = "";
         if(!file) return;
@@ -2833,10 +3122,14 @@
     }
     function publishStoryFile(file){
       if(!file || !S.profile) return;
+      if(isGuestUser()){ requireAccount("subir estados"); return; }
       if(/^image\//.test(file.type || "")){
         compressPostPhoto(file, function(d){
-          if(d) addStoryDoc(d, "photo");
-          else toast("No se pudo procesar la foto del estado.", "err");
+          if(!d){ toast("No se pudo procesar la foto del estado.", "err"); return; }
+          if(ST_OK && typeof uploadFeedImage === "function"){
+            toast("Subiendo tu estado…", "ok");
+            uploadFeedImage(d).then(function(url){ addStoryDoc(url, "photo"); }).catch(function(){ toast("No se pudo subir el estado.", "err"); });
+          } else addStoryDoc(d, "photo");
         });
         return;
       }
@@ -2869,10 +3162,10 @@
       if(row) row.addEventListener("click", function(e){
         var add = e.target.closest("[data-story-add]");
         if(add){
-          if(e.target.closest(".story-plus")){ var inp1 = $("file-story"); if(inp1) inp1.click(); return; }
+          if(e.target.closest(".story-plus")){ if(isGuestUser()){ requireAccount("subir estados"); return; } var inp1 = $("file-story"); if(inp1) inp1.click(); return; }
           var mine = STORIES.byUser[S.profile.uid] || [];
           if(mine.length) openStoryViewer(S.profile.uid);
-          else { var inp2 = $("file-story"); if(inp2) inp2.click(); }
+          else { if(isGuestUser()){ requireAccount("subir estados"); return; } var inp2 = $("file-story"); if(inp2) inp2.click(); }
           return;
         }
         var u = e.target.closest("[data-story-user]");
