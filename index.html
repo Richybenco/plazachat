@@ -549,6 +549,7 @@
       faltas:0, panelMode:"emojis", pendingRoom:null,
       friends:new Map(), friendStatus:new Map(), friendUnsubs:{}, friendsUnsub:null,
       heartbeatTimer:null, dmPartnerPhoto:null, dmMsgUnsub:null,
+      presenceByRoom:{}, presenceUnsubs:{}, lobbyTickStarted:false, joinedPresenceRid:null,
       mainNav:"salas", viewingProfileUid:null, viewingProfileFallback:null, profileFriendsCache:[]
     };
 
@@ -865,10 +866,61 @@
         q.forEach(function(d){ S.rooms.set(d.id, Object.assign({id:d.id}, d.data())); });
         S.roomsLoaded = true;
         if(!hasOfficial() && !S.seedTried){ S.seedTried = true; seedOfficialRooms(); }
+        syncPresenceWatchers();
         renderLobby();
         maybeOpenPendingRoom();
         if(S.currentRoomId && S.rooms.has(S.currentRoomId)){ S.roomDoc = S.rooms.get(S.currentRoomId); renderRoomHead(); }
       }, function(e){ fsErr(e, "rooms"); });
+    }
+    /* El contador de las tarjetas NO usa el campo presenceCount de la sala:
+       ese número se infla cuando alguien cierra la pestaña o pierde la conexión
+       y la resta nunca llega. Se cuenta en vivo desde la subcolección presence,
+       solo con lastSeen reciente (igual que la lista de presentes dentro de la sala). */
+    var PRESENCE_FRESH_MS = 90000;
+    function livePresenceCount(rid){
+      var arr = S.presenceByRoom[rid];
+      if(!arr) return null;
+      var now = Date.now(), n = 0;
+      for(var i=0;i<arr.length;i++){ if(now - arr[i].seen < PRESENCE_FRESH_MS) n++; }
+      return n;
+    }
+    function displayPresenceCount(r){
+      var n = livePresenceCount(r.id);
+      if(n === null) return (S.currentRoomId === r.id) ? S.roomPresence.length : 0;
+      return n;
+    }
+    function watchRoomPresence(rid){
+      if(S.presenceUnsubs[rid]) return;
+      S.presenceUnsubs[rid] = db.collection("rooms").doc(rid).collection("presence").onSnapshot(function(q){
+        var now = Date.now(), arr = [];
+        q.forEach(function(doc){
+          var p = doc.data();
+          var seen = p.lastSeen && p.lastSeen.toDate ? p.lastSeen.toDate().getTime() : now;
+          arr.push({uid:doc.id, seen:seen});
+        });
+        S.presenceByRoom[rid] = arr;
+        renderLobby();
+      }, function(){});
+    }
+    function syncPresenceWatchers(){
+      var keep = {};
+      S.rooms.forEach(function(r, id){
+        if(r.closed) return;
+        keep[id] = true;
+        watchRoomPresence(id);
+      });
+      Object.keys(S.presenceUnsubs).forEach(function(id){
+        if(!keep[id]){
+          try{ S.presenceUnsubs[id](); }catch(e){}
+          delete S.presenceUnsubs[id];
+          delete S.presenceByRoom[id];
+        }
+      });
+      if(!S.lobbyTickStarted){
+        S.lobbyTickStarted = true;
+        /* Sin esto, una presencia que caduca sin cambios en Firestore seguiría contando en pantalla. */
+        setInterval(function(){ if(S.roomsLoaded) renderLobby(); }, 30000);
+      }
     }
     function hasOfficial(){ var ok=false; S.rooms.forEach(function(r){ if(r.official) ok=true; }); return ok; }
     function seedOfficialRooms(){
@@ -899,7 +951,7 @@
       return '<button class="room-card" type="button" data-open-room="'+esc(r.id)+'">' + roomTile(r) +
         '<span class="room-meta"><span class="room-name"># '+esc(r.name)+badges+'</span>' +
         '<span class="room-sub" style="display:block">'+sub+'</span></span>' +
-        '<span class="room-side"><span class="presence-n">'+(r.presenceCount||0)+'</span><br/><span class="presence-t">adentro</span></span></button>';
+        '<span class="room-side"><span class="presence-n">'+displayPresenceCount(r)+'</span><br/><span class="presence-t">adentro</span></span></button>';
     }
     function renderLobby(){
       var q = ($("q").value || "").toLowerCase().trim();
@@ -911,8 +963,8 @@
       var all = Array.from(S.rooms.values()).filter(match);
       var officials = all.filter(function(r){ return r.official; });
       var community = all.filter(function(r){ return !r.official; });
-      var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && ((r.presenceCount||0) > 0); })
-        .sort(function(a,b){ return (b.presenceCount||0) - (a.presenceCount||0); }).slice(0,5);
+      var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && (displayPresenceCount(r) > 0); })
+        .sort(function(a,b){ return displayPresenceCount(b) - displayPresenceCount(a); }).slice(0,5);
       $("top-rooms").innerHTML = used.length ? used.map(roomCard).join("") :
         '<div class="empty-note">Todavía no hay movimiento en vivo. Entra a una sala y sé el primero: en cuanto alguien platique, aquí se destacan las más usadas.</div>';
       $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
@@ -1316,7 +1368,11 @@
     function joinPresence(rid){
       var ref = db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid);
       ref.set({name:S.profile.name, num:S.profile.num, isGuest:!!S.profile.isGuest, photo:S.profile.photo||null, lastSeen:TS()}).catch(function(){});
-      db.collection("rooms").doc(rid).update({presenceCount: INC(1)}).catch(function(){});
+      /* Solo se suma una vez por sesión en la sala: reentrar sin salir no debe inflar el contador guardado. */
+      if(S.joinedPresenceRid !== rid){
+        S.joinedPresenceRid = rid;
+        db.collection("rooms").doc(rid).update({presenceCount: INC(1)}).catch(function(){});
+      }
       S.presenceTimer = setInterval(function(){ ref.update({lastSeen:TS()}).catch(function(){}); }, 20000);
     }
     function leaveRoom(){
@@ -1325,13 +1381,20 @@
       if(S.presenceTimer){ clearInterval(S.presenceTimer); S.presenceTimer = null; }
       if(S.tickTimer){ clearInterval(S.tickTimer); S.tickTimer = null; }
       db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid).delete().catch(function(){});
-      db.collection("rooms").doc(rid).update({presenceCount: INC(-1)}).catch(function(){});
+      if(S.joinedPresenceRid === rid){
+        S.joinedPresenceRid = null;
+        db.collection("rooms").doc(rid).update({presenceCount: INC(-1)}).catch(function(){});
+      }
       S.currentRoomId = null; S.roomDoc = null;
       $("emoji-panel").classList.add("hidden");
     }
     window.addEventListener("beforeunload", function(){
       if(S.currentRoomId){
         db.collection("rooms").doc(S.currentRoomId).collection("presence").doc(S.profile.uid).delete().catch(function(){});
+        if(S.joinedPresenceRid === S.currentRoomId){
+          S.joinedPresenceRid = null;
+          db.collection("rooms").doc(S.currentRoomId).update({presenceCount: INC(-1)}).catch(function(){});
+        }
       }
     });
 
