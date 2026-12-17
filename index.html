@@ -104,6 +104,16 @@
       .searchbar{display:flex; gap:10px}
       .searchbar input{flex:1; background:var(--panel); border:1px solid var(--line2); border-radius:12px; color:var(--text); padding:11px 14px; font-size:1rem; outline:none; min-height:48px}
       .searchbar input:focus{border-color:var(--green-d)}
+      /* Buscador protagonista del lobby: grande, fijo arriba al deslizar y con limpieza en 1 toque */
+      .search-hero{position:sticky; top:-16px; z-index:6; background:var(--bg); padding:14px 0 12px; margin:2px 0 2px}
+      .search-hero-label{font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.13em; text-transform:uppercase; color:var(--text); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:8px}
+      .search-hero-label::after{content:""; flex:1; height:1px; background:var(--line)}
+      .searchbar-hero{position:relative; align-items:stretch}
+      .searchbar-hero input{flex:1; min-height:58px; font-size:1.06rem; padding:14px 52px 14px 16px; border:2px solid var(--green-d); border-radius:16px; background:var(--panel2); box-shadow:0 8px 24px rgba(0,0,0,.28)}
+      .searchbar-hero input:focus{border-color:var(--green)}
+      .search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:40px; height:40px; min-height:40px; border-radius:50%; border:1px solid var(--line2); background:var(--panel3); color:var(--text); font-size:1rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center}
+      .search-status{color:var(--muted); font-size:.86rem; line-height:1.45; margin-top:9px}
+      .search-status strong{color:var(--text)}
       .room-list{display:flex; flex-direction:column; gap:10px}
       .room-card{
         display:flex; gap:12px; align-items:center; text-align:left; width:100%;
@@ -179,18 +189,6 @@
       .person .ps{color:var(--muted2); font-size:.76rem; font-family:"IBM Plex Mono",monospace}
       .dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none}
 
-      /* ---------- Pestañas abajo (mIRC) : 2 renglones con scroll lateral ---------- */
-      #tabbars{flex:none;background:#05090f;border-top:1px solid var(--line);padding:6px 8px calc(7px + var(--bottom-pad))}
-      .tabbar-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-      .tabbar-row:last-child{margin-bottom:0}
-      .tabbar-label{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;color:var(--muted2);width:44px;text-transform:uppercase;line-height:1.2}
-      .tab-strip{flex:1;display:flex;gap:6px;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
-      .tab-strip::-webkit-scrollbar{display:none}
-      nav#tabbar{
-        flex:none; display:flex; gap:6px; align-items:stretch; overflow-x:auto; scrollbar-width:none;
-        background:#05090f; border-top:1px solid var(--line); padding:7px 8px calc(7px + var(--bottom-pad));
-      }
-      nav#tabbar::-webkit-scrollbar{display:none}
       .avatar img,.avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
       .msg-avatar{width:26px;height:26px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;color:#0a0f1c;vertical-align:-7px;margin-right:6px;overflow:hidden;background:var(--panel3)}
       .msg-avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -202,20 +200,6 @@
       .profile-avatar-lg{width:76px;height:76px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.9rem;color:#0a0f1c;overflow:hidden;background:var(--panel3)}
       .profile-avatar-lg img{width:100%;height:100%;object-fit:cover;display:block}
       .friend-card{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--text);margin-bottom:8px}
-      .h-scroll-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-      .h-scroll-row::-webkit-scrollbar{display:none}
-      .h-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;text-align:center;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;font-size:.74rem;line-height:1.25}
-      .h-chip .avatar{width:40px;height:40px;font-size:1rem}
-      .tab{
-        flex:none; display:flex; align-items:center; gap:7px; max-width:190px;
-        background:var(--panel); border:1px solid var(--line2); color:var(--muted);
-        border-radius:9px 9px 4px 4px; padding:8px 10px; font-size:.86rem; font-weight:600; min-height:40px;
-      }
-      .tab .tl{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-      .tab.active{background:var(--panel3); color:var(--text); border-color:var(--green-d); box-shadow:inset 0 2px 0 var(--green)}
-      .tab .x{color:var(--muted2); font-weight:700; padding:2px 4px; font-size:.95rem}
-      .tab .unread{background:var(--pink); color:#2b0a1c; font-size:.68rem; font-weight:800; min-width:19px; height:19px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px}
-      .tab.lobby-tab{font-family:"IBM Plex Mono",monospace}
 
       /* ---------- Modales ---------- */
       .overlay{position:fixed; inset:0; background:rgba(3,6,12,.72); z-index:60; display:flex; align-items:flex-end; justify-content:center}
@@ -270,7 +254,7 @@
       .friend-row .friend-dm-btn{flex:0 0 auto;width:auto;white-space:nowrap;margin-left:2px}
 
       /* toast */
-      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(118px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
+      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
       .toast.err-t{border-color:rgba(251,113,133,.55)}
       .toast.ok-t{border-color:rgba(163,230,53,.55)}
@@ -336,35 +320,41 @@
         <div id="view-lobby" class="view">
           <div class="lobby-head">
             <h1>La plaza está abierta</h1>
-            <p>Salas públicas por tema, gente real en tiempo real. Entra a una sala o crea la tuya: <strong style="color:var(--text)">cada creador modera su propia sala</strong> con sus reglas y sus moderadores. PlazaChat solo interviene en reportes graves, strikes y bans de plataforma.</p>
+            <p>Busca una sala, toca para entrar y ya estás platicando. Para cambiar de sala o de chat usa el menú de abajo: <strong style="color:var(--text)">Salas</strong> y <strong style="color:var(--text)">Chats</strong>. Cada creador modera su propia sala.</p>
           </div>
           <div id="conn-note" class="conn-note hidden"></div>
 
           <div id="requests-box"></div>
 
-          <div class="sec-title">Mis salas abiertas · desliza →</div>
-          <div id="lobby-my-rooms" class="h-scroll-row"><div class="empty-note" style="flex:1">Aún no tienes salas abiertas. Entra a una y quedará aquí para moverte rápido.</div></div>
+          <div class="search-hero" id="search-hero">
+            <p class="search-hero-label" id="search-label">Buscar salas</p>
+            <div class="searchbar searchbar-hero">
+              <input id="q" type="search" placeholder="🔎 Buscar salas por nombre, tema, país o ciudad…" aria-label="Buscar salas por nombre, tema, país o ciudad" autocomplete="off" />
+              <button id="q-clear" class="search-clear hidden" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">✕</button>
+            </div>
+            <div id="search-status" class="search-status">Escribe y la lista se filtra <strong>al momento</strong>, sin recargar.</div>
+            <div id="search-empty"></div>
+          </div>
 
-          <div class="sec-title">Mis chats 1 a 1 · desliza →</div>
-          <div id="lobby-my-dms" class="h-scroll-row"><div class="empty-note" style="flex:1">Sin chats 1 a 1 todavía. Toca a una persona en una sala y pídela.</div></div>
+          <div id="wrap-top-rooms">
+            <div class="sec-title">Las más usadas</div>
+            <div id="top-rooms" class="room-list"></div>
+          </div>
+
+          <div id="wrap-official-rooms">
+            <div class="sec-title">Salas oficiales por tema</div>
+            <div id="official-rooms" class="room-list"></div>
+          </div>
+
+          <div id="wrap-community-rooms">
+            <div class="sec-title">Comunidades de la gente</div>
+            <div id="community-rooms" class="room-list"></div>
+          </div>
 
           <div class="sec-title">Amigos · se quedan guardados</div>
           <div id="friends-box"><div class="empty-note">Todavía no tienes amigos guardados. En una sala toca el nombre de alguien → <strong>Ver perfil</strong> → <strong>Agregar a amigos</strong>. Tus amigos no se borran con el temporizador: quedan en tu cuenta.</div></div>
 
           <div class="plans-teaser" style="margin:14px 0 4px"><strong>💬 Chat 1 a 1:</strong> dentro de cualquier sala, toca el mensaje o el nombre de una persona y elige <strong>«Pedir chat 1 a 1»</strong>. Si acepta, el chat aparece en <strong>Chats</strong> del menú de abajo y dura 48 h. Ahí también puedes mandar fotos con 📷. Para crear tu sala usa el botón central <strong>＋ Crear sala</strong> del menú de abajo.</div>
-
-          <div class="sec-title">Las más usadas</div>
-          <div id="top-rooms" class="room-list"></div>
-
-          <div class="sec-title">Salas oficiales por tema</div>
-          <div class="searchbar">
-            <input id="q" type="search" placeholder="Buscar salas por tema, país o ciudad…" aria-label="Buscar salas" />
-          </div>
-          <div style="height:10px"></div>
-          <div id="official-rooms" class="room-list"></div>
-
-          <div class="sec-title">Comunidades de la gente</div>
-          <div id="community-rooms" class="room-list"></div>
 
           <div class="sec-title">Planes (muy pronto, sin cobros todavía)</div>
           <div class="plans-teaser">
@@ -386,6 +376,7 @@
         <div id="view-room" class="hidden" style="height:100%">
           <div class="chat-wrap">
             <div class="room-head">
+              <button class="icon-btn" id="btn-room-back" type="button" title="Volver a Salas" aria-label="Volver a Salas">←</button>
               <div style="flex:1;min-width:0">
                 <div class="rn" id="room-title"># Sala</div>
                 <div class="rs" id="room-sub"></div>
@@ -441,6 +432,7 @@
         <div id="view-dm" class="hidden" style="height:100%">
           <div class="chat-wrap">
             <div class="room-head">
+              <button class="icon-btn" id="btn-dm-back" type="button" title="Volver a Chats" aria-label="Volver a Chats">←</button>
               <div style="flex:1;min-width:0">
                 <div class="rn" id="dm-title">Chat 1 a 1</div>
                 <div class="rs">Este chat se borra a las 48 horas</div>
@@ -461,17 +453,6 @@
         </div>
       </main>
 
-      <div id="tabbars" aria-label="Salas y chats abiertos">
-        <div class="tabbar-row">
-          <span class="tabbar-label">Salas →</span>
-          <div class="tab-strip" id="tabbar-rooms"></div>
-        </div>
-        <div class="tabbar-row">
-          <span class="tabbar-label">1 a 1 →</span>
-          <div class="tab-strip" id="tabbar-dms"></div>
-        </div>
-      </div>
-      <nav id="tabbar" class="hidden" aria-hidden="true"></nav>
       <nav id="main-nav" aria-label="Menú principal">
         <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
         <button class="main-nav-btn" type="button" data-nav="chats"><span class="ic">💬</span><span>Chats</span><span class="nav-badge hidden" id="nav-chats-badge">0</span></button>
@@ -549,7 +530,7 @@
       faltas:0, panelMode:"emojis", pendingRoom:null,
       friends:new Map(), friendStatus:new Map(), friendUnsubs:{}, friendsUnsub:null,
       heartbeatTimer:null, dmPartnerPhoto:null, dmMsgUnsub:null,
-      presenceByRoom:{}, presenceUnsubs:{}, lobbyTickStarted:false, joinedPresenceRid:null,
+      presenceByRoom:{}, presenceUnsubs:{}, lobbyTickStarted:false,
       mainNav:"salas", viewingProfileUid:null, viewingProfileFallback:null, profileFriendsCache:[]
     };
 
@@ -769,7 +750,6 @@
       if(!S.roomsLoaded) watchRooms();
       watchDmChats();
       renderTabs();
-      renderLobbyStrips();
       var salaParam = new URLSearchParams(location.search).get("sala");
       if(salaParam) S.pendingRoom = salaParam;
       maybeOpenPendingRoom();
@@ -783,7 +763,7 @@
         q.forEach(function(d){ S.friends.set(d.id, Object.assign({uid:d.id}, d.data())); watchFriendStatus(d.id); });
         // limpiar watchers de ex-amigos
         Object.keys(S.friendUnsubs).forEach(function(uid){ if(!S.friends.has(uid)){ try{S.friendUnsubs[uid]();}catch(e){} delete S.friendUnsubs[uid]; S.friendStatus.delete(uid); } });
-        renderFriends(); renderLobbyStrips();
+        renderFriends();
       }, function(e){ console.warn("friends", e); });
     }
     function watchFriendStatus(uid){
@@ -872,30 +852,41 @@
         if(S.currentRoomId && S.rooms.has(S.currentRoomId)){ S.roomDoc = S.rooms.get(S.currentRoomId); renderRoomHead(); }
       }, function(e){ fsErr(e, "rooms"); });
     }
-    /* El contador de las tarjetas NO usa el campo presenceCount de la sala:
-       ese número se infla cuando alguien cierra la pestaña o pierde la conexión
-       y la resta nunca llega. Se cuenta en vivo desde la subcolección presence,
-       solo con lastSeen reciente (igual que la lista de presentes dentro de la sala). */
+    /* ÚNICA fuente del número de las tarjetas: usuarios en línea reales.
+       Se cuentan documentos ÚNICOS (por uid) de rooms/{id}/presence cuyo lastSeen
+       sea una fecha válida de hace menos de 90 s. Nada más alimenta ese número:
+       ni mensajes enviados (solo actualizan lastMsgAt, una fecha), ni ningún
+       contador guardado en el documento de la sala (el viejo presenceCount ya no
+       se escribe ni se lee en ninguna parte). Un doc de presencia sin lastSeen
+       válido NUNCA cuenta como en línea. */
     var PRESENCE_FRESH_MS = 90000;
     function livePresenceCount(rid){
       var arr = S.presenceByRoom[rid];
       if(!arr) return null;
-      var now = Date.now(), n = 0;
-      for(var i=0;i<arr.length;i++){ if(now - arr[i].seen < PRESENCE_FRESH_MS) n++; }
+      var now = Date.now(), n = 0, counted = {};
+      for(var i=0;i<arr.length;i++){
+        var e = arr[i];
+        if(!e || !e.uid || counted[e.uid]) continue;
+        if(typeof e.seen !== "number" || !(e.seen > 0)) continue;
+        if(now - e.seen < PRESENCE_FRESH_MS){ counted[e.uid] = true; n++; }
+      }
       return n;
     }
     function displayPresenceCount(r){
       var n = livePresenceCount(r.id);
-      if(n === null) return (S.currentRoomId === r.id) ? S.roomPresence.length : 0;
-      return n;
+      return n === null ? 0 : n;
     }
     function watchRoomPresence(rid){
       if(S.presenceUnsubs[rid]) return;
       S.presenceUnsubs[rid] = db.collection("rooms").doc(rid).collection("presence").onSnapshot(function(q){
-        var now = Date.now(), arr = [];
+        var arr = [];
         q.forEach(function(doc){
           var p = doc.data();
-          var seen = p.lastSeen && p.lastSeen.toDate ? p.lastSeen.toDate().getTime() : now;
+          /* Estricto: sin lastSeen parseable, seen=0 y ese doc no cuenta nunca.
+             Antes un doc sin lastSeen se sellaba como "ahora" en cada snapshot
+             y contaba como en línea para siempre, inflando la tarjeta. */
+          var seen = (p.lastSeen && p.lastSeen.toDate) ? p.lastSeen.toDate().getTime() : 0;
+          if(!(seen > 0) && typeof p.lastSeen === "number") seen = p.lastSeen;
           arr.push({uid:doc.id, seen:seen});
         });
         S.presenceByRoom[rid] = arr;
@@ -930,7 +921,7 @@
           name:r.name, topic:r.topic, official:true, adult:!!r.adult,
           ownerUid:null, ownerName:"PlazaChat", moderators:[],
           rules:RULES_TEMPLATE, country:"", city:"",
-          presenceCount:0, lastMsgAt:null, closed:false, createdAt:TS()
+          lastMsgAt:null, closed:false, createdAt:TS()
         }, {merge:true});
       });
       batch.commit().catch(function(e){ fsErr(e, "seed"); });
@@ -954,27 +945,64 @@
         '<span class="room-side"><span class="presence-n">'+displayPresenceCount(r)+'</span><br/><span class="presence-t">adentro</span></span></button>';
     }
     function renderLobby(){
-      var q = ($("q").value || "").toLowerCase().trim();
+      var qEl = $("q");
+      var qRaw = qEl ? qEl.value.trim() : "";
+      function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+      var qn = norm(qRaw);
       function match(r){
         if(r.closed) return false;
-        if(!q) return true;
-        return (r.name+" "+(r.topic||"")+" "+(r.country||"")+" "+(r.city||"")).toLowerCase().indexOf(q) >= 0;
+        if(!qn) return true;
+        return norm(r.name+" "+(r.topic||"")+" "+(r.country||"")+" "+(r.city||"")+" "+(r.ownerName||"")).indexOf(qn) >= 0;
       }
       var all = Array.from(S.rooms.values()).filter(match);
       var officials = all.filter(function(r){ return r.official; });
       var community = all.filter(function(r){ return !r.official; });
-      var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && (displayPresenceCount(r) > 0); })
-        .sort(function(a,b){ return displayPresenceCount(b) - displayPresenceCount(a); }).slice(0,5);
-      $("top-rooms").innerHTML = used.length ? used.map(roomCard).join("") :
-        '<div class="empty-note">Todavía no hay movimiento en vivo. Entra a una sala y sé el primero: en cuanto alguien platique, aquí se destacan las más usadas.</div>';
-      $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
-        '<div class="empty-note">Cargando las salas oficiales… si tarda, revisa tu conexión.</div>';
-      $("community-rooms").innerHTML = community.length ? community.map(roomCard).join("") :
-        '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</div>';
+      var searching = qn.length > 0;
+      var clearBtn = $("q-clear");
+      if(clearBtn) clearBtn.classList.toggle("hidden", !searching);
+      var status = $("search-status"), emptyBox = $("search-empty");
+      var wrapTop = $("wrap-top-rooms"), wrapOff = $("wrap-official-rooms"), wrapCom = $("wrap-community-rooms");
+      if(searching){
+        /* Buscando: una sola lista de resultados (oficiales + comunidades), sin duplicar en "Las más usadas". */
+        if(wrapTop) wrapTop.classList.add("hidden");
+        var total = all.length;
+        if(status) status.innerHTML = total ?
+          '<strong>' + total + (total===1 ? ' sala encontrada' : ' salas encontradas') + '</strong> para “' + esc(qRaw) + '”. Toca una para entrar.' :
+          'Sin resultados para “' + esc(qRaw) + '”.';
+        if(emptyBox) emptyBox.innerHTML = total ? "" :
+          '<div class="empty-note" style="margin-top:10px">Sin resultados para “' + esc(qRaw) + '”. Prueba con otro nombre, un tema (Gaming, Música…), un país o una ciudad.</div>';
+        if(wrapOff) wrapOff.classList.toggle("hidden", !officials.length);
+        if(wrapCom) wrapCom.classList.toggle("hidden", !community.length);
+        if(officials.length) $("official-rooms").innerHTML = officials.map(roomCard).join("");
+        if(community.length) $("community-rooms").innerHTML = community.map(roomCard).join("");
+      } else {
+        if(wrapTop) wrapTop.classList.remove("hidden");
+        if(wrapOff) wrapOff.classList.remove("hidden");
+        if(wrapCom) wrapCom.classList.remove("hidden");
+        if(emptyBox) emptyBox.innerHTML = "";
+        var totalAll = Array.from(S.rooms.values()).filter(function(r){ return !r.closed; }).length;
+        if(status) status.innerHTML = totalAll ?
+          '<strong>' + totalAll + (totalAll===1 ? ' sala abierta' : ' salas abiertas') + '</strong> · escribe y la lista se filtra <strong>al momento</strong>, sin recargar.' :
+          'Escribe y la lista se filtra <strong>al momento</strong>, sin recargar.';
+        var used = Array.from(S.rooms.values()).filter(function(r){ return !r.closed && (displayPresenceCount(r) > 0); })
+          .sort(function(a,b){ return displayPresenceCount(b) - displayPresenceCount(a); }).slice(0,5);
+        $("top-rooms").innerHTML = used.length ? used.map(roomCard).join("") :
+          '<div class="empty-note">Todavía no hay movimiento en vivo. Entra a una sala y sé el primero: en cuanto alguien platique, aquí se destacan las más usadas.</div>';
+        $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
+          '<div class="empty-note">Cargando las salas oficiales… si tarda, revisa tu conexión.</div>';
+        $("community-rooms").innerHTML = community.length ? community.map(roomCard).join("") :
+          '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</div>';
+      }
       renderRequests();
-      if(typeof renderLobbyStrips==="function") renderLobbyStrips();
     }
     $("q").addEventListener("input", renderLobby);
+    (function(){
+      var clr = $("q-clear");
+      if(clr) clr.addEventListener("click", function(){
+        var inp = $("q"); if(inp){ inp.value = ""; inp.focus(); }
+        renderLobby();
+      });
+    })();
     document.addEventListener("click", function(e){
       var b = e.target.closest("[data-open-room]");
       if(b) openRoom(b.getAttribute("data-open-room"));
@@ -1008,7 +1036,7 @@
     });
     </script>
     <script>
-    /* ================= PESTAÑAS (estilo mIRC) ================= */
+    /* ================= REGISTRO INTERNO DE ABIERTOS / NO LEÍDOS ================= */
     function tabKey(t){ return t.type + ":" + t.id; }
     function addTab(type, id, label){
       var k = type + ":" + id;
@@ -1043,58 +1071,15 @@
         });
       }, function(){});
     }
-    function renderLobbyStrips(){
-      var mr=$("lobby-my-rooms"), md=$("lobby-my-dms"); if(!mr||!md) return;
-      var roomTabs=S.tabs.filter(function(t){return t.type==="room";});
-      var dmTabs=S.tabs.filter(function(t){return t.type==="dm";});
-      mr.innerHTML = roomTabs.length ? roomTabs.map(function(t){ var r=S.rooms.get(t.id); var photo=null; return '<button class="h-chip" type="button" data-open-room="'+esc(t.id)+'">'+(r?roomTile(r):'<span class="avatar" style="background:var(--panel3)">#</span>')+'<span>'+esc(t.label)+'</span>'+(t.unread?'<span class="unread" style="background:var(--pink);border-radius:999px;padding:1px 7px;font-weight:800">'+t.unread+'</span>':"")+'</button>'; }).join("") : '<div class="empty-note" style="flex:1">Aún no tienes salas abiertas. Entra a una y quedará aquí para moverte rápido. Desliza este renglón hacia los lados cuando tengas varias.</div>';
-      if(dmTabs.length){
-        md.innerHTML=dmTabs.map(function(t){ var photo=photoForUid(""); return '<button class="h-chip" type="button" data-open-dm-chip="'+esc(t.id)+'">'+avatarSpan(t.label,t.id,null)+'<span>'+esc(t.label)+'</span>'+(t.unread?'<span class="unread" style="background:var(--pink);border-radius:999px;padding:1px 7px;font-weight:800">'+t.unread+'</span>':"")+'</button>'; }).join("");
-      } else {
-        // mostrar chats aceptados aunque no estén abiertos en pestaña
-        var accepted=Array.from(S.dmChats.values()).filter(function(c){return c.status==="accepted";});
-        md.innerHTML = accepted.length ? accepted.map(function(c){ var other=c.from===S.profile.uid?c.toName:c.fromName; var otherUid=c.members.filter(function(u){return u!==S.profile.uid;})[0]; return '<button class="h-chip" type="button" data-open-dm-chip="'+esc(c.id)+'">'+avatarSpan(other,otherUid,photoForUid(otherUid))+'<span>'+esc(other)+'</span></button>'; }).join("") : '<div class="empty-note" style="flex:1">Sin chats 1 a 1 todavía. Toca a una persona en una sala y pídela. Este renglón también se desliza hacia los lados.</div>';
-      }
-      renderFriends();
-    }
     document.addEventListener("click", function(e){ var b=e.target.closest("[data-open-dm-chip]"); if(b) openDm(b.getAttribute("data-open-dm-chip")); });
+    /* Las pestañas rápidas de abajo y los renglones del lobby se eliminaron:
+       S.tabs sigue existiendo SOLO como registro interno de no leídos (alimenta
+       el badge de Chats del menú principal) y de la sala/chat abierto. Ya no se
+       dibuja ninguna barra de pestañas: cambiar de sala o chat se hace desde las
+       vistas Salas y Chats del menú de abajo. */
     function renderTabs(){
-      var roomsEl=$("tabbar-rooms"), dmsEl=$("tabbar-dms");
-      var lobbyBtn='<button class="tab lobby-tab' + (S.activeTab==="lobby" ? " active" : "") + '" data-tab="lobby" type="button"><span class="tl">⌂ Plaza</span></button>';
-      var roomHtml=lobbyBtn, dmHtml="";
-      var hasDm=false;
-      S.tabs.forEach(function(t){
-        var k = tabKey(t);
-        var btn='<button class="tab' + (S.activeTab===k ? " active" : "") + '" data-tab="'+esc(k)+'" type="button">' +
-          '<span class="tl">' + (t.type==="room" ? "# " : "💬 ") + esc(t.label) + '</span>' +
-          (t.unread ? '<span class="unread">'+t.unread+'</span>' : '') +
-          '<span class="x" data-close-tab="'+esc(k)+'" title="Cerrar pestaña">×</span></button>';
-        if(t.type==="room") roomHtml+=btn; else { dmHtml+=btn; hasDm=true; }
-      });
-      if(!hasDm) dmHtml='<span style="color:var(--muted2);font-size:.82rem;padding:8px 4px;white-space:nowrap">Sin chats 1 a 1 abiertos</span>';
-      if(roomsEl) roomsEl.innerHTML=roomHtml;
-      if(dmsEl) dmsEl.innerHTML=dmHtml;
-      var legacy=$("tabbar"); if(legacy) legacy.innerHTML="";
-      renderLobbyStrips();
+      updateMainNavBadge();
     }
-    $("tabbars").addEventListener("click", function(e){
-      var cx = e.target.closest("[data-close-tab]");
-      if(cx){
-        e.stopPropagation();
-        var parts = cx.getAttribute("data-close-tab").split(":");
-        if(parts[0]==="room" && S.currentRoomId===parts[1]) leaveRoom();
-        if(parts[0]==="dm" && S.currentDmId===parts[1]) leaveDm();
-        removeTab(parts[0], parts.slice(1).join(":"));
-        return;
-      }
-      var tb = e.target.closest("[data-tab]");
-      if(!tb) return;
-      var k = tb.getAttribute("data-tab");
-      if(k === "lobby"){ showLobby(); return; }
-      var parts = k.split(":");
-      if(parts[0]==="room") openRoom(parts.slice(1).join(":"), true);
-      else openDm(parts.slice(1).join(":"));
-    });
     function updateMainNavBadge(){
       var total=0;
       S.tabs.forEach(function(t){ if(t.type==="dm") total+=t.unread||0; });
@@ -1107,8 +1092,6 @@
       document.querySelectorAll("#main-nav [data-nav]").forEach(function(btn){
         btn.classList.toggle("active", btn.getAttribute("data-nav")===S.mainNav);
       });
-      var tb=$("tabbars");
-      if(tb) tb.style.display=(S.mainNav==="salas"||S.mainNav==="chats")?"":"none";
       updateMainNavBadge();
     }
     function setActiveTab(k){
@@ -1278,6 +1261,9 @@
         if(k==="perfil"){ openMyProfile(); return; }
       });
       var chip=document.querySelector(".me-chip"); if(chip){ chip.style.cursor="pointer"; chip.addEventListener("click", function(){ openMyProfile(); }); }
+      /* Sin barra de pestañas, salir es explícito: ← en la sala vuelve a Salas y ← en el 1 a 1 vuelve a Chats. */
+      var rb=$("btn-room-back"); if(rb) rb.addEventListener("click", function(){ showLobby(); });
+      var dbk=$("btn-dm-back"); if(dbk) dbk.addEventListener("click", function(){ showChatsList(); });
     })();
 
     /* ================= SALA: ENTRAR / SALIR ================= */
@@ -1368,11 +1354,9 @@
     function joinPresence(rid){
       var ref = db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid);
       ref.set({name:S.profile.name, num:S.profile.num, isGuest:!!S.profile.isGuest, photo:S.profile.photo||null, lastSeen:TS()}).catch(function(){});
-      /* Solo se suma una vez por sesión en la sala: reentrar sin salir no debe inflar el contador guardado. */
-      if(S.joinedPresenceRid !== rid){
-        S.joinedPresenceRid = rid;
-        db.collection("rooms").doc(rid).update({presenceCount: INC(1)}).catch(function(){});
-      }
+      /* SIN contador guardado: el número de las tarjetas se calcula en vivo contando
+         documentos únicos de esta subcolección presence con lastSeen reciente.
+         Ya no se suma ni se resta ningún presenceCount en el documento de la sala. */
       S.presenceTimer = setInterval(function(){ ref.update({lastSeen:TS()}).catch(function(){}); }, 20000);
     }
     function leaveRoom(){
@@ -1381,20 +1365,12 @@
       if(S.presenceTimer){ clearInterval(S.presenceTimer); S.presenceTimer = null; }
       if(S.tickTimer){ clearInterval(S.tickTimer); S.tickTimer = null; }
       db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid).delete().catch(function(){});
-      if(S.joinedPresenceRid === rid){
-        S.joinedPresenceRid = null;
-        db.collection("rooms").doc(rid).update({presenceCount: INC(-1)}).catch(function(){});
-      }
       S.currentRoomId = null; S.roomDoc = null;
       $("emoji-panel").classList.add("hidden");
     }
     window.addEventListener("beforeunload", function(){
       if(S.currentRoomId){
         db.collection("rooms").doc(S.currentRoomId).collection("presence").doc(S.profile.uid).delete().catch(function(){});
-        if(S.joinedPresenceRid === S.currentRoomId){
-          S.joinedPresenceRid = null;
-          db.collection("rooms").doc(S.currentRoomId).update({presenceCount: INC(-1)}).catch(function(){});
-        }
       }
     });
 
@@ -1754,7 +1730,7 @@
           ownerUid:S.profile.uid, ownerName:S.profile.name, moderators:[],
           rules:$("c-rules").value.trim() || RULES_TEMPLATE,
           country:$("c-country").value.trim(), city:$("c-city").value.trim(),
-          presenceCount:0, lastMsgAt:null, closed:false, createdAt:TS()
+          lastMsgAt:null, closed:false, createdAt:TS()
         };
         db.collection("rooms").doc(id).set(data).then(function(){
           S.rooms.set(id, Object.assign({id:id}, data));
@@ -1798,7 +1774,7 @@
       S.dmUnsub = db.collection("chats").where("members","array-contains", S.profile.uid).onSnapshot(function(q){
         S.dmChats.clear();
         q.forEach(function(d){ S.dmChats.set(d.id, Object.assign({id:d.id}, d.data())); });
-        renderRequests(); renderLobbyStrips(); renderChatsView(); updateMainNavBadge();
+        renderRequests(); renderChatsView(); updateMainNavBadge();
       }, function(e){ fsErr(e, "chats"); });
     }
     function renderRequests(){
