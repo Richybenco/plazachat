@@ -260,9 +260,14 @@
       .ig-actions{display:flex;gap:8px;margin-top:14px}
       .ig-actions .btn{flex:1}
       .chat-row,.friend-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--text);margin-bottom:8px}
-      .chat-row .who,.friend-row .who{flex:1;min-width:0}
-      .chat-row .nm,.friend-row .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .chat-row .who,.friend-row .who{flex:1 1 auto;min-width:0;display:block}
+      .chat-row .nm,.friend-row .nm{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .chat-row .sub,.friend-row .sub{color:var(--muted);font-size:.8rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .friend-row{flex-wrap:nowrap}
+      .friend-row .friend-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:11px;background:none;border:none;color:var(--text);text-align:left;padding:0;cursor:pointer}
+      .friend-row .friend-main .avatar{flex:none}
+      .friend-row .friend-main .who{display:flex;flex-direction:column;min-width:0}
+      .friend-row .friend-dm-btn{flex:0 0 auto;width:auto;white-space:nowrap;margin-left:2px}
 
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(118px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
@@ -826,7 +831,7 @@
           arr.forEach(function(f){
             var st=S.friendStatus.get(f.uid); var photo=(st&&st.photo)||f.photo||null;
             var on = st ? st.online : false; var last = st ? (st.lastSeen?fmtTime(st.lastSeen):"") : "";
-            h2+='<div class="friend-row"><button type="button" data-friend="'+esc(f.uid)+'" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:none;border:none;color:var(--text);text-align:left;padding:0">'+avatarSpan(f.name,f.uid,photo)+'<span class="who"><span class="nm">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span class="sub" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(on?"":" off")+'"></span>'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></button><button class="btn btn-small btn-green" type="button" data-friend-dm="'+esc(f.uid)+'" data-friend-dm-name="'+esc(f.name||"")+'">💬 1 a 1</button></div>';
+            h2+='<div class="friend-row"><button class="friend-main" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,photo)+'<span class="who"><span class="nm">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span class="sub" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(on?"":" off")+'"></span>'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></button><button class="btn btn-small btn-green friend-dm-btn" type="button" data-friend-dm="'+esc(f.uid)+'" data-friend-dm-name="'+esc(f.name||"")+'">💬 1 a 1</button></div>';
           });
           full.innerHTML=h2;
         }
