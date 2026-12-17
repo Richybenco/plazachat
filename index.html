@@ -124,12 +124,6 @@
       .badge-mod{background:rgba(56,189,248,.14); color:var(--cyan); border:1px solid rgba(56,189,248,.4)}
       .empty-note{color:var(--muted); background:var(--panel); border:1px dashed var(--line2); border-radius:14px; padding:16px; line-height:1.55; font-size:.94rem}
       .conn-note{background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.4); color:#fde68a; border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.5; margin-bottom:14px}
-      .create-cta{
-        width:100%; margin-top:14px; background:linear-gradient(135deg, rgba(163,230,53,.16), rgba(163,230,53,.05));
-        border:1px solid rgba(163,230,53,.45); color:var(--text); border-radius:14px; padding:16px; text-align:left;
-      }
-      .create-cta .t{font-weight:800; font-size:1.05rem}
-      .create-cta .s{color:var(--muted); font-size:.88rem; margin-top:3px; line-height:1.5}
       .req-card{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid rgba(244,114,182,.4); border-radius:14px; padding:12px 14px; margin-bottom:10px}
       .req-card .who{flex:1; min-width:0}
       .plans-teaser{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; line-height:1.6; color:var(--muted); font-size:.93rem}
@@ -185,12 +179,33 @@
       .person .ps{color:var(--muted2); font-size:.76rem; font-family:"IBM Plex Mono",monospace}
       .dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:none}
 
-      /* ---------- Pestañas abajo (mIRC) ---------- */
+      /* ---------- Pestañas abajo (mIRC) : 2 renglones con scroll lateral ---------- */
+      #tabbars{flex:none;background:#05090f;border-top:1px solid var(--line);padding:6px 8px calc(7px + var(--bottom-pad))}
+      .tabbar-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+      .tabbar-row:last-child{margin-bottom:0}
+      .tabbar-label{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;color:var(--muted2);width:44px;text-transform:uppercase;line-height:1.2}
+      .tab-strip{flex:1;display:flex;gap:6px;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+      .tab-strip::-webkit-scrollbar{display:none}
       nav#tabbar{
         flex:none; display:flex; gap:6px; align-items:stretch; overflow-x:auto; scrollbar-width:none;
         background:#05090f; border-top:1px solid var(--line); padding:7px 8px calc(7px + var(--bottom-pad));
       }
       nav#tabbar::-webkit-scrollbar{display:none}
+      .avatar img,.avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+      .msg-avatar{width:26px;height:26px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;color:#0a0f1c;vertical-align:-7px;margin-right:6px;overflow:hidden;background:var(--panel3)}
+      .msg-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+      .online-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;flex:none;box-shadow:0 0 0 2px rgba(34,197,94,.22)}
+      .online-dot.off{background:#64748b;box-shadow:none}
+      .online-txt{font-size:.78rem;color:var(--muted)}
+      .online-txt.on{color:#86efac}
+      .profile-hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+      .profile-avatar-lg{width:76px;height:76px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.9rem;color:#0a0f1c;overflow:hidden;background:var(--panel3)}
+      .profile-avatar-lg img{width:100%;height:100%;object-fit:cover;display:block}
+      .friend-card{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--text);margin-bottom:8px}
+      .h-scroll-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .h-scroll-row::-webkit-scrollbar{display:none}
+      .h-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;text-align:center;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;font-size:.74rem;line-height:1.25}
+      .h-chip .avatar{width:40px;height:40px;font-size:1rem}
       .tab{
         flex:none; display:flex; align-items:center; gap:7px; max-width:190px;
         background:var(--panel); border:1px solid var(--line2); color:var(--muted);
@@ -222,8 +237,35 @@
       .plan-card .p{color:var(--green); font-weight:800; font-size:1.15rem}
       .plan-card p{color:var(--muted); font-size:.9rem; line-height:1.55; margin:6px 0 10px}
 
+      /* ---------- Menú principal abajo (5 accesos) ---------- */
+      #main-nav{flex:none;display:flex;align-items:stretch;background:#05090f;border-top:1px solid var(--line2);padding:6px 6px calc(6px + var(--bottom-pad));gap:2px;position:relative;z-index:20}
+      .main-nav-btn{flex:1;background:transparent;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px 5px;border-radius:12px;font-size:.68rem;font-weight:700;letter-spacing:.02em;min-height:52px;position:relative}
+      .main-nav-btn .ic{font-size:1.28rem;line-height:1}
+      .main-nav-btn.active{color:var(--green);background:rgba(163,230,53,.09)}
+      .main-nav-btn .nav-badge{position:absolute;top:4px;right:calc(50% - 22px);background:var(--pink);color:#2b0a1c;font-size:.64rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+      .main-nav-create{flex:1;background:transparent;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.68rem;font-weight:700;padding:2px}
+      .main-nav-create .plus{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--green-ink);display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(163,230,53,.35);border:3px solid #05090f;margin-top:-18px}
+      .main-nav-create:active .plus{transform:scale(.96)}
+      /* ---------- Perfil tipo Instagram ---------- */
+      .ig-head{display:flex;gap:18px;align-items:center}
+      .ig-avatar{width:86px;height:86px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.1rem;color:#0a0f1c;overflow:hidden;background:var(--panel3);border:3px solid rgba(163,230,53,.55);padding:3px}
+      .ig-avatar .inner{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+      .ig-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+      .ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center;gap:8px}
+      .ig-stats b{display:block;font-size:1.15rem}
+      .ig-stats span{font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+      .ig-name{font-weight:800;font-size:1.05rem;margin-top:14px}
+      .ig-meta{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:2px}
+      .ig-bio{font-size:.94rem;line-height:1.55;margin-top:6px;white-space:pre-wrap}
+      .ig-actions{display:flex;gap:8px;margin-top:14px}
+      .ig-actions .btn{flex:1}
+      .chat-row,.friend-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--text);margin-bottom:8px}
+      .chat-row .who,.friend-row .who{flex:1;min-width:0}
+      .chat-row .nm,.friend-row .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .chat-row .sub,.friend-row .sub{color:var(--muted);font-size:.8rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
       /* toast */
-      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--tab-h) + var(--bottom-pad) + 18px); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
+      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(118px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
       .toast.err-t{border-color:rgba(251,113,133,.55)}
       .toast.ok-t{border-color:rgba(163,230,53,.55)}
@@ -295,7 +337,16 @@
 
           <div id="requests-box"></div>
 
-          <div class="plans-teaser" style="margin-bottom:4px"><strong>💬 Chat 1 a 1:</strong> dentro de cualquier sala, toca el mensaje o el nombre de una persona y elige <strong>«Pedir chat 1 a 1»</strong>. Si acepta, el chat aparece en las pestañas de abajo y dura 48 h. Ahí también puedes mandar fotos con 📷.<br/><strong>＋ Crear sala:</strong> baja hasta «Comunidades de la gente» y toca <strong>«Crea tu comunidad pública»</strong>.</div>
+          <div class="sec-title">Mis salas abiertas · desliza →</div>
+          <div id="lobby-my-rooms" class="h-scroll-row"><div class="empty-note" style="flex:1">Aún no tienes salas abiertas. Entra a una y quedará aquí para moverte rápido.</div></div>
+
+          <div class="sec-title">Mis chats 1 a 1 · desliza →</div>
+          <div id="lobby-my-dms" class="h-scroll-row"><div class="empty-note" style="flex:1">Sin chats 1 a 1 todavía. Toca a una persona en una sala y pídela.</div></div>
+
+          <div class="sec-title">Amigos · se quedan guardados</div>
+          <div id="friends-box"><div class="empty-note">Todavía no tienes amigos guardados. En una sala toca el nombre de alguien → <strong>Ver perfil</strong> → <strong>Agregar a amigos</strong>. Tus amigos no se borran con el temporizador: quedan en tu cuenta.</div></div>
+
+          <div class="plans-teaser" style="margin:14px 0 4px"><strong>💬 Chat 1 a 1:</strong> dentro de cualquier sala, toca el mensaje o el nombre de una persona y elige <strong>«Pedir chat 1 a 1»</strong>. Si acepta, el chat aparece en <strong>Chats</strong> del menú de abajo y dura 48 h. Ahí también puedes mandar fotos con 📷. Para crear tu sala usa el botón central <strong>＋ Crear sala</strong> del menú de abajo.</div>
 
           <div class="sec-title">Las más usadas</div>
           <div id="top-rooms" class="room-list"></div>
@@ -309,10 +360,6 @@
 
           <div class="sec-title">Comunidades de la gente</div>
           <div id="community-rooms" class="room-list"></div>
-          <button class="create-cta" id="btn-create-room" type="button">
-            <div class="t">＋ Crea tu comunidad pública</div>
-            <div class="s">Tu sala, tus reglas, tus moderadores. Pensada para creadores: reúne aquí a tu gente de TikTok, YouTube o Facebook sin links de invitación ni servidores complicados. Al crearla aceptas moderarla tú.</div>
-          </button>
 
           <div class="sec-title">Planes (muy pronto, sin cobros todavía)</div>
           <div class="plans-teaser">
@@ -365,6 +412,26 @@
           </div>
         </div>
 
+        <!-- CHATS (lista 1 a 1) -->
+        <div id="view-chats" class="view hidden">
+          <div class="lobby-head"><h1>Chats 1 a 1</h1><p>Tus conversaciones privadas. Se borran a las <strong style="color:var(--text)">48 horas</strong>. Toca una para seguir platicando o acepta una solicitud.</p></div>
+          <div id="chats-requests"></div>
+          <div class="sec-title">Conversaciones</div>
+          <div id="chats-list"></div>
+          <div class="plans-teaser" style="margin-top:14px"><strong>¿Quieres un chat nuevo?</strong> Entra a una sala, toca el nombre o la foto de una persona y elige <strong>Ver perfil → Pedir chat 1 a 1</strong>. También desde Amigos tienes botón directo.</div>
+        </div>
+
+        <!-- AMIGOS -->
+        <div id="view-friends" class="view hidden">
+          <div class="lobby-head"><h1>Amigos</h1><p>Se quedan guardados en tu cuenta, no se borran con el temporizador de los mensajes. El punto verde es que está en línea ahora.</p></div>
+          <div id="friends-list-full"></div>
+        </div>
+
+        <!-- PERFIL TIPO INSTAGRAM -->
+        <div id="view-profile" class="view hidden">
+          <div id="profile-content"><div class="empty-note">Cargando perfil…</div></div>
+        </div>
+
         <!-- DM -->
         <div id="view-dm" class="hidden" style="height:100%">
           <div class="chat-wrap">
@@ -389,7 +456,24 @@
         </div>
       </main>
 
-      <nav id="tabbar" aria-label="Pestañas abiertas"></nav>
+      <div id="tabbars" aria-label="Salas y chats abiertos">
+        <div class="tabbar-row">
+          <span class="tabbar-label">Salas →</span>
+          <div class="tab-strip" id="tabbar-rooms"></div>
+        </div>
+        <div class="tabbar-row">
+          <span class="tabbar-label">1 a 1 →</span>
+          <div class="tab-strip" id="tabbar-dms"></div>
+        </div>
+      </div>
+      <nav id="tabbar" class="hidden" aria-hidden="true"></nav>
+      <nav id="main-nav" aria-label="Menú principal">
+        <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
+        <button class="main-nav-btn" type="button" data-nav="chats"><span class="ic">💬</span><span>Chats</span><span class="nav-badge hidden" id="nav-chats-badge">0</span></button>
+        <button class="main-nav-create" type="button" data-nav="crear" aria-label="Crear sala nueva"><span class="plus">＋</span><span>Crear sala</span></button>
+        <button class="main-nav-btn" type="button" data-nav="amigos"><span class="ic">👥</span><span>Amigos</span></button>
+        <button class="main-nav-btn" type="button" data-nav="perfil"><span class="ic">👤</span><span>Perfil</span></button>
+      </nav>
     </section>
 
     <div id="modal-root"></div>
@@ -457,7 +541,10 @@
       roomMsgs:[], roomPresence:[], myRoomMute:null, roomDoc:null,
       dmChats:new Map(), dmUnsub:null, dmMsgs:[], currentDmId:null,
       tabWatchers:{}, blocks:new Set(), acceptedRules:new Set(),
-      faltas:0, panelMode:"emojis", pendingRoom:null
+      faltas:0, panelMode:"emojis", pendingRoom:null,
+      friends:new Map(), friendStatus:new Map(), friendUnsubs:{}, friendsUnsub:null,
+      heartbeatTimer:null, dmPartnerPhoto:null, dmMsgUnsub:null,
+      mainNav:"salas", viewingProfileUid:null, viewingProfileFallback:null, profileFriendsCache:[]
     };
 
     function $(id){ return document.getElementById(id); }
@@ -491,6 +578,60 @@
       return roomId ? PUBLIC_BASE + "?sala=" + encodeURIComponent(roomId) : PUBLIC_BASE;
     }
     function isValidImg(s){ return typeof s === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=\s]+$/.test(s) && s.length < 1200000; }
+    function isValidPhoto(s){ return isValidImg(s); }
+    function avatarInner(name, uid, photo){
+      if(isValidPhoto(photo)) return '<img src="'+esc(photo)+'" alt="" />';
+      return esc(initials(name||"?"));
+    }
+    function avatarSpan(name, uid, photo, cls){
+      var bg = isValidPhoto(photo) ? "transparent" : colorFromUid(uid||name||"?");
+      return '<span class="'+(cls||"avatar")+'" style="background:'+bg+'">'+avatarInner(name, uid, photo)+'</span>';
+    }
+    function msgAvatar(name, uid, photo){
+      var bg = isValidPhoto(photo) ? "transparent" : colorFromUid(uid||name||"?");
+      return '<span class="msg-avatar" style="background:'+bg+'">'+avatarInner(name, uid, photo)+'</span>';
+    }
+    function photoForUid(uid){
+      if(!uid) return null;
+      if(S.profile && uid===S.profile.uid && S.profile.photo) return S.profile.photo;
+      var pres = (S.roomPresence||[]).filter(function(p){return p.uid===uid;})[0];
+      if(pres && pres.photo) return pres.photo;
+      var fs = S.friendStatus.get(uid); if(fs && fs.photo) return fs.photo;
+      var fr = S.friends.get(uid); if(fr && fr.photo) return fr.photo;
+      return null;
+    }
+    function onlineInfoFor(uid){
+      if(S.profile && uid===S.profile.uid) return {online:true, lastSeen:null};
+      var st = S.friendStatus.get(uid);
+      if(st) return st;
+      var pres = (S.roomPresence||[]).filter(function(p){return p.uid===uid;})[0];
+      if(pres) return {online:true, lastSeen:pres.lastSeen||null};
+      return null;
+    }
+    function onlineHtml(uid){
+      var info = onlineInfoFor(uid);
+      if(!info) return '<span class="online-txt">Estado no disponible</span>';
+      if(info.online) return '<span class="online-dot"></span> <span class="online-txt on">En línea</span>';
+      var t = info.lastSeen ? fmtTime(info.lastSeen) : "";
+      return '<span class="online-dot off"></span> <span class="online-txt">Últ. vez '+(t?esc(t):"hace rato")+'</span>';
+    }
+    function compressProfilePhoto(file, cb){
+      if(!file || !/^image\//.test(file.type||"")){ toast("Elige una imagen válida.", "err"); return; }
+      var url = URL.createObjectURL(file); var img = new Image();
+      img.onload = function(){
+        try{
+          var size=256; var canvas=document.createElement("canvas"); canvas.width=size; canvas.height=size;
+          var ctx=canvas.getContext("2d"); var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+          var side=Math.min(w,h); var sx=(w-side)/2, sy=(h-side)/2;
+          ctx.drawImage(img,sx,sy,side,side,0,0,size,size); URL.revokeObjectURL(url);
+          var dataUrl=canvas.toDataURL("image/jpeg",0.82);
+          if(dataUrl.length>400000) dataUrl=canvas.toDataURL("image/jpeg",0.62);
+          cb(dataUrl);
+        }catch(e){ toast("No se pudo procesar esa foto.", "err"); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); toast("No se pudo leer esa imagen.", "err"); };
+      img.src=url;
+    }
     function copyText(txt, okMsg){
       function done(){ toast(okMsg || "Link copiado. Pégalo donde quieras compartirlo.", "ok"); }
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -590,20 +731,125 @@
       }).catch(function(){});
     }
 
+    function updateMeChip(){
+      if(!S.profile) return;
+      $("me-name").textContent = S.profile.name;
+      $("me-num").textContent = "#" + S.profile.num;
+      var av=$("me-avatar");
+      if(isValidPhoto(S.profile.photo)){ av.innerHTML='<img src="'+esc(S.profile.photo)+'" alt="" />'; av.style.background="transparent"; }
+      else { av.textContent = initials(S.profile.name); av.style.background = colorFromUid(S.profile.uid); }
+      $("me-guest").classList.toggle("hidden", !S.profile.isGuest);
+    }
+    function setOnlineFlag(on){
+      if(!S.profile || !FB_OK) return;
+      db.collection("profiles").doc(S.profile.uid).set({online:!!on, lastSeen:TS()}, {merge:true}).catch(function(){});
+    }
+    function startHeartbeat(){
+      setOnlineFlag(true);
+      if(S.heartbeatTimer) clearInterval(S.heartbeatTimer);
+      S.heartbeatTimer=setInterval(function(){ if(!document.hidden) setOnlineFlag(true); }, 30000);
+    }
+    document.addEventListener("visibilitychange", function(){
+      if(!S.profile) return;
+      if(document.hidden) setOnlineFlag(false); else setOnlineFlag(true);
+    });
+    window.addEventListener("beforeunload", function(){ /* best effort */ try{ if(S.profile) setOnlineFlag(false); }catch(e){} });
     function enterApp(){
       $("entry").classList.add("hidden");
       $("app").classList.remove("hidden");
-      $("me-name").textContent = S.profile.name;
-      $("me-num").textContent = "#" + S.profile.num;
-      $("me-avatar").textContent = initials(S.profile.name);
-      $("me-avatar").style.background = colorFromUid(S.profile.uid);
-      $("me-guest").classList.toggle("hidden", !S.profile.isGuest);
+      updateMeChip();
+      startHeartbeat();
+      loadFriends();
       if(!S.roomsLoaded) watchRooms();
       watchDmChats();
       renderTabs();
+      renderLobbyStrips();
       var salaParam = new URLSearchParams(location.search).get("sala");
       if(salaParam) S.pendingRoom = salaParam;
       maybeOpenPendingRoom();
+    }
+
+    /* ================= AMIGOS PERSISTENTES + ESTADO ================= */
+    function loadFriends(){
+      if(S.friendsUnsub || !S.profile) return;
+      S.friendsUnsub = db.collection("friends").doc(S.profile.uid).collection("list").onSnapshot(function(q){
+        S.friends.clear();
+        q.forEach(function(d){ S.friends.set(d.id, Object.assign({uid:d.id}, d.data())); watchFriendStatus(d.id); });
+        // limpiar watchers de ex-amigos
+        Object.keys(S.friendUnsubs).forEach(function(uid){ if(!S.friends.has(uid)){ try{S.friendUnsubs[uid]();}catch(e){} delete S.friendUnsubs[uid]; S.friendStatus.delete(uid); } });
+        renderFriends(); renderLobbyStrips();
+      }, function(e){ console.warn("friends", e); });
+    }
+    function watchFriendStatus(uid){
+      if(S.friendUnsubs[uid]) return;
+      S.friendUnsubs[uid]=db.collection("profiles").doc(uid).onSnapshot(function(snap){
+        if(snap.exists){ var d=snap.data(); S.friendStatus.set(uid,{online:!!d.online,lastSeen:d.lastSeen||null,photo:d.photo||null,name:d.name,num:d.num}); }
+        renderFriends();
+      }, function(){});
+    }
+    function isFriend(uid){ return S.friends.has(uid); }
+    function addFriend(target){
+      if(!target || !target.uid || target.uid===S.profile.uid) return;
+      var data={name:target.name||"Usuario", num:target.num||"", photo: photoForUid(target.uid) || target.photo || null, addedAt:TS()};
+      db.collection("friends").doc(S.profile.uid).collection("list").doc(target.uid).set(data,{merge:true})
+        .then(function(){ toast((target.name||"Usuario")+" ahora es tu amigo. Queda guardado en tu cuenta.", "ok"); renderFriends(); })
+        .catch(function(e){ fsErr(e,"amigos"); toast("No se pudo guardar el amigo. Revisa tu conexión.", "err"); });
+    }
+    function removeFriend(uid, name){
+      db.collection("friends").doc(S.profile.uid).collection("list").doc(uid).delete()
+        .then(function(){ toast("Quitaste a "+(name||"esta persona")+" de tus amigos.", "ok"); renderFriends(); })
+        .catch(function(){ toast("No se pudo quitar.", "err"); });
+    }
+    function renderFriends(){
+      var box=$("friends-box"); if(!S.profile) return;
+      var arr=Array.from(S.friends.values());
+      arr.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
+      var emptyHtml='<div class="empty-note">Todavía no tienes amigos guardados. En una sala toca el nombre de alguien → <strong>Ver perfil</strong> → <strong>Agregar a amigos</strong>. Tus amigos no se borran con el temporizador: quedan en tu cuenta.</div>';
+      if(box){
+        if(!arr.length){ box.innerHTML=emptyHtml; }
+        else{
+          var html="";
+          arr.forEach(function(f){
+            var st=S.friendStatus.get(f.uid); var photo=(st&&st.photo)||f.photo||null;
+            var on = st ? st.online : false; var last = st ? (st.lastSeen?fmtTime(st.lastSeen):"") : "";
+            html+='<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,photo)+'<span style="flex:1;min-width:0"><span style="font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.78rem">#'+esc(f.num||"")+'</span></span><span style="display:flex;align-items:center;gap:6px;margin-top:3px"><span class="online-dot'+(on?"":" off")+'"></span><span class="online-txt'+(on?" on":"")+'">'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></span><span style="color:var(--muted)">›</span></button>';
+          });
+          box.innerHTML=html;
+        }
+      }
+      // Vista Amigos completa
+      var full=$("friends-list-full");
+      if(full){
+        if(!arr.length){ full.innerHTML=emptyHtml; }
+        else{
+          var h2="";
+          arr.forEach(function(f){
+            var st=S.friendStatus.get(f.uid); var photo=(st&&st.photo)||f.photo||null;
+            var on = st ? st.online : false; var last = st ? (st.lastSeen?fmtTime(st.lastSeen):"") : "";
+            h2+='<div class="friend-row"><button type="button" data-friend="'+esc(f.uid)+'" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:none;border:none;color:var(--text);text-align:left;padding:0">'+avatarSpan(f.name,f.uid,photo)+'<span class="who"><span class="nm">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span class="sub" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(on?"":" off")+'"></span>'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></button><button class="btn btn-small btn-green" type="button" data-friend-dm="'+esc(f.uid)+'" data-friend-dm-name="'+esc(f.name||"")+'">💬 1 a 1</button></div>';
+          });
+          full.innerHTML=h2;
+        }
+      }
+      if(typeof renderChatsView==="function") renderChatsView();
+      if(typeof updateMainNavBadge==="function") updateMainNavBadge();
+    }
+    document.addEventListener("click", function(e){
+      var dmBtn=e.target.closest("[data-friend-dm]"); if(dmBtn){ e.stopPropagation(); requestDm({uid:dmBtn.getAttribute("data-friend-dm"), name:dmBtn.getAttribute("data-friend-dm-name")}); return; }
+      var fb=e.target.closest("[data-friend]"); if(fb){ var uid=fb.getAttribute("data-friend"); var f=S.friends.get(uid); if(f) openUserProfile(uid, f.name, f.num, f.photo); else openUserProfile(uid,"Usuario","",""); }
+    });
+    function openUserProfile(uid, nameFallback, numFallback, photoFallback){
+      if(uid===S.profile.uid){ openMyProfile(); return; }
+      S.viewingProfileUid=uid;
+      S.viewingProfileFallback={name:nameFallback||"Usuario", num:numFallback||"", photo:photoFallback||null};
+      if(typeof showProfileView==="function") showProfileView();
+      else toast("Abre el perfil desde el menú de abajo.", "ok");
+    }
+    function openMyProfile(){
+      if(!S.profile) return;
+      S.viewingProfileUid=S.profile.uid;
+      S.viewingProfileFallback=null;
+      if(typeof showProfileView==="function") showProfileView();
     }
 
     /* ================= SALAS / LOBBY ================= */
@@ -667,8 +913,9 @@
       $("official-rooms").innerHTML = officials.length ? officials.map(roomCard).join("") :
         '<div class="empty-note">Cargando las salas oficiales… si tarda, revisa tu conexión.</div>';
       $("community-rooms").innerHTML = community.length ? community.map(roomCard).join("") :
-        '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón de abajo: tú pones las reglas y tú la moderas.</div>';
+        '<div class="empty-note">Aún no hay comunidades creadas por la gente. Crea la primera con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</div>';
       renderRequests();
+      if(typeof renderLobbyStrips==="function") renderLobbyStrips();
     }
     $("q").addEventListener("input", renderLobby);
     document.addEventListener("click", function(e){
@@ -683,6 +930,7 @@
       }
     }
     $("btn-share-app").addEventListener("click", function(){ copyText(shareLink(null), "Link de PlazaChat copiado. Compártelo para invitar a tu grupo."); });
+    // La creación de salas vive SOLO en el botón central ＋ del menú principal (ver wiring en el segundo script).
     $("btn-plans").addEventListener("click", openPlans);
     function openPlans(){
       openModal(
@@ -738,18 +986,41 @@
         });
       }, function(){});
     }
+    function renderLobbyStrips(){
+      var mr=$("lobby-my-rooms"), md=$("lobby-my-dms"); if(!mr||!md) return;
+      var roomTabs=S.tabs.filter(function(t){return t.type==="room";});
+      var dmTabs=S.tabs.filter(function(t){return t.type==="dm";});
+      mr.innerHTML = roomTabs.length ? roomTabs.map(function(t){ var r=S.rooms.get(t.id); var photo=null; return '<button class="h-chip" type="button" data-open-room="'+esc(t.id)+'">'+(r?roomTile(r):'<span class="avatar" style="background:var(--panel3)">#</span>')+'<span>'+esc(t.label)+'</span>'+(t.unread?'<span class="unread" style="background:var(--pink);border-radius:999px;padding:1px 7px;font-weight:800">'+t.unread+'</span>':"")+'</button>'; }).join("") : '<div class="empty-note" style="flex:1">Aún no tienes salas abiertas. Entra a una y quedará aquí para moverte rápido. Desliza este renglón hacia los lados cuando tengas varias.</div>';
+      if(dmTabs.length){
+        md.innerHTML=dmTabs.map(function(t){ var photo=photoForUid(""); return '<button class="h-chip" type="button" data-open-dm-chip="'+esc(t.id)+'">'+avatarSpan(t.label,t.id,null)+'<span>'+esc(t.label)+'</span>'+(t.unread?'<span class="unread" style="background:var(--pink);border-radius:999px;padding:1px 7px;font-weight:800">'+t.unread+'</span>':"")+'</button>'; }).join("");
+      } else {
+        // mostrar chats aceptados aunque no estén abiertos en pestaña
+        var accepted=Array.from(S.dmChats.values()).filter(function(c){return c.status==="accepted";});
+        md.innerHTML = accepted.length ? accepted.map(function(c){ var other=c.from===S.profile.uid?c.toName:c.fromName; var otherUid=c.members.filter(function(u){return u!==S.profile.uid;})[0]; return '<button class="h-chip" type="button" data-open-dm-chip="'+esc(c.id)+'">'+avatarSpan(other,otherUid,photoForUid(otherUid))+'<span>'+esc(other)+'</span></button>'; }).join("") : '<div class="empty-note" style="flex:1">Sin chats 1 a 1 todavía. Toca a una persona en una sala y pídela. Este renglón también se desliza hacia los lados.</div>';
+      }
+      renderFriends();
+    }
+    document.addEventListener("click", function(e){ var b=e.target.closest("[data-open-dm-chip]"); if(b) openDm(b.getAttribute("data-open-dm-chip")); });
     function renderTabs(){
-      var html = '<button class="tab lobby-tab' + (S.activeTab==="lobby" ? " active" : "") + '" data-tab="lobby" type="button"><span class="tl">⌂ Plaza</span></button>';
+      var roomsEl=$("tabbar-rooms"), dmsEl=$("tabbar-dms");
+      var lobbyBtn='<button class="tab lobby-tab' + (S.activeTab==="lobby" ? " active" : "") + '" data-tab="lobby" type="button"><span class="tl">⌂ Plaza</span></button>';
+      var roomHtml=lobbyBtn, dmHtml="";
+      var hasDm=false;
       S.tabs.forEach(function(t){
         var k = tabKey(t);
-        html += '<button class="tab' + (S.activeTab===k ? " active" : "") + '" data-tab="'+esc(k)+'" type="button">' +
+        var btn='<button class="tab' + (S.activeTab===k ? " active" : "") + '" data-tab="'+esc(k)+'" type="button">' +
           '<span class="tl">' + (t.type==="room" ? "# " : "💬 ") + esc(t.label) + '</span>' +
           (t.unread ? '<span class="unread">'+t.unread+'</span>' : '') +
           '<span class="x" data-close-tab="'+esc(k)+'" title="Cerrar pestaña">×</span></button>';
+        if(t.type==="room") roomHtml+=btn; else { dmHtml+=btn; hasDm=true; }
       });
-      $("tabbar").innerHTML = html;
+      if(!hasDm) dmHtml='<span style="color:var(--muted2);font-size:.82rem;padding:8px 4px;white-space:nowrap">Sin chats 1 a 1 abiertos</span>';
+      if(roomsEl) roomsEl.innerHTML=roomHtml;
+      if(dmsEl) dmsEl.innerHTML=dmHtml;
+      var legacy=$("tabbar"); if(legacy) legacy.innerHTML="";
+      renderLobbyStrips();
     }
-    $("tabbar").addEventListener("click", function(e){
+    $("tabbars").addEventListener("click", function(e){
       var cx = e.target.closest("[data-close-tab]");
       if(cx){
         e.stopPropagation();
@@ -767,20 +1038,190 @@
       if(parts[0]==="room") openRoom(parts.slice(1).join(":"), true);
       else openDm(parts.slice(1).join(":"));
     });
+    function updateMainNavBadge(){
+      var total=0;
+      S.tabs.forEach(function(t){ if(t.type==="dm") total+=t.unread||0; });
+      Array.from(S.dmChats.values()).forEach(function(c){ if(c.status==="pending" && c.to===S.profile.uid) total++; });
+      var b=$("nav-chats-badge"); if(!b) return;
+      b.textContent=total>99?"99+":String(total);
+      b.classList.toggle("hidden", total===0);
+    }
+    function updateMainNavUI(){
+      document.querySelectorAll("#main-nav [data-nav]").forEach(function(btn){
+        btn.classList.toggle("active", btn.getAttribute("data-nav")===S.mainNav);
+      });
+      var tb=$("tabbars");
+      if(tb) tb.style.display=(S.mainNav==="salas"||S.mainNav==="chats")?"":"none";
+      updateMainNavBadge();
+    }
     function setActiveTab(k){
       S.activeTab = k;
       var t = S.tabs.filter(function(x){ return tabKey(x)===k; })[0];
       if(t){ t.unread = 0; t.lastRead = Date.now(); }
+      if(k==="lobby" || k.indexOf("room:")===0) S.mainNav="salas";
+      else if(k.indexOf("dm:")===0 || k==="chats") S.mainNav="chats";
+      else if(k==="friends") S.mainNav="amigos";
+      else if(k==="profile") S.mainNav="perfil";
       $("view-lobby").classList.toggle("hidden", k !== "lobby");
       $("view-room").classList.toggle("hidden", !(k.indexOf("room:")===0));
       $("view-dm").classList.toggle("hidden", !(k.indexOf("dm:")===0));
+      var vc=$("view-chats"); if(vc) vc.classList.toggle("hidden", k!=="chats");
+      var vf=$("view-friends"); if(vf) vf.classList.toggle("hidden", k!=="friends");
+      var vp=$("view-profile"); if(vp) vp.classList.toggle("hidden", k!=="profile");
+      var views=$("views"); if(views) views.scrollTop=0;
+      updateMainNavUI();
       renderTabs();
+      if(k==="chats") renderChatsView();
+      if(k==="friends") renderFriends();
     }
     function showLobby(){
       if(S.currentRoomId) leaveRoom();
       if(S.currentDmId) leaveDm();
       setActiveTab("lobby");
     }
+    function showChatsList(){
+      if(S.currentRoomId) leaveRoom();
+      if(S.currentDmId){ leaveDm(); }
+      setActiveTab("chats");
+    }
+    function showFriendsView(){
+      if(S.currentRoomId) leaveRoom();
+      if(S.currentDmId) leaveDm();
+      setActiveTab("friends");
+    }
+    /* ---------- Vista Chats ---------- */
+    function renderChatsView(){
+      var list=$("chats-list"), reqBox=$("chats-requests");
+      if(!list || !S.profile) return;
+      var chats=Array.from(S.dmChats.values());
+      var pending=chats.filter(function(c){ return c.status==="pending" && c.to===S.profile.uid; });
+      var outgoing=chats.filter(function(c){ return c.status==="pending" && c.from===S.profile.uid; });
+      var accepted=chats.filter(function(c){ return c.status==="accepted"; });
+      if(reqBox){
+        var rh="";
+        if(pending.length){
+          rh+='<div class="sec-title">Solicitudes pendientes</div>';
+          pending.forEach(function(c){
+            rh+='<div class="req-card">'+avatarSpan(c.fromName,c.from,photoForUid(c.from))+'<span class="who"><strong>'+esc(c.fromName)+'</strong> quiere platicar contigo 1 a 1</span><button class="btn btn-small btn-pink" data-accept-dm="'+esc(c.id)+'" type="button">Aceptar</button><button class="btn btn-small" data-reject-dm="'+esc(c.id)+'" type="button">No</button></div>';
+          });
+        }
+        if(outgoing.length){
+          rh+='<div class="sec-title">Esperando respuesta</div>';
+          outgoing.forEach(function(c){ rh+='<div class="req-card">'+avatarSpan(c.toName,c.to,photoForUid(c.to))+'<span class="who">Le pediste chat a <strong>'+esc(c.toName)+'</strong>. Espera a que acepte.</span></div>'; });
+        }
+        reqBox.innerHTML=rh;
+      }
+      if(!accepted.length){ list.innerHTML='<div class="empty-note">Sin conversaciones todavía. Desde una sala o desde Amigos, toca a una persona y elige «Pedir chat 1 a 1».</div>'; }
+      else{
+        list.innerHTML=accepted.map(function(c){
+          var otherUid=c.members.filter(function(u){ return u!==S.profile.uid; })[0];
+          var other=c.from===S.profile.uid?c.toName:c.fromName;
+          var tab=S.tabs.filter(function(t){ return t.type==="dm" && t.id===c.id; })[0];
+          var un=tab?(tab.unread||0):0;
+          var info=onlineInfoFor(otherUid); var onTxt=info?(info.online?"En línea":"Últ. vez "+(info.lastSeen?fmtTime(info.lastSeen):"hace rato")):"Toca para abrir el chat";
+          return '<div class="chat-row"><button type="button" data-open-dm-chip="'+esc(c.id)+'" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:none;border:none;color:var(--text);text-align:left;padding:0">'+avatarSpan(other,otherUid,photoForUid(otherUid))+'<span class="who"><span class="nm">'+esc(other)+'</span><span class="sub" style="display:block">'+esc(onTxt)+' · se borra en 48 h</span></span>'+(un?'<span class="unread" style="background:var(--pink);color:#2b0a1c;border-radius:999px;padding:2px 8px;font-weight:800;font-size:.75rem">'+un+'</span>':"")+'<span style="color:var(--muted)">›</span></button></div>';
+        }).join("");
+      }
+      updateMainNavBadge();
+    }
+    /* ---------- Vista Perfil tipo Instagram ---------- */
+    function showProfileView(){
+      if(S.currentRoomId) leaveRoom();
+      // No cerramos un DM en curso al ver un perfil desde Amigos/Chats: solo cambiamos de vista
+      setActiveTab("profile");
+      renderProfileView();
+    }
+    function renderProfileView(){
+      var box=$("profile-content"); if(!box || !S.profile) return;
+      var uid=S.viewingProfileUid||S.profile.uid;
+      var isOwn=uid===S.profile.uid;
+      var fb=S.viewingProfileFallback||{};
+      box.innerHTML='<div class="empty-note">Cargando perfil…</div>';
+      function paint(prof, friendsList, friendsKnown){
+        var name=(prof&&prof.name)||fb.name||"Usuario";
+        var num=(prof&&prof.num)||fb.num||"";
+        var photo=(prof&&prof.photo)||fb.photo||photoForUid(uid);
+        var bio=(prof&&prof.bio)||"";
+        var loc=prof?[prof.city,prof.country].filter(Boolean).join(", "):"";
+        var online=prof?!!prof.online:isOwn;
+        var last=prof&&prof.lastSeen?fmtTime(prof.lastSeen):"";
+        var myRooms=Array.from(S.rooms.values()).filter(function(r){ return r.ownerUid===uid && !r.closed; });
+        var friendsCount=isOwn?S.friends.size:(friendsKnown?friendsList.length:"—");
+        var html="";
+        if(!isOwn) html+='<button class="btn btn-small btn-ghost" id="prof-back" type="button" style="margin-bottom:12px">← Volver</button>';
+        html+='<div class="ig-head"><span class="ig-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'"><span class="inner">'+avatarInner(name,uid,photo)+'</span></span><div class="ig-stats"><div><b>'+myRooms.length+'</b><span>salas creadas</span></div><div><b>'+friendsCount+'</b><span>amigos</span></div><div><b>'+(online?"●":"○")+'</b><span>'+(online?"en línea":"fuera")+'</span></div></div></div>';
+        html+='<div class="ig-name">'+esc(name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>';
+        html+='<div class="ig-meta" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(online?"":" off")+'"></span><span class="online-txt'+(online?" on":"")+'">'+(online?"En línea":("Últ. vez "+(last||"hace rato")))+'</span>'+(loc?' · '+esc(loc):"")+'</div>';
+        html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía. Toca «Editar perfil» y escribe la tuya.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
+        if(isOwn){
+          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
+        }else{
+          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div><div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
+        }
+        html+='<div class="sec-title">Salas que creó</div>';
+        html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Todavía no creas ninguna sala. Usa el botón central ＋ Crear sala del menú de abajo.":"Esta persona todavía no crea salas.")+'</div>';
+        html+='<div class="sec-title">Amigos</div>';
+        if(isOwn){
+          var arr=Array.from(S.friends.values());
+          html+= arr.length? arr.map(function(f){ var st=S.friendStatus.get(f.uid); var ph=(st&&st.photo)||f.photo||null; var on=st?st.online:false; return '<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,ph)+'<span style="flex:1;min-width:0"><strong>'+esc(f.name)+'</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span><br/><span class="online-txt'+(on?" on":"")+'">'+(on?"● En línea":"○ Últ. vez")+'</span></span><span style="color:var(--muted)">›</span></button>'; }).join("") : '<div class="empty-note">Sin amigos guardados todavía.</div>';
+        }else if(friendsKnown){
+          html+= friendsList.length? friendsList.map(function(f){ return '<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,f.photo||null)+'<span style="flex:1;min-width:0"><strong>'+esc(f.name||"Usuario")+'</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span style="color:var(--muted)">›</span></button>'; }).join("") : '<div class="empty-note">Su lista de amigos está vacía por ahora.</div>';
+        }else{
+          html+='<div class="empty-note">Su lista de amigos no se pudo cargar aquí.</div>';
+        }
+        box.innerHTML=html;
+        var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
+        if(isOwn){
+          var eb=$("prof-edit-btn"); if(eb) eb.addEventListener("click", function(){ renderProfileEdit(prof||S.profile); });
+          var ab=$("prof-account-btn"); if(ab) ab.addEventListener("click", function(){ var b=$("btn-mis-salas"); if(b) b.click(); });
+        }else{
+          var dm=$("prof-dm-btn"); if(dm) dm.addEventListener("click", function(){ requestDm({uid:uid,name:name}); });
+          var fr=$("prof-friend-btn"); if(fr) fr.addEventListener("click", function(){ addFriend({uid:uid,name:name,num:num,photo:photo}); setTimeout(renderProfileView,600); });
+          var uf=$("prof-unfriend-btn"); if(uf) uf.addEventListener("click", function(){ removeFriend(uid,name); setTimeout(renderProfileView,600); });
+          var bl=$("prof-block-btn"); if(bl) bl.addEventListener("click", function(){ blockUser(uid,name); showLobby(); });
+          var rp=$("prof-report-btn"); if(rp) rp.addEventListener("click", function(){ reportProfile(uid,name,num); });
+        }
+      }
+      function renderProfileEdit(prof){
+        var eb=$("prof-edit-box"); if(!eb) return;
+        var curPhoto=prof.photo||S.profile.photo||null;
+        eb.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px"><div class="field"><label>Foto de perfil</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="pe-photo-btn" type="button">📷 Cambiar foto</button>'+(curPhoto?'<button class="btn btn-small" id="pe-photo-del" type="button">Quitar foto</button>':"")+'</div><input type="file" id="file-profile-view" accept="image/*" class="hidden" /></div><div class="field"><label for="pe-name">Nombre</label><input id="pe-name" type="text" maxlength="24" value="'+esc(prof.name||"")+'" /></div><div class="field"><label for="pe-bio">Frase / estado</label><input id="pe-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="'+esc(prof.bio||"")+'" /><div class="hint">Corta, tipo Instagram: se ve justo debajo de tu nombre.</div></div><div class="row2"><div class="field"><label for="pe-country">País</label><input id="pe-country" type="text" maxlength="30" value="'+esc(prof.country||"")+'" /></div><div class="field"><label for="pe-city">Ciudad</label><input id="pe-city" type="text" maxlength="30" value="'+esc(prof.city||"")+'" /></div></div><button class="btn btn-green" id="pe-save" type="button">Guardar perfil</button></div>';
+        var pb=$("pe-photo-btn"); if(pb) pb.addEventListener("click", function(){ var f=$("file-profile-view"); if(f) f.click(); });
+        var fv=$("file-profile-view"); if(fv) fv.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file) compressProfilePhoto(file, function(dataUrl){ db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl,updatedAt:TS()},{merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto guardada 📷","ok"); renderProfileView(); }).catch(function(){ toast("No se pudo guardar la foto.","err"); }); }); });
+        var pd=$("pe-photo-del"); if(pd) pd.addEventListener("click", function(){ db.collection("profiles").doc(S.profile.uid).set({photo:null,updatedAt:TS()},{merge:true}).then(function(){ S.profile.photo=null; updateMeChip(); renderProfileView(); }).catch(function(){}); });
+        $("pe-save").addEventListener("click", function(){
+          var nm=$("pe-name").value.trim(); if(nm.length<2){ toast("Nombre muy corto.","err"); return; }
+          var data={name:nm,bio:$("pe-bio").value.trim(),country:$("pe-country").value.trim(),city:$("pe-city").value.trim(),updatedAt:TS()};
+          db.collection("profiles").doc(S.profile.uid).set(data,{merge:true}).then(function(){ Object.assign(S.profile,data); updateMeChip(); toast("Perfil guardado.","ok"); renderProfileView(); }).catch(function(){ toast("No se pudo guardar.","err"); });
+        });
+      }
+      window.__renderProfileEdit=renderProfileEdit;
+      if(isOwn){ paint(S.profile, [], true); return; }
+      var profData=null, fl=[], flKnown=false, done=0;
+      function finish(){ done++; if(done>=2) paint(profData, fl, flKnown); }
+      db.collection("profiles").doc(uid).get().then(function(snap){ if(snap.exists) profData=Object.assign({uid:uid},snap.data()); }).catch(function(){}).then(finish);
+      db.collection("friends").doc(uid).collection("list").get().then(function(q){ flKnown=true; q.forEach(function(d){ fl.push(Object.assign({uid:d.id},d.data())); }); }).catch(function(){ flKnown=false; }).then(finish);
+    }
+    function reportProfile(uid,name,num){
+      openModal('<h2>Reportar perfil</h2><p class="sub">El reporte lo revisa administración de PlazaChat y puede terminar en strike o ban de plataforma.</p><div class="field"><label for="rp-reason">Motivo</label><select id="rp-reason"><option>Acoso o insultos</option><option>Spam o estafas</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div><div class="actions"><button class="btn btn-pink" id="rp-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      $("rp-send").addEventListener("click", function(){
+        db.collection("reports").add({type:"profile",reason:$("rp-reason").value,authorUid:uid,authorName:name,authorNum:num||"",reporterUid:S.profile.uid,reporterName:S.profile.name,reporterNum:S.profile.num,createdAt:TS()}).then(function(){ closeModal(); toast("Reporte enviado.","ok"); }).catch(function(){ closeModal(); toast("No se pudo enviar el reporte.","err"); });
+      });
+    }
+    /* ---------- Menú principal: wiring (ÚNICO botón de crear sala) ---------- */
+    (function(){
+      var nav=$("main-nav"); if(!nav) return;
+      nav.addEventListener("click", function(e){
+        var b=e.target.closest("[data-nav]"); if(!b) return;
+        var k=b.getAttribute("data-nav");
+        if(k==="crear"){ openCreateRoom(); return; }
+        if(k==="salas"){ S.viewingProfileUid=null; showLobby(); return; }
+        if(k==="chats"){ S.viewingProfileUid=null; if(S.currentDmId){ setActiveTab("dm:"+S.currentDmId); } else showChatsList(); return; }
+        if(k==="amigos"){ S.viewingProfileUid=null; showFriendsView(); return; }
+        if(k==="perfil"){ openMyProfile(); return; }
+      });
+      var chip=document.querySelector(".me-chip"); if(chip){ chip.style.cursor="pointer"; chip.addEventListener("click", function(){ openMyProfile(); }); }
+    })();
 
     /* ================= SALA: ENTRAR / SALIR ================= */
     function isModOf(room){
@@ -869,7 +1310,7 @@
     }
     function joinPresence(rid){
       var ref = db.collection("rooms").doc(rid).collection("presence").doc(S.profile.uid);
-      ref.set({name:S.profile.name, num:S.profile.num, isGuest:!!S.profile.isGuest, lastSeen:TS()}).catch(function(){});
+      ref.set({name:S.profile.name, num:S.profile.num, isGuest:!!S.profile.isGuest, photo:S.profile.photo||null, lastSeen:TS()}).catch(function(){});
       db.collection("rooms").doc(rid).update({presenceCount: INC(1)}).catch(function(){});
       S.presenceTimer = setInterval(function(){ ref.update({lastSeen:TS()}).catch(function(){}); }, 20000);
     }
@@ -898,13 +1339,13 @@
         var exp = m.expiresAt && m.expiresAt.toDate ? m.expiresAt.toDate().getTime() : now + 40*60000;
         var leftMin = Math.max(0, Math.round((exp - now)/60000));
         if(oldest === null || exp < oldest) oldest = exp;
-        var col = colorFromUid(m.uid);
+        var col = colorFromUid(m.uid); var av = msgAvatar(m.name,m.uid,photoForUid(m.uid));
         if(m.type === "image" && isValidImg(m.img)){
-          html += '<div class="msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="msg-thumb" data-view-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span><span class="left">se borra en '+leftMin+' min</span></div>';
+          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="msg-thumb" data-view-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span><span class="left">se borra en '+leftMin+' min</span></div>';
         } else if(m.type === "sticker"){
-          html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
+          html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
         } else {
-          html += '<div class="msg" data-msg="'+esc(m.id)+'"><span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
+          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
         }
       });
       box.innerHTML = html || '<div class="msg system">Sala tranquila por ahora. Escribe el primer mensaje: se borrará solo en 40 minutos.</div>';
@@ -1069,8 +1510,11 @@
       var mine = m.uid === S.profile.uid;
       var room = S.roomDoc, iMod = isModOf(room);
       var previewTxt = m.type === "image" ? "📷 Foto compartida" : String(m.text||"").slice(0,140);
-      var html = '<h2 style="font-size:1.1rem">' + esc(m.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(m.num) + '</span></h2>' +
+      var _photo = photoForUid(m.uid);
+      var html = '<div class="profile-hero"><span class="profile-avatar-lg" style="width:56px;height:56px;font-size:1.3rem;background:'+(isValidPhoto(_photo)?"transparent":colorFromUid(m.uid))+'">' + avatarInner(m.name,m.uid,_photo) + '</span><div><h2 style="font-size:1.1rem;margin:0">' + esc(m.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(m.num) + '</span></h2><div style="display:flex;align-items:center;gap:6px;margin-top:4px">' + onlineHtml(m.uid) + '</div></div></div>' +
         '<p class="sub">«' + esc(previewTxt) + '»</p><div class="actions">';
+      if(!mine) html += '<button class="btn btn-green" id="a-profile" type="button">👤 Ver perfil</button>';
+      if(!mine) html += isFriend(m.uid) ? '<button class="btn" id="a-unfriend" type="button">Quitar de amigos</button>' : '<button class="btn" id="a-friend" type="button">＋ Agregar a amigos</button>';
       if(!mine) html += '<button class="btn" id="a-dm" type="button">Pedir chat 1 a 1</button>';
       if(!mine) html += '<button class="btn" id="a-report" type="button">Reportar mensaje</button>';
       if(!mine) html += '<button class="btn" id="a-block" type="button">Bloquear a esta persona</button>';
@@ -1080,6 +1524,9 @@
       html += '<button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>';
       openModal(html);
       var q = function(id){ return $(id); };
+      if(q("a-profile")) q("a-profile").addEventListener("click", function(){ closeModal(); openUserProfile(m.uid, m.name, m.num, photoForUid(m.uid)); });
+      if(q("a-friend")) q("a-friend").addEventListener("click", function(){ closeModal(); addFriend({uid:m.uid,name:m.name,num:m.num}); });
+      if(q("a-unfriend")) q("a-unfriend").addEventListener("click", function(){ closeModal(); removeFriend(m.uid, m.name); });
       if(q("a-dm")) q("a-dm").addEventListener("click", function(){ closeModal(); requestDm(m); });
       if(q("a-report")) q("a-report").addEventListener("click", function(){ closeModal(); reportMessage(m); });
       if(q("a-block")) q("a-block").addEventListener("click", function(){ closeModal(); blockUser(m.uid, m.name); });
@@ -1139,7 +1586,7 @@
         if(room.ownerUid === p.uid) badges += ' <span class="badge badge-oficial">CREADOR</span>';
         else if((room.moderators||[]).indexOf(p.uid) >= 0) badges += ' <span class="badge badge-mod">MOD</span>';
         if(p.isGuest) badges += ' <span class="badge badge-invitado">INVITADO</span>';
-        html += '<button class="person" type="button" data-person="' + esc(p.uid) + '" data-pname="' + esc(p.name||"") + '"><span class="avatar" style="background:' + colorFromUid(p.uid) + '">' + esc(initials(p.name)) + '</span><span class="who"><span class="pn">' + esc(p.name) + badges + '</span><br/><span class="ps">#' + esc(p.num) + '</span></span><span class="dot"></span></button>';
+        html += '<button class="person" type="button" data-person="' + esc(p.uid) + '" data-pname="' + esc(p.name||"") + '">' + avatarSpan(p.name,p.uid,p.photo) + '<span class="who"><span class="pn">' + esc(p.name) + badges + '</span><br/><span class="ps">#' + esc(p.num) + ' · En línea</span></span><span class="dot"></span></button>';
       });
       html += '</div>';
       if(iMod){
@@ -1190,9 +1637,8 @@
       document.querySelectorAll("[data-person]").forEach(function(b){
         b.addEventListener("click", function(){
           var uid = b.getAttribute("data-person"), nm = b.getAttribute("data-pname");
-          if(uid === S.profile.uid){ toast("Ese eres tú: " + S.profile.name + " #" + S.profile.num + ".", "ok"); return; }
           closeModal();
-          openMsgActions({id:"", uid:uid, name:nm, num:"", text:"(desde la lista de presentes)", type:"text"});
+          openUserProfile(uid, nm, "", photoForUid(uid));
         });
       });
     }
@@ -1216,8 +1662,8 @@
       }).catch(function(){ var b=$("mutes-box"); if(b) b.innerHTML = '<div class="empty-note">No se pudieron cargar los registros.</div>'; });
     }
 
-    /* ================= CREAR SALA ================= */
-    $("btn-create-room").addEventListener("click", function(){
+    /* ================= CREAR SALA (solo desde el botón central ＋ del menú principal) ================= */
+    function openCreateRoom(){
       var topicOpts = TOPICS.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
       openModal(
         '<h2>Crea tu comunidad pública</h2>' +
@@ -1253,7 +1699,7 @@
           renderLobby();
         }).catch(function(e){ fsErr(e, "crear sala"); toast("No se pudo crear la sala. Inténtalo de nuevo.", "err"); });
       });
-    });
+    }
 
     /* ================= CHATS 1 A 1 ================= */
     function dmIdFor(a, b){ return [a, b].sort().join("_"); }
@@ -1275,7 +1721,7 @@
           members:[S.profile.uid, otherUid], from:S.profile.uid, to:otherUid,
           fromName:S.profile.name, toName:otherName, status:"pending",
           createdAt:TS(), lastMsgAt:null
-        }).then(function(){ toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en tus pestañas de abajo.", "ok"); })
+        }).then(function(){ toast("Solicitud enviada a " + otherName + ". Cuando acepte, el chat aparece en Chats del menú de abajo.", "ok"); })
         .catch(function(e){ fsErr(e, "dm"); toast("No se pudo enviar la solicitud.", "err"); });
       }).catch(function(e){ fsErr(e, "dm"); });
     }
@@ -1284,7 +1730,7 @@
       S.dmUnsub = db.collection("chats").where("members","array-contains", S.profile.uid).onSnapshot(function(q){
         S.dmChats.clear();
         q.forEach(function(d){ S.dmChats.set(d.id, Object.assign({id:d.id}, d.data())); });
-        renderRequests();
+        renderRequests(); renderLobbyStrips(); renderChatsView(); updateMainNavBadge();
       }, function(e){ fsErr(e, "chats"); });
     }
     function renderRequests(){
@@ -1342,13 +1788,13 @@
       var box = $("dm-msgs"); if(!box) return;
       var html = "";
       S.dmMsgs.forEach(function(m){
-        var col = colorFromUid(m.uid);
+        var col = colorFromUid(m.uid); var av = msgAvatar(m.name,m.uid,photoForUid(m.uid));
         if(m.type === "image" && isValidImg(m.img)){
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="msg-thumb" data-view-dm-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span></div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="msg-thumb" data-view-dm-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span></div>';
         } else if(m.type === "sticker"){
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="sticker">' + esc(m.text) + '</span></div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="sticker">' + esc(m.text) + '</span></div>';
         } else {
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'"><span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
         }
       });
       box.innerHTML = html || '<div class="msg system">Sin mensajes todavía. Di hola 👋 o manda una foto con 📷</div>';
@@ -1382,11 +1828,16 @@
     /* ================= MIS SALAS / MI CUENTA ================= */
     $("btn-mis-salas").addEventListener("click", function(){
       var mine = Array.from(S.rooms.values()).filter(function(r){ return r.ownerUid === S.profile.uid; });
-      var html = '<h2>Mi cuenta</h2>' +
-        '<div class="kv"><b>' + esc(S.profile.name) + '</b><span>#' + esc(S.profile.num) + (S.profile.isGuest ? ' · INVITADO' : ' · con Google') + '</span></div>' +
+      var myPhoto = S.profile.photo||null;
+      var html = '<h2>Mi perfil</h2>' +
+        '<div class="profile-hero"><span class="profile-avatar-lg" style="background:'+(isValidPhoto(myPhoto)?"transparent":colorFromUid(S.profile.uid))+'">' + avatarInner(S.profile.name,S.profile.uid,myPhoto) + '</span><div><div style="font-weight:800;font-size:1.1rem">' + esc(S.profile.name) + ' <span class="mono" style="color:var(--muted);font-size:.85rem">#' + esc(S.profile.num) + '</span></div><div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="online-dot"></span><span class="online-txt on">En línea</span><span style="color:var(--muted);font-size:.8rem">· '+(S.profile.isGuest?'INVITADO':'con Google')+'</span></div></div></div>' +
+        '<div class="field"><label>Foto de perfil (se ve en mensajes, presentes, amigos y tu ficha)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-small" id="p-photo-btn" type="button">📷 Cambiar foto</button>' + (myPhoto?'<button class="btn btn-small" id="p-photo-del" type="button">Quitar foto</button>':"") + '</div><input type="file" id="file-profile" accept="image/*" class="hidden" /><div class="hint">Se recorta a 256×256 y se guarda comprimida en tu perfil. Sin foto se ve tu inicial con color.</div></div>' +
         '<div class="kv"><b>Tu número es tu identidad</b><span>reportes y faltas van contra él</span></div>' +
         '<div class="field" style="margin-top:14px"><label for="p-name">Cambiar mi nombre</label><input id="p-name" type="text" maxlength="24" value="' + esc(S.profile.name) + '" /></div>' +
-        '<button class="btn btn-small" id="p-save" type="button">Guardar nombre</button>';
+        '<div class="field"><label for="p-bio">Frase / estado (tipo Instagram)</label><input id="p-bio" type="text" maxlength="120" placeholder="Ej. Gamer de noche, vendedor de día 🎮" value="' + esc(S.profile.bio||"") + '" /></div>' +
+        '<div class="row2"><div class="field"><label for="p-country">País</label><input id="p-country" type="text" maxlength="30" value="' + esc(S.profile.country||"") + '" /></div><div class="field"><label for="p-city">Ciudad</label><input id="p-city" type="text" maxlength="30" value="' + esc(S.profile.city||"") + '" /></div></div>' +
+        '<button class="btn btn-small" id="p-save" type="button">Guardar perfil</button>' +
+        '<div class="sec-title">Mis amigos ('+S.friends.size+')</div><div id="my-friends-box"></div><p class="sub">Toca un amigo para ver su perfil, su estado en línea y pedirle chat 1 a 1. Los amigos se quedan guardados: '+(S.profile.isGuest?'en este dispositivo/navegador como invitado':'en tu cuenta de Google, en cualquier dispositivo')+'.</p>';
       if(S.profile.isGuest){
         html += '<div class="sec-title">Protege tu cuenta</div><p class="sub">Como invitado, tu perfil vive en este teléfono. Conéctalo con Google para conservarlo en cualquier teléfono. Nunca se te pedirá para entrar a una sala.</p><button class="btn btn-small" id="p-google" type="button">Continuar con Google</button>';
       }
@@ -1396,17 +1847,37 @@
           html += '<div class="kv"><b># ' + esc(r.name) + (r.closed ? ' (cerrada)' : '') + '</b><span><button class="btn btn-small" data-goto-room="' + esc(r.id) + '" type="button">Entrar</button> <button class="btn btn-small" data-share-room="' + esc(r.id) + '" type="button">Compartir</button></span></div>';
         });
       } else {
-        html += '<p class="sub">Todavía no creas ninguna sala. Crea tu comunidad desde el lobby: tú pones las reglas y tú la moderas.</p>';
+        html += '<p class="sub">Todavía no creas ninguna sala. Créala con el botón central ＋ Crear sala del menú de abajo: tú pones las reglas y tú la moderas.</p>';
       }
       html += '<div class="sec-title">Personas bloqueadas</div><div id="blocked-box"><p class="sub">Cargando…</p></div>';
       html += '<div class="actions"><button class="btn" id="p-logout" type="button">Salir de PlazaChat</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
       openModal(html);
+      // lista de amigos dentro de Mi perfil
+      (function(){
+        var fb=$("my-friends-box"); if(!fb) return;
+        if(!S.friends.size){ fb.innerHTML='<div class="empty-note">Sin amigos todavía. Agrega desde la ficha de una persona en una sala.</div>'; return; }
+        var h=""; Array.from(S.friends.values()).forEach(function(f){ var st=S.friendStatus.get(f.uid); var ph=(st&&st.photo)||f.photo||null; var on=st?st.online:false; h+='<button class="friend-card" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,ph)+'<span style="flex:1"><strong>'+esc(f.name)+'</strong> <span class="mono" style="color:var(--muted);font-size:.78rem">#'+esc(f.num||"")+'</span><br/><span class="online-txt'+(on?" on":"")+'">'+(on?"● En línea":"○ Últ. vez "+(st&&st.lastSeen?fmtTime(st.lastSeen):"hace rato"))+'</span></span></button>'; });
+        fb.innerHTML=h;
+        fb.querySelectorAll("[data-friend]").forEach(function(b){ b.addEventListener("click", function(){ var uid=b.getAttribute("data-friend"); var f=S.friends.get(uid); closeModal(); if(f) openUserProfile(uid,f.name,f.num,f.photo); }); });
+      })();
+      var pPhotoBtn=$("p-photo-btn");
+      if(pPhotoBtn) pPhotoBtn.addEventListener("click", function(){ var f=$("file-profile"); if(f) f.click(); });
+      var fileProf=$("file-profile");
+      if(fileProf) fileProf.addEventListener("change", function(){ var file=this.files&&this.files[0]; this.value=""; if(file) compressProfilePhoto(file, function(dataUrl){
+        db.collection("profiles").doc(S.profile.uid).set({photo:dataUrl, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=dataUrl; updateMeChip(); toast("Foto de perfil guardada 📷 Se ve en mensajes, presentes y amigos.", "ok"); closeModal(); }).catch(function(e){ fsErr(e,"foto perfil"); toast("No se pudo guardar la foto.", "err"); });
+      }); });
+      var pPhotoDel=$("p-photo-del");
+      if(pPhotoDel) pPhotoDel.addEventListener("click", function(){
+        db.collection("profiles").doc(S.profile.uid).set({photo:null, updatedAt:TS()}, {merge:true}).then(function(){ S.profile.photo=null; updateMeChip(); toast("Foto quitada. Ahora se ve tu inicial.", "ok"); closeModal(); }).catch(function(){ toast("No se pudo quitar.", "err"); });
+      });
       $("p-save").addEventListener("click", function(){
         var nm = $("p-name").value.trim();
         if(nm.length < 2){ toast("Nombre muy corto.", "err"); return; }
-        db.collection("profiles").doc(S.profile.uid).update({name:nm, updatedAt:TS()}).then(function(){
-          S.profile.name = nm; $("me-name").textContent = nm; $("me-avatar").textContent = initials(nm);
-          toast("Nombre actualizado.", "ok");
+        var data={name:nm, bio:$("p-bio")?$("p-bio").value.trim():"", country:$("p-country")?$("p-country").value.trim():"", city:$("p-city")?$("p-city").value.trim():"", updatedAt:TS()};
+        db.collection("profiles").doc(S.profile.uid).set(data, {merge:true}).then(function(){
+          Object.assign(S.profile, data); updateMeChip();
+          toast("Perfil actualizado.", "ok");
+          if(S.mainNav==="perfil" && typeof renderProfileView==="function") renderProfileView();
         }).catch(function(){ toast("No se pudo guardar.", "err"); });
       });
       var pg = $("p-google");
@@ -1422,6 +1893,8 @@
       });
       $("p-logout").addEventListener("click", function(){
         if(S.currentRoomId) leaveRoom();
+        setOnlineFlag(false);
+        if(S.heartbeatTimer) clearInterval(S.heartbeatTimer);
         auth.signOut().then(function(){ closeModal(); location.reload(); });
       });
       document.querySelectorAll("[data-goto-room]").forEach(function(b){
