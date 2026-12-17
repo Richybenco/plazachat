@@ -253,6 +253,44 @@
       .friend-row .friend-main .who{display:flex;flex-direction:column;min-width:0}
       .friend-row .friend-dm-btn{flex:0 0 auto;width:auto;white-space:nowrap;margin-left:2px}
 
+      /* ---------- Feed de fotos (pestaña Amigos) ---------- */
+      .post-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 0 12px;margin-bottom:16px;overflow:hidden}
+      .post-head{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;width:100%;background:none;border:none;color:var(--text);text-align:left;cursor:pointer}
+      .post-head .who{flex:1;min-width:0}
+      .post-head .nm{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .post-head .sub{color:var(--muted2);font-size:.76rem;font-family:"IBM Plex Mono",monospace}
+      .post-menu-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:1.05rem;font-weight:800}
+      .post-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#05090f}
+      .post-carousel::-webkit-scrollbar{display:none}
+      .post-carousel img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:start;display:block}
+      .post-dots{display:flex;gap:6px;justify-content:center;padding:8px 0 0}
+      .post-dots span{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+      .post-dots span.on{background:var(--green)}
+      .post-caption{padding:10px 14px 0;font-size:.95rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+      .post-actions{display:flex;gap:8px;align-items:center;padding:10px 14px 0}
+      .like-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem;min-height:40px}
+      .like-btn.liked{border-color:rgba(244,114,182,.6);color:var(--pink);background:rgba(244,114,182,.1)}
+      .post-time{color:var(--muted2);font-size:.76rem;padding:8px 14px 0}
+      .post-comments{padding:10px 14px 0}
+      .comment-row{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.45}
+      .comment-row .ct{flex:1;min-width:0;word-break:break-word}
+      .comment-row .ct b{font-weight:700}
+      .comment-form{display:flex;gap:8px;margin-top:10px}
+      .comment-form input{flex:1;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:9px 12px;font-size:.92rem;outline:none;min-height:42px}
+      .comment-form input:focus{border-color:var(--green-d)}
+      .ad-card{background:linear-gradient(135deg,rgba(163,230,53,.13),rgba(56,189,248,.1)),var(--panel);border:1px dashed rgba(163,230,53,.55);border-radius:16px;padding:16px;margin-bottom:16px}
+      .ad-tag{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.12em;color:var(--amber);border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:2px 8px;margin-bottom:8px}
+      .ad-card h3{margin:0 0 6px;font-size:1.08rem}
+      .ad-card p{color:var(--muted);margin:0 0 12px;line-height:1.55;font-size:.93rem}
+      .publish-previews{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+      .publish-previews .pv{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+      .publish-previews .pv img{width:100%;height:100%;object-fit:cover;display:block}
+      .publish-previews .pv button{position:absolute;top:3px;right:3px;width:24px;height:24px;min-height:24px;border-radius:50%;border:none;background:rgba(3,6,12,.8);color:#fff;font-size:.8rem;font-weight:800;line-height:1}
+      .posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+      .posts-grid button{position:relative;border:none;padding:0;border-radius:10px;overflow:hidden;background:var(--panel2);aspect-ratio:1/1;cursor:pointer;min-height:0}
+      .posts-grid img{width:100%;height:100%;object-fit:cover;display:block}
+      .posts-grid .multi{position:absolute;top:5px;right:5px;background:rgba(3,6,12,.75);color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 7px}
+
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -417,9 +455,14 @@
           <div class="plans-teaser" style="margin-top:14px"><strong>¿Quieres un chat nuevo?</strong> Entra a una sala, toca el nombre o la foto de una persona y elige <strong>Ver perfil → Pedir chat 1 a 1</strong>. También desde Amigos tienes botón directo.</div>
         </div>
 
-        <!-- AMIGOS -->
+        <!-- AMIGOS Y FEED -->
         <div id="view-friends" class="view hidden">
-          <div class="lobby-head"><h1>Amigos</h1><p>Se quedan guardados en tu cuenta, no se borran con el temporizador de los mensajes. El punto verde es que está en línea ahora.</p></div>
+          <div class="lobby-head"><h1>Amigos y feed</h1><p>El feed de fotos de toda la plaza: todo público, sin perfiles ocultos. Las publicaciones <strong style="color:var(--text)">se quedan guardadas</strong> (no se borran como los chats). El orden no es por hora: sube lo que más gusta y comenta, con impulso extra a lo nuevo y a quienes van empezando.</p></div>
+          <button class="btn btn-green" id="btn-publish" type="button" style="width:100%;margin-bottom:12px">📷 Publicar foto</button>
+          <input type="file" id="file-post" accept="image/*" multiple class="hidden" />
+          <div id="publish-box"></div>
+          <div id="feed-list"><div class="empty-note">Cargando el feed…</div></div>
+          <div class="sec-title">Tus amigos · se quedan guardados</div>
           <div id="friends-list-full"></div>
         </div>
 
@@ -947,12 +990,37 @@
     function renderLobby(){
       var qEl = $("q");
       var qRaw = qEl ? qEl.value.trim() : "";
-      function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+      function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(); }
+      /* Raíz de una palabra: quita terminaciones típicas (ing, er/es, e final,
+         verbos ar/er/ir) para que «game» y «Gaming» compartan la raíz «gam». */
+      function stem(w){
+        var x = w;
+        if(x.length > 4) x = x.replace(/ing$/,"");
+        if(x.length > 4) x = x.replace(/(ando|iendo)$/,"");
+        if(x.length > 4) x = x.replace(/(ers|er|es|ar|ir)$/,"");
+        if(x.length > 3) x = x.replace(/s$/,"");
+        if(x.length > 3) x = x.replace(/e$/,"");
+        return x;
+      }
+      function lcp(a,b){ var i=0; while(i<a.length && i<b.length && a.charAt(i)===b.charAt(i)) i++; return i; }
+      function wordMatch(qw, fw){
+        if(!qw || !fw) return false;
+        if(fw.indexOf(qw) === 0 || qw.indexOf(fw) === 0) return true; /* prefijo directo */
+        var qs = stem(qw), fs = stem(fw);
+        if(qs && fs && (fs.indexOf(qs) === 0 || qs.indexOf(fs) === 0)) return true; /* misma raíz */
+        var c = lcp(qw, fw);
+        return c >= 3 && c >= Math.min(qw.length, fw.length) - 1; /* raíz compartida: gam·e / gam·ing */
+      }
       var qn = norm(qRaw);
       function match(r){
         if(r.closed) return false;
         if(!qn) return true;
-        return norm(r.name+" "+(r.topic||"")+" "+(r.country||"")+" "+(r.city||"")+" "+(r.ownerName||"")).indexOf(qn) >= 0;
+        var hay = norm(r.name+" "+(r.topic||"")+" "+(r.country||"")+" "+(r.city||"")+" "+(r.ownerName||""));
+        if(hay.indexOf(qn) >= 0) return true;
+        var words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+        var qwords = qn.split(/[^a-z0-9]+/).filter(Boolean);
+        if(!qwords.length) return true;
+        return qwords.every(function(qw){ return words.some(function(fw){ return wordMatch(qw, fw); }); });
       }
       var all = Array.from(S.rooms.values()).filter(match);
       var officials = all.filter(function(r){ return r.official; });
@@ -970,7 +1038,7 @@
           '<strong>' + total + (total===1 ? ' sala encontrada' : ' salas encontradas') + '</strong> para “' + esc(qRaw) + '”. Toca una para entrar.' :
           'Sin resultados para “' + esc(qRaw) + '”.';
         if(emptyBox) emptyBox.innerHTML = total ? "" :
-          '<div class="empty-note" style="margin-top:10px">Sin resultados para “' + esc(qRaw) + '”. Prueba con otro nombre, un tema (Gaming, Música…), un país o una ciudad.</div>';
+          '<div class="empty-note" style="margin-top:10px">Sin resultados para “' + esc(qRaw) + '”. La búsqueda ignora mayúsculas y acentos y busca por raíz: «game» encuentra Gaming y «music» encuentra Música. Prueba con la raíz de la palabra, un tema, un país o una ciudad.</div>';
         if(wrapOff) wrapOff.classList.toggle("hidden", !officials.length);
         if(wrapCom) wrapCom.classList.toggle("hidden", !community.length);
         if(officials.length) $("official-rooms").innerHTML = officials.map(roomCard).join("");
@@ -1112,7 +1180,7 @@
       updateMainNavUI();
       renderTabs();
       if(k==="chats") renderChatsView();
-      if(k==="friends") renderFriends();
+      if(k==="friends"){ renderFriends(); if(typeof startFeed==="function") startFeed(); }
     }
     function showLobby(){
       if(S.currentRoomId) leaveRoom();
@@ -1198,6 +1266,7 @@
         }else{
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div><div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
         }
+        html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
         html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Todavía no creas ninguna sala. Usa el botón central ＋ Crear sala del menú de abajo.":"Esta persona todavía no crea salas.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
@@ -1210,6 +1279,7 @@
           html+='<div class="empty-note">Su lista de amigos no se pudo cargar aquí.</div>';
         }
         box.innerHTML=html;
+        if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
         var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
         if(isOwn){
           var eb=$("prof-edit-btn"); if(eb) eb.addEventListener("click", function(){ renderProfileEdit(prof||S.profile); });
@@ -1248,6 +1318,342 @@
         db.collection("reports").add({type:"profile",reason:$("rp-reason").value,authorUid:uid,authorName:name,authorNum:num||"",reporterUid:S.profile.uid,reporterName:S.profile.name,reporterNum:S.profile.num,createdAt:TS()}).then(function(){ closeModal(); toast("Reporte enviado.","ok"); }).catch(function(){ closeModal(); toast("No se pudo enviar el reporte.","err"); });
       });
     }
+    /* ================= FEED DE FOTOS (pestaña Amigos) =================
+       Publicaciones permanentes en la colección posts (+ posts/{id}/comments).
+       Orden algorítmico en cliente: (likes×2 + comentarios×3) con decaimiento
+       por antigüedad, impulso a lo nuevo (<6 h) y a autores con ≤3 posts. */
+    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[] };
+    function feedPostById(id){
+      var p = FEED.posts.filter(function(x){ return x.id===id; })[0];
+      return p || FEED.extra[id] || null;
+    }
+    function postAgeHours(p){
+      if(!p || !p.createdAt) return 0;
+      var t = p.createdAt.toDate ? p.createdAt.toDate().getTime() : new Date(p.createdAt).getTime();
+      return Math.max(0, (Date.now()-t)/3600000);
+    }
+    function postTimeLabel(p){
+      var h = postAgeHours(p);
+      if(h < 1) return "hace minutos";
+      if(h < 24) return "hace " + Math.floor(h) + " h";
+      var d = Math.floor(h/24);
+      return d===1 ? "hace 1 día" : "hace " + d + " días";
+    }
+    function postScore(p){
+      var base = (p.likes||[]).length*2 + (p.commentCount||0)*3 + 1;
+      var s = base / (1 + postAgeHours(p)/24);
+      if(postAgeHours(p) < 6) s *= 1.8;                 /* impulso a lo nuevo */
+      if((FEED.authorCounts[p.uid]||0) <= 3) s *= 1.5; /* impulso a autores nuevos */
+      return s;
+    }
+    function sortedFeedPosts(){
+      return FEED.posts.slice().sort(function(a,b){
+        var d = postScore(b) - postScore(a);
+        if(d) return d;
+        var ta = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().getTime() : 0;
+        var tb = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().getTime() : 0;
+        return tb - ta;
+      });
+    }
+    function startFeed(){
+      if(!S.profile) return;
+      if(FEED.started){ renderFeed(); return; }
+      FEED.started = true;
+      FEED.unsub = db.collection("posts").orderBy("createdAt","desc").limit(60).onSnapshot(function(q){
+        FEED.posts = []; FEED.authorCounts = {};
+        q.forEach(function(d){
+          var p = Object.assign({id:d.id}, d.data());
+          FEED.posts.push(p);
+          FEED.authorCounts[p.uid] = (FEED.authorCounts[p.uid]||0) + 1;
+        });
+        renderFeed();
+      }, function(e){
+        fsErr(e, "feed");
+        var el = $("feed-list");
+        if(el && !FEED.posts.length) el.innerHTML = '<div class="empty-note">El feed no se pudo cargar. Revisa tu conexión y vuelve a entrar a Amigos.</div>';
+      });
+    }
+    /* Anuncio propio (house ad): UN solo componente, fácil de sustituir por
+       una red de anuncios web después. Se inserta 1 cada 5 publicaciones. */
+    function renderAdCard(n){
+      if(n % 2 === 0){
+        return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>⭐ PlazaChat Premium</h3><p>Insignia Premium, perfil destacado y más salas para ti. Muy pronto por <strong style="color:var(--text)">MXN 59/mes</strong> — sin cobros todavía.</p><button class="btn btn-small btn-green" type="button" data-ad-plans>Me interesa Premium</button></div>';
+      }
+      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>💎 Tu sala, hasta arriba</h3><p>Con Comunidad destacada tu sala aparece primero en su tema, con insignia de creador. Planes de <strong style="color:var(--text)">MXN 299–999/mes</strong>, muy pronto.</p><button class="btn btn-small btn-green" type="button" data-ad-plans>Quiero destacar mi sala</button></div>';
+    }
+    function feedCarouselScroll(el){
+      var idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      var card = el.closest(".post-card"); if(!card) return;
+      card.querySelectorAll(".post-dots span").forEach(function(d,i){ d.classList.toggle("on", i===idx); });
+    }
+    function postCardHtml(p){
+      var imgs = (p.imgs||[]).filter(isValidImg);
+      if(!imgs.length) return "";
+      var mine = S.profile && p.uid === S.profile.uid;
+      var liked = S.profile && (p.likes||[]).indexOf(S.profile.uid) >= 0;
+      var info = onlineInfoFor(p.uid);
+      var onHtml = info ? (info.online ? ' · <span style="color:#86efac">● En línea</span>' : ' · ○ Últ. vez') : "";
+      var html = '<article class="post-card" data-post-card="'+esc(p.id)+'">';
+      html += '<div style="display:flex;align-items:stretch"><button class="post-head" type="button" data-post-author="'+esc(p.id)+'">' + avatarSpan(p.name||"Usuario", p.uid, p.photo||null) +
+        '<span class="who"><span class="nm">'+esc(p.name||"Usuario")+'</span><span class="sub" style="display:block">#'+esc(p.num||"") + onHtml + '</span></span></button>' +
+        '<div style="display:flex;align-items:center;padding-right:10px"><button class="post-menu-btn" type="button" data-post-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">⋯</button></div></div>';
+      html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
+      if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
+      if(p.caption) html += '<div class="post-caption"><strong>'+esc(p.name||"")+'</strong> ' + esc(p.caption) + '</div>';
+      html += '<div class="post-actions"><button class="like-btn'+(liked?" liked":"")+'" type="button" data-like="'+esc(p.id)+'">'+(liked?"❤️":"🤍")+' <span>'+(p.likes||[]).length+'</span></button>' +
+        '<button class="like-btn" type="button" data-comments-toggle="'+esc(p.id)+'">💬 <span>'+(p.commentCount||0)+' comentarios</span></button>' +
+        (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
+      html += '<div class="post-time">'+esc(postTimeLabel(p))+' · Publicación guardada, no se borra</div>';
+      html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
+      html += '</article>';
+      return html;
+    }
+    function renderFeed(){
+      var box = $("feed-list"); if(!box) return;
+      /* Si el usuario está escribiendo un comentario, conserva su texto tras el re-render. */
+      var draft = null, draftId = null;
+      var ae = document.activeElement;
+      if(ae && ae.getAttribute && ae.getAttribute("data-comment-input")){
+        draft = ae.value; draftId = ae.getAttribute("data-comment-input");
+      }
+      var posts = sortedFeedPosts();
+      if(!posts.length){
+        box.innerHTML = '<div class="empty-note">Todavía no hay publicaciones en la plaza. Sé la primera persona: toca <strong>📷 Publicar foto</strong>, elige hasta 4 fotos y escribe algo. Todo es público y se queda guardado.</div>';
+        return;
+      }
+      var html = "", adN = 0;
+      posts.forEach(function(p, i){
+        html += postCardHtml(p);
+        if((i+1) % 5 === 0) html += renderAdCard(adN++);
+      });
+      box.innerHTML = html;
+      Object.keys(FEED.openComments).forEach(function(id){ if(FEED.openComments[id]) showCommentsBox(id); });
+      if(draftId){
+        var inp = box.querySelector('[data-comment-input="'+draftId+'"]');
+        if(inp){ inp.value = draft; inp.focus(); }
+      }
+    }
+    function toggleLike(postId){
+      var p = feedPostById(postId); if(!p || !S.profile) return;
+      var FV = firebase.firestore.FieldValue;
+      var has = (p.likes||[]).indexOf(S.profile.uid) >= 0;
+      db.collection("posts").doc(postId).update({ likes: has ? FV.arrayRemove(S.profile.uid) : FV.arrayUnion(S.profile.uid) })
+        .catch(function(){ toast("No se pudo registrar tu like.", "err"); });
+    }
+    function subscribeComments(postId){
+      if(FEED.cUnsubs[postId]) return;
+      FEED.cUnsubs[postId] = db.collection("posts").doc(postId).collection("comments").orderBy("createdAt","asc").limit(100).onSnapshot(function(q){
+        var arr = [];
+        q.forEach(function(d){ arr.push(Object.assign({id:d.id}, d.data())); });
+        FEED.cData[postId] = arr;
+        renderCommentsInto(postId);
+      }, function(){});
+    }
+    function renderCommentsInto(postId){
+      var arr = FEED.cData[postId] || [];
+      document.querySelectorAll('[data-comments-box="'+postId+'"]').forEach(function(boxEl){
+        var prev = boxEl.querySelector("[data-comment-input]");
+        var draft = prev ? prev.value : "";
+        var html = "";
+        if(!arr.length) html += '<div style="color:var(--muted);font-size:.88rem;padding:6px 0">Sin comentarios todavía. Escribe el primero 👇</div>';
+        arr.forEach(function(c){
+          html += '<div class="comment-row">' + avatarSpan(c.name||"Usuario", c.uid, c.photo||photoForUid(c.uid)) + '<span class="ct"><b>'+esc(c.name||"Usuario")+'</b> <span class="mono" style="color:var(--muted2);font-size:.7rem">#'+esc(c.num||"")+'</span><br/>'+esc(c.text||"")+'</span></div>';
+        });
+        html += '<div class="comment-form"><input type="text" maxlength="300" placeholder="Escribe un comentario…" data-comment-input="'+esc(postId)+'" value="'+esc(draft)+'" /><button class="btn btn-small btn-green" type="button" data-comment-send="'+esc(postId)+'">Enviar</button></div>';
+        boxEl.innerHTML = html;
+      });
+    }
+    function showCommentsBox(postId){
+      document.querySelectorAll('[data-comments-box="'+postId+'"]').forEach(function(b){ b.classList.remove("hidden"); });
+      subscribeComments(postId);
+      renderCommentsInto(postId);
+    }
+    function sendComment(postId, inputEl){
+      if(!inputEl) inputEl = document.querySelector('[data-comments-box="'+postId+'"] [data-comment-input]');
+      var text = inputEl ? inputEl.value.trim() : "";
+      if(!text) return;
+      if(inputEl) inputEl.value = "";
+      db.collection("posts").doc(postId).collection("comments").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
+        text:text, createdAt:TS()
+      }).then(function(){
+        db.collection("posts").doc(postId).update({ commentCount: INC(1) }).catch(function(){});
+      }).catch(function(){ toast("No se pudo comentar. Revisa tu conexión.", "err"); });
+    }
+    function openPostMenu(postId){
+      var p = feedPostById(postId); if(!p) return;
+      var mine = p.uid === S.profile.uid;
+      var html = '<h2>Publicación de '+esc(p.name||"Usuario")+'</h2><p class="sub">'+(p.caption ? '«'+esc(String(p.caption).slice(0,140))+'»' : 'Publicación con fotos.')+'</p><div class="actions">';
+      if(mine) html += '<button class="btn btn-pink" id="pm-del" type="button">🗑 Borrar mi publicación</button>';
+      else html += '<button class="btn btn-pink" id="pm-report" type="button">Reportar publicación</button>';
+      html += '<button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>';
+      openModal(html);
+      var del = $("pm-del");
+      if(del) del.addEventListener("click", function(){ deletePost(p); });
+      var rep = $("pm-report");
+      if(rep) rep.addEventListener("click", function(){ reportPost(p); });
+    }
+    function deletePost(p){
+      closeModal();
+      var ref = db.collection("posts").doc(p.id);
+      ref.collection("comments").get().then(function(q){
+        var batch = db.batch();
+        q.forEach(function(d){ batch.delete(d.ref); });
+        batch.delete(ref);
+        return batch.commit();
+      }).then(function(){ toast("Publicación borrada.", "ok"); })
+      .catch(function(){ ref.delete().then(function(){ toast("Publicación borrada.", "ok"); }).catch(function(){ toast("No se pudo borrar.", "err"); }); });
+    }
+    function reportPost(p){
+      openModal('<h2>Reportar publicación</h2><p class="sub">El reporte guarda la evidencia (autor, descripción y primera foto) y lo revisa administración de PlazaChat.</p>' +
+        '<div class="field"><label for="rp2-reason">Motivo</label><select id="rp2-reason"><option>Contenido inapropiado</option><option>Acoso o insultos</option><option>Spam o estafas</option><option>Contenido ilegal</option><option>Menores de edad</option><option>Otro</option></select></div>' +
+        '<div class="actions"><button class="btn btn-pink" id="rp2-send" type="button">Enviar reporte</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      $("rp2-send").addEventListener("click", function(){
+        db.collection("reports").add({
+          type:"post", reason:$("rp2-reason").value, postId:p.id,
+          caption:p.caption||"", postImg:(p.imgs && p.imgs[0]) ? p.imgs[0] : null,
+          authorUid:p.uid, authorName:p.name, authorNum:p.num,
+          reporterUid:S.profile.uid, reporterName:S.profile.name, reporterNum:S.profile.num,
+          createdAt:TS()
+        }).then(function(){ closeModal(); toast("Reporte enviado. La evidencia quedó guardada.", "ok"); })
+        .catch(function(){ closeModal(); toast("No se pudo enviar el reporte.", "err"); });
+      });
+    }
+    /* ---------- Publicar (1 a 4 fotos, máx ~640px JPEG 0.6) ---------- */
+    function compressPostPhoto(file, cb){
+      if(!file || !/^image\//.test(file.type||"")){ toast("Elige una imagen válida.", "err"); cb(null); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var maxSide = 640;
+          var w = img.naturalWidth||img.width, h = img.naturalHeight||img.height;
+          var scale = Math.min(1, maxSide/Math.max(w,h));
+          var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+          var canvas = document.createElement("canvas"); canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, cw, ch);
+          URL.revokeObjectURL(url);
+          var quality = 0.6;
+          var dataUrl = canvas.toDataURL("image/jpeg", quality);
+          var tries = 0;
+          while(dataUrl.length > 300000 && tries < 6){
+            tries++;
+            if(quality > 0.34){ quality = Math.max(0.32, quality - 0.1); }
+            else { cw = Math.max(280, Math.round(cw*0.85)); ch = Math.max(280, Math.round(ch*0.85)); canvas.width = cw; canvas.height = ch; ctx.drawImage(img, 0, 0, cw, ch); quality = 0.55; }
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          cb(dataUrl);
+        }catch(err){ console.warn(err); cb(null); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
+      img.src = url;
+    }
+    function renderPublishBox(){
+      var box = $("publish-box"); if(!box) return;
+      if(!FEED.pendingImgs.length){ box.innerHTML = ""; return; }
+      var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 4 fotos · se deslizan como carrusel)</span>';
+      html += '<div class="publish-previews">' + FEED.pendingImgs.map(function(src,i){ return '<span class="pv"><img src="'+esc(src)+'" alt="Foto '+(i+1)+'" /><button type="button" data-pv-remove="'+i+'" aria-label="Quitar foto">✕</button></span>'; }).join("") + '</div>';
+      html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Cuenta algo de tus fotos…"></textarea></div>';
+      html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
+      html += '<p style="color:var(--muted2);font-size:.8rem;line-height:1.5;margin:10px 0 0">Tu publicación es pública para toda la plaza y se queda guardada. Puedes borrarla cuando quieras desde su menú ⋯.</p></div>';
+      box.innerHTML = html;
+      $("pub-cancel").addEventListener("click", function(){ FEED.pendingImgs = []; renderPublishBox(); });
+      $("pub-send").addEventListener("click", publishPost);
+    }
+    function publishPost(){
+      if(!FEED.pendingImgs.length || !S.profile) return;
+      var btn = $("pub-send"); if(btn){ btn.disabled = true; btn.textContent = "Publicando…"; }
+      var caption = ($("pub-caption") ? $("pub-caption").value.trim() : "");
+      db.collection("posts").add({
+        uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
+        imgs:FEED.pendingImgs.slice(), caption:caption, likes:[], commentCount:0, createdAt:TS()
+      }).then(function(){
+        FEED.pendingImgs = [];
+        renderPublishBox();
+        startFeed();
+        toast("¡Publicado! Tu foto ya está en el feed de la plaza 🎉", "ok");
+        var views = $("views"); if(views) views.scrollTop = 0;
+      }).catch(function(e){ fsErr(e, "publicar"); toast("No se pudo publicar. Revisa tu conexión.", "err"); if(btn){ btn.disabled = false; btn.textContent = "Publicar"; } });
+    }
+    (function(){
+      var bp = $("btn-publish"), fp = $("file-post");
+      if(bp && fp) bp.addEventListener("click", function(){ fp.click(); });
+      if(fp) fp.addEventListener("change", function(){
+        var files = Array.prototype.slice.call(this.files||[]); this.value = "";
+        if(!files.length) return;
+        var room = 4 - FEED.pendingImgs.length;
+        if(room <= 0){ toast("Máximo 4 fotos por publicación. Quita una para agregar otra.", "err"); return; }
+        files = files.slice(0, room);
+        var i = 0;
+        (function next(){
+          if(i >= files.length){ renderPublishBox(); return; }
+          compressPostPhoto(files[i++], function(dataUrl){ if(dataUrl) FEED.pendingImgs.push(dataUrl); next(); });
+        })();
+      });
+    })();
+    /* ---------- Rejilla de publicaciones en el perfil ---------- */
+    function loadProfileGrid(uid){
+      var grid = $("prof-posts-grid"); if(!grid || !S.profile) return;
+      db.collection("posts").where("uid","==",uid).limit(60).get().then(function(q){
+        var arr = [];
+        q.forEach(function(d){ arr.push(Object.assign({id:d.id}, d.data())); });
+        arr.sort(function(a,b){
+          var ta = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().getTime() : 0;
+          var tb = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().getTime() : 0;
+          return tb - ta;
+        });
+        arr.forEach(function(p){ FEED.extra[p.id] = p; });
+        var cnt = $("prof-posts-count"); if(cnt) cnt.textContent = arr.length ? "· " + arr.length : "";
+        if(!arr.length){
+          grid.innerHTML = '<div class="empty-note">' + (uid===S.profile.uid ? 'Sin publicaciones todavía. Comparte tu primera foto desde <strong>Amigos y feed → 📷 Publicar foto</strong>.' : 'Esta persona todavía no publica fotos.') + '</div>';
+          return;
+        }
+        grid.innerHTML = '<div class="posts-grid">' + arr.map(function(p){
+          var img = (p.imgs||[]).filter(isValidImg)[0]; if(!img) return "";
+          return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : "") + '</button>';
+        }).join("") + '</div>';
+      }).catch(function(){ grid.innerHTML = '<div class="empty-note">No se pudieron cargar las publicaciones.</div>'; });
+    }
+    function openPostViewer(postId){
+      var p = feedPostById(postId); if(!p) return;
+      openModal('<h2 style="font-size:1.1rem">Publicación de '+esc(p.name||"Usuario")+'</h2>' + postCardHtml(p) + '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      FEED.openComments[postId] = true;
+      showCommentsBox(postId);
+    }
+    /* ---------- Delegación de clicks del feed ---------- */
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      var like = t.closest("[data-like]"); if(like){ toggleLike(like.getAttribute("data-like")); return; }
+      var ct = t.closest("[data-comments-toggle]"); if(ct){
+        var id = ct.getAttribute("data-comments-toggle");
+        FEED.openComments[id] = !FEED.openComments[id];
+        if(FEED.openComments[id]) showCommentsBox(id);
+        else document.querySelectorAll('[data-comments-box="'+id+'"]').forEach(function(b){ b.classList.add("hidden"); });
+        return;
+      }
+      var cs = t.closest("[data-comment-send]"); if(cs){
+        var cid = cs.getAttribute("data-comment-send");
+        var form = cs.closest(".comment-form");
+        sendComment(cid, form ? form.querySelector("[data-comment-input]") : null);
+        return;
+      }
+      var au = t.closest("[data-post-author]"); if(au){
+        var p = feedPostById(au.getAttribute("data-post-author"));
+        if(p){ closeModal(); openUserProfile(p.uid, p.name, p.num, p.photo); }
+        return;
+      }
+      var mn = t.closest("[data-post-menu]"); if(mn){ openPostMenu(mn.getAttribute("data-post-menu")); return; }
+      var ad = t.closest("[data-ad-plans]"); if(ad){ if(typeof openPlans==="function") openPlans(); return; }
+      var pg = t.closest("[data-profile-post]"); if(pg){ openPostViewer(pg.getAttribute("data-profile-post")); return; }
+      var rm = t.closest("[data-pv-remove]"); if(rm){ FEED.pendingImgs.splice(parseInt(rm.getAttribute("data-pv-remove"),10), 1); renderPublishBox(); return; }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Enter" && e.target && e.target.matches && e.target.matches("[data-comment-input]")){
+        e.preventDefault();
+        sendComment(e.target.getAttribute("data-comment-input"), e.target);
+      }
+    });
+
     /* ---------- Menú principal: wiring (ÚNICO botón de crear sala) ---------- */
     (function(){
       var nav=$("main-nav"); if(!nav) return;
